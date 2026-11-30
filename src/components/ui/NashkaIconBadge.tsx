@@ -1,16 +1,17 @@
 import React from 'react';
-import { NashkaIcon, NashkaIconComponent, NashkaIconSize } from './NashkaIcon';
+import { NashkaIcon, NashkaIconComponent } from './NashkaIcon';
 
 export type BadgeIconComponent = NashkaIconComponent;
+export type NashkaBadgeSize = 'standard' | 'compact' | 'detailed';
 
 interface NashkaIconBadgeProps {
   icon: NashkaIconComponent;
-  size?: NashkaIconSize;
-  iconSize?: NashkaIconSize;
+  size?: NashkaBadgeSize;
+  iconSize?: NashkaBadgeSize;
   className?: string;
 }
 
-const BADGE_SIZE_CLASSES: Record<NashkaIconSize, string> = {
+const BADGE_SIZE_CLASSES: Record<NashkaBadgeSize, string> = {
   standard: 'nashka-icon-badge--standard',
   compact: 'nashka-icon-badge--compact',
   detailed: 'nashka-icon-badge--standard',

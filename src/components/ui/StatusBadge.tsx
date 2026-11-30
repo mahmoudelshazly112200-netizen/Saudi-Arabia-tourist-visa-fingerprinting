@@ -17,7 +17,7 @@ interface ApplicationStatusBadgeProps {
 export function ApplicationStatusBadge({ status }: ApplicationStatusBadgeProps) {
   const config: Record<
     ApplicationRecordStatus,
-    { colorClass: string; Icon: React.ComponentType<{ className?: string }> }
+    { colorClass: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> }
   > = {
     [ApplicationRecordStatus.NEW_SUBMISSION]: {
       colorClass: 'text-[#2878C7] bg-[#EAF4FF] border-[#2878C7]/30',
@@ -51,7 +51,7 @@ export function ApplicationStatusBadge({ status }: ApplicationStatusBadgeProps) 
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-bold whitespace-nowrap ${colorClass}`}
     >
-      <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />
       <span>{getApplicationStatusLabel(status)}</span>
     </span>
   );
@@ -64,7 +64,7 @@ interface DocumentStatusBadgeProps {
 export function DocumentStatusBadge({ status }: DocumentStatusBadgeProps) {
   const config: Record<
     DocumentVerificationStatus,
-    { colorClass: string; Icon: React.ComponentType<{ className?: string }> }
+    { colorClass: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> }
   > = {
     [DocumentVerificationStatus.PENDING]: {
       colorClass: 'text-[#2878C7] bg-[#EAF4FF] border-[#2878C7]/30',
@@ -86,7 +86,7 @@ export function DocumentStatusBadge({ status }: DocumentStatusBadgeProps) {
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-bold whitespace-nowrap ${colorClass}`}
     >
-      <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />
       <span>{getDocumentStatusLabel(status)}</span>
     </span>
   );

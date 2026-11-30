@@ -1,11 +1,12 @@
 import React from 'react';
 
 export type NashkaLogoVariant = 'light' | 'dark' | 'mark';
-export type NashkaLogoSize = 'sm' | 'md' | 'lg';
+export type NashkaLogoSize = 'sm' | 'md' | 'lg' | 'header';
 
 interface NashkaLogoProps {
   variant?: NashkaLogoVariant;
   size?: NashkaLogoSize;
+  desktopSize?: NashkaLogoSize;
   className?: string;
 }
 
@@ -13,25 +14,42 @@ const HORIZONTAL_SIZE_CLASSES: Record<NashkaLogoSize, string> = {
   sm: 'h-8 sm:h-9',
   md: 'h-8 min-[375px]:h-9 sm:h-11',
   lg: 'h-12 sm:h-14',
+  header: 'h-8 md:h-9 lg:h-10 min-[1440px]:h-11 min-[1920px]:h-[54px]',
+};
+
+const DESKTOP_OVERRIDE_CLASSES: Record<NashkaLogoSize, string> = {
+  sm: 'lg:h-9',
+  md: 'lg:h-11',
+  lg: 'lg:h-[52px] xl:h-[56px]',
+  header: 'lg:h-10 min-[1440px]:h-11 min-[1920px]:h-[54px]',
 };
 
 const MARK_SIZE_CLASSES: Record<NashkaLogoSize, string> = {
   sm: 'w-8 h-8',
   md: 'w-10 h-10',
   lg: 'w-14 h-14',
+  header: 'w-8 h-8 md:w-9 md:h-9 min-[1440px]:w-11 min-[1440px]:h-11',
 };
 
 /**
- * Official Nashka Tourism brand logo component using the approved uploaded brand assets.
- * - `light`: White-surface horizontal lockup (PROFILE_PICTURE-25) for Navbar / light headers.
- * - `dark`: Royal-Blue horizontal lockup (PROFILE_PICTURE-20) for Footer / Admin Sidebar / Auth Gate.
+ * Official Nashka Tourism brand logo component using transparent PNG assets.
+ * - `light`: Dark ink + Royal-Blue horizontal lockup on transparent PNG for light headers.
+ * - `dark`: White-ink horizontal lockup on transparent PNG for Royal-Blue Footer / Admin Sidebar / Auth Gate.
  * - `mark`: Square standalone 'N' emblem (PROFILE_PICTURE-19).
  */
 export function NashkaLogo({
   variant = 'light',
   size = 'md',
+  desktopSize,
   className = '',
 }: NashkaLogoProps) {
+  const horizontalSizeClass = [
+    HORIZONTAL_SIZE_CLASSES[size],
+    desktopSize ? DESKTOP_OVERRIDE_CLASSES[desktopSize] : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   if (variant === 'mark') {
     return (
       <span
@@ -57,23 +75,19 @@ export function NashkaLogo({
       <span
         dir="ltr"
         className={[
-          'inline-flex items-center rounded-xl bg-[#171C91] border border-white/15 px-2.5 py-1 shadow-sm shrink-0 select-none',
+          'inline-flex items-center shrink-0 select-none',
           className,
         ].join(' ')}
       >
-        <span
+        <img
+          src="/assets/nashka-logo-white-transparent.png"
+          alt="نشكا للسياحة — Nashka Tourism"
           className={[
-            'relative aspect-[3.45/1] overflow-hidden block',
-            HORIZONTAL_SIZE_CLASSES[size],
+            'w-auto object-contain block pointer-events-none',
+            horizontalSizeClass,
           ].join(' ')}
-        >
-          <img
-            src="/assets/aistudio/PROFILE_PICTURE-20_1998a444.jpg"
-            alt="نشكا للسياحة — Nashka Tourism"
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[138%] max-w-none h-auto pointer-events-none"
-            decoding="async"
-          />
-        </span>
+          decoding="async"
+        />
       </span>
     );
   }
@@ -82,15 +96,17 @@ export function NashkaLogo({
     <span
       dir="ltr"
       className={[
-        'relative aspect-[3.45/1] overflow-hidden inline-block shrink-0 select-none',
-        HORIZONTAL_SIZE_CLASSES[size],
+        'inline-flex items-center shrink-0 select-none',
         className,
       ].join(' ')}
     >
       <img
-        src="/assets/aistudio/PROFILE_PICTURE-25_1cbd6cbb.jpg"
+        src="/assets/nashka-logo-light-transparent.png"
         alt="نشكا للسياحة — Nashka Tourism"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[138%] max-w-none h-auto mix-blend-multiply pointer-events-none"
+        className={[
+          'w-auto object-contain block pointer-events-none',
+          horizontalSizeClass,
+        ].join(' ')}
         decoding="async"
       />
     </span>

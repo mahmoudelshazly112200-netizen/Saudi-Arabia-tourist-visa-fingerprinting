@@ -43,15 +43,20 @@ export interface SubmissionOutcome {
   calculatedTotalEgp?: number;
 }
 
+export type VisaBenefitIconKey =
+  | 'mobility'
+  | 'umrah'
+  | 'no-medical'
+  | 'no-sponsor'
+  | 'no-mahram'
+  | 'all-ages';
+
 export interface VisaBenefitCardItem {
   id: string;
   numberLabel: string;
+  iconKey: VisaBenefitIconKey;
   title: string;
   description: string;
-  imageUrl: string;
-  imageAlt: string;
-  featured?: boolean;
-  imagePosition?: 'top' | 'center';
 }
 
 export interface JourneyDestinationCardItem {
@@ -93,5 +98,6 @@ export interface TrackingResultData {
     type: 'passport' | 'personal_photo';
     labelAr: string;
     verificationStatus: string;
+    replacementReason?: string;
   }[];
 }

@@ -3,15 +3,28 @@ import { useLocation } from 'react-router-dom';
 import { Navbar } from '../navigation/Navbar';
 import { Footer } from './Footer';
 import { FloatingWhatsApp } from '../common/FloatingWhatsApp';
+import { ConsentBanner } from '../privacy/ConsentBanner';
 
 interface CustomerLayoutProps {
   children: React.ReactNode;
   showPricingInFooter?: boolean;
+  navLinks?: ReadonlyArray<{ label: string; href: string }>;
+  headerCtaLabel?: string;
+  headerCtaTo?: string;
+  headerCtaHref?: string;
+  onHeaderCtaClick?: () => void;
+  hasDarkHero?: boolean;
 }
 
 export function CustomerLayout({
   children,
   showPricingInFooter = true,
+  navLinks,
+  headerCtaLabel,
+  headerCtaTo,
+  headerCtaHref,
+  onHeaderCtaClick,
+  hasDarkHero,
 }: CustomerLayoutProps) {
   const { pathname, hash } = useLocation();
 
@@ -38,12 +51,20 @@ export function CustomerLayout({
       >
         تخطي إلى المحتوى الرئيسي
       </a>
-      <Navbar />
+      <Navbar
+        navLinks={navLinks}
+        headerCtaLabel={headerCtaLabel}
+        headerCtaTo={headerCtaTo}
+        headerCtaHref={headerCtaHref}
+        onHeaderCtaClick={onHeaderCtaClick}
+        hasDarkHero={hasDarkHero}
+      />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {children}
       </main>
       <Footer showPricingNote={showPricingInFooter} />
       <FloatingWhatsApp />
+      <ConsentBanner />
     </div>
   );
 }

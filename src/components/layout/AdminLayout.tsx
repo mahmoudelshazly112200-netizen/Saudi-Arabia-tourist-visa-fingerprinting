@@ -12,6 +12,8 @@ import {
   X,
 } from 'lucide-react';
 import { NashkaLogo } from '../ui/NashkaLogo';
+import { NashkaIcon, NashkaIconComponent } from '../ui/NashkaIcon';
+import { Button } from '../ui/Button';
 
 export type AdminTabKey = 'applications' | 'customers' | 'documents' | 'roles' | 'integrations';
 
@@ -28,7 +30,7 @@ interface AdminLayoutProps {
 const ADMIN_NAV_ITEMS: {
   key: AdminTabKey;
   labelAr: string;
-  Icon: React.ComponentType<{ className?: string }>;
+  Icon: NashkaIconComponent;
 }[] = [
   { key: 'applications', labelAr: 'إدارة طلبات التأشيرة', Icon: FolderKanban },
   { key: 'customers', labelAr: 'إدارة العملاء', Icon: Users },
@@ -91,8 +93,8 @@ export function AdminLayout({
                     : 'text-[#C5E5FF]/85 hover:bg-white/10 hover:text-white',
                 ].join(' ')}
               >
-                <span className="flex items-center gap-3">
-                  <Icon className="w-4 h-4 text-[#D6AD55] shrink-0" aria-hidden="true" />
+                <span className="flex items-center gap-2.5">
+                  <NashkaIcon icon={Icon} size="sm" tone="gold" />
                   <span>{labelAr}</span>
                 </span>
                 {key === 'applications' && sessionCount > 0 && (
@@ -110,19 +112,22 @@ export function AdminLayout({
             <button
               type="button"
               onClick={onSignOut}
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#DC3545]/20 hover:bg-[#DC3545]/30 border border-[#DC3545]/40 text-xs font-semibold text-[#FDECEE] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-[#DC3545] border border-white/20 hover:border-[#DC3545] text-xs font-bold text-white flex items-center justify-center gap-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6AD55]"
             >
-              <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <NashkaIcon icon={LogOut} size="sm" tone="inherit" />
               <span>تسجيل الخروج</span>
             </button>
           )}
-          <Link
+          <Button
             to="/"
-            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white flex items-center justify-center gap-2 transition-colors"
+            variant="ghost"
+            size="md"
+            fullWidth
+            leadingIcon={ArrowRight}
+            className="bg-white/10 hover:bg-white/15 text-xs font-semibold text-white hover:text-white"
           >
-            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>العودة لواجهة العملاء</span>
-          </Link>
+          </Button>
         </div>
       </aside>
 
@@ -135,13 +140,9 @@ export function AdminLayout({
               onClick={() => setSidebarOpen((prev) => !prev)}
               aria-label={sidebarOpen ? 'إغلاق قائمة الإدارة' : 'فتح قائمة الإدارة'}
               aria-expanded={sidebarOpen}
-              className="lg:hidden w-11 h-11 rounded-xl border border-[#E8EDF4] text-[#161A8D] flex items-center justify-center shrink-0 cursor-pointer"
+              className="lg:hidden w-11 h-11 rounded-[var(--radius-btn)] border border-[#E8EDF4] text-[#161A8D] flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
             >
-              {sidebarOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
-              ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
-              )}
+              <NashkaIcon icon={sidebarOpen ? X : Menu} size="md" tone="primary" />
             </button>
             <nav aria-label="مسار التنقل" className="text-sm font-semibold text-[#5A657D] truncate">
               <span className="text-[#161A8D] font-bold">لوحة الإدارة</span>
@@ -153,22 +154,26 @@ export function AdminLayout({
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <Link
+            <Button
               to="/apply"
-              className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#EAF4FF] text-[#004AAD] hover:bg-[#C5E5FF]/70 text-xs sm:text-sm font-bold inline-flex items-center whitespace-nowrap transition-colors"
+              variant="secondary"
+              size="sm"
+              className="min-h-[44px] md:min-h-[40px]"
             >
               معاينة نموذج التقديم
-            </Link>
+            </Button>
             {onSignOut && (
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
+                leadingIcon={LogOut}
                 onClick={onSignOut}
                 aria-label="تسجيل الخروج من الإدارة"
-                className="lg:hidden min-h-[40px] px-3 py-2 rounded-lg border border-[#E8EDF4] text-[#0B0B0D] hover:bg-[#F4F8FC] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="lg:hidden min-h-[44px] md:min-h-[40px] text-[#0B0B0D]"
               >
-                <LogOut className="w-4 h-4" aria-hidden="true" />
                 <span className="hidden sm:inline">خروج</span>
-              </button>
+              </Button>
             )}
           </div>
         </header>
@@ -198,8 +203,8 @@ export function AdminLayout({
                       : 'text-[#C5E5FF] hover:bg-white/10',
                   ].join(' ')}
                 >
-                  <span className="flex items-center gap-3">
-                    <Icon className="w-4 h-4 text-[#D6AD55]" aria-hidden="true" />
+                  <span className="flex items-center gap-2.5">
+                    <NashkaIcon icon={Icon} size="sm" tone="gold" />
                     <span>{labelAr}</span>
                   </span>
                 </button>
@@ -212,7 +217,7 @@ export function AdminLayout({
                   onClick={onSignOut}
                   className="w-full flex items-center gap-2 min-h-[44px] px-3.5 text-sm text-[#FDECEE] hover:text-white cursor-pointer"
                 >
-                  <LogOut className="w-4 h-4" aria-hidden="true" />
+                  <NashkaIcon icon={LogOut} size="sm" tone="inherit" />
                   <span>تسجيل الخروج</span>
                 </button>
               )}
@@ -220,7 +225,7 @@ export function AdminLayout({
                 to="/"
                 className="flex items-center gap-2 min-h-[44px] px-3.5 text-sm text-[#C5E5FF] hover:text-white"
               >
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <NashkaIcon icon={ArrowRight} size="sm" tone="inherit" />
                 <span>العودة لواجهة العملاء</span>
               </Link>
             </div>

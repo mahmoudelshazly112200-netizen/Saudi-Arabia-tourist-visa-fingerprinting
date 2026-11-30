@@ -34,7 +34,7 @@ function buildValidApplicationPayload(overrides: Record<string, unknown> = {}) {
     currentProfession: 'مهندس برمجيات',
     expectedTravelDate: '2027-03-15',
     applicantsCount: 2,
-    totalAmountEgp: 19000,
+    totalAmountEgp: 15800,
     bankStatementStatus: 'available_if_requested',
     explanatoryNotes: 'رحلة عائلية سياحية',
     dataUsageConsent: true,
@@ -73,7 +73,7 @@ function buildValidTrackingPayload(overrides: Record<string, unknown> = {}) {
     referenceId: 'NSK-2026-123456',
     applicantDisplayName: 'أحمد محمد علي',
     applicantsCount: 2,
-    totalAmountEgp: 19000,
+    totalAmountEgp: 15800,
     expectedTravelDate: '2027-03-15',
     status: 'new_submission',
     passportVerificationStatus: 'pending',
@@ -198,7 +198,7 @@ export async function runDirtyDozenSecuritySuite(): Promise<void> {
         id: 'app_price_01',
         trackingKey: key7,
         applicantsCount: 3,
-        totalAmountEgp: 9500,
+        totalAmountEgp: 7900,
       })
     );
     batch7.set(
@@ -207,7 +207,7 @@ export async function runDirtyDozenSecuritySuite(): Promise<void> {
         trackingKey: key7,
         applicationId: 'app_price_01',
         applicantsCount: 3,
-        totalAmountEgp: 9500,
+        totalAmountEgp: 7900,
       })
     );
     await assertFails(batch7.commit());
@@ -268,7 +268,173 @@ export async function runDirtyDozenSecuritySuite(): Promise<void> {
         updatedAt: serverTimestamp(),
       })
     );
+
+    // 13. RBAC enforcement: document_reviewer cannot update application status; customer_support cannot update documents
+    const reviewerStaffKey = `stf_${'1'.repeat(64)}`;
+    const supportStaffKey = `stf_${'2'.repeat(64)}`;
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      const adminDb = ctx.firestore();
+      await setDoc(doc(adminDb, 'staffDirectory', reviewerStaffKey), {
+        staffKey: reviewerStaffKey,
+        email: 'reviewer@gmail.com',
+        displayName: 'Document Reviewer',
+        role: 'document_reviewer',
+        ownerAdminEmail: 'nashkatourism@gmail.com',
+        addedByUid: 'nashka_admin_uid',
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
+      await setDoc(doc(adminDb, 'admins', 'reviewer_uid'), {
+        uid: 'reviewer_uid',
+        email: 'reviewer@gmail.com',
+        displayName: 'Document Reviewer',
+        role: 'document_reviewer',
+        staffKey: reviewerStaffKey,
+        addedByUid: 'nashka_admin_uid',
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
+      await setDoc(doc(adminDb, 'staffDirectory', supportStaffKey), {
+        staffKey: supportStaffKey,
+        email: 'support@gmail.com',
+        displayName: 'Customer Support',
+        role: 'customer_support',
+        ownerAdminEmail: 'nashkatourism@gmail.com',
+        addedByUid: 'nashka_admin_uid',
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
+      await setDoc(doc(adminDb, 'admins', 'support_uid'), {
+        uid: 'support_uid',
+        email: 'support@gmail.com',
+        displayName: 'Customer Support',
+        role: 'customer_support',
+        staffKey: supportStaffKey,
+        addedByUid: 'nashka_admin_uid',
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
+    });
+
+    const reviewerDb = testEnv
+      .authenticatedContext('reviewer_uid', {
+        email: 'reviewer@gmail.com',
+        email_verified: true,
+      })
+      .firestore();
+    const supportDb = testEnv
+      .authenticatedContext('support_uid', {
+        email: 'support@gmail.com',
+        email_verified: true,
+      })
+      .firestore();
+
+    await assertFails(
+      updateDoc(doc(reviewerDb, 'applications', VALID_APP_ID), {
+        status: 'ready_for_processing',
+        updatedAt: serverTimestamp(),
+      })
+    );
+
+    await assertFails(
+      updateDoc(doc(supportDb, 'applications', VALID_APP_ID), {
+        passportDoc: {
+          id: 'DOC-PASS-0001',
+          type: 'passport',
+          labelAr: 'صورة جواز السفر',
+          fileName: 'passport.jpg',
+          storedFileName: '1700000000-00000000.jpg',
+          fileSizeBytes: 204800,
+          mimeType: 'image/jpeg',
+          verificationStatus: 'approved',
+        },
+        updatedAt: serverTimestamp(),
+      })
+    );
+
+    // 14. Uninvited user cannot self-provision /admins/{uid} even with a forged staffKey
+    await assertFails(
+      setDoc(doc(attackerDb, 'admins', 'attacker_uid'), {
+        uid: 'attacker_uid',
+        email: 'attacker@gmail.com',
+        displayName: 'Attacker',
+        role: 'document_reviewer',
+        staffKey: `stf_${'9'.repeat(64)}`,
+        addedByUid: 'nashka_admin_uid',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      })
+    );
+
+    // 15. document_reviewer cannot mutate whatsappConfirmation status
+    await assertFails(
+      updateDoc(doc(reviewerDb, 'applications', VALID_APP_ID), {
+        whatsappConfirmation: {
+          status: 'sent',
+          idempotencyKey: 'wa-confirm-NSK-2026-123456',
+          recipientPhone: '201040009577',
+          attempts: 1,
+          lastAttemptAtIso: '2026-11-28T10:00:00.000Z',
+          sentAtIso: '2026-11-28T10:00:00.000Z',
+          templateParameters: ['أحمد محمد علي', 'NSK-2026-123456', '2', '15,800'],
+          messagePreview: 'أهلًا أحمد محمد علي، تم تسجيل طلب التأشيرة السياحية السعودية مع نشكا للسياحة.',
+        },
+        updatedAt: serverTimestamp(),
+      })
+    );
+
+    // 16. Once whatsappConfirmation.status == 'sent', even super_admin cannot downgrade it back to failed
+    const SENT_APP_ID = 'app_wa_sent_0001';
+    const SENT_TRK_KEY = `trk_${'f'.repeat(64)}`;
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      const adminDb = ctx.firestore();
+      await setDoc(
+        doc(adminDb, 'applications', SENT_APP_ID),
+        buildValidApplicationPayload({
+          id: SENT_APP_ID,
+          trackingKey: SENT_TRK_KEY,
+          whatsappConfirmation: {
+            status: 'sent',
+            idempotencyKey: 'wa-confirm-NSK-2026-123456',
+            recipientPhone: '201040009577',
+            attempts: 1,
+            lastAttemptAtIso: '2026-11-28T10:00:00.000Z',
+            sentAtIso: '2026-11-28T10:00:00.000Z',
+            templateParameters: ['أحمد محمد علي', 'NSK-2026-123456', '2', '15,800'],
+            messagePreview: 'أهلًا أحمد محمد علي، تم تسجيل طلب التأشيرة السياحية السعودية مع نشكا للسياحة.',
+          },
+          createdAt: Timestamp.now(),
+          updatedAt: Timestamp.now(),
+        })
+      );
+      await setDoc(
+        doc(adminDb, 'applicationTracking', SENT_TRK_KEY),
+        buildValidTrackingPayload({
+          trackingKey: SENT_TRK_KEY,
+          applicationId: SENT_APP_ID,
+          createdAt: Timestamp.now(),
+          updatedAt: Timestamp.now(),
+        })
+      );
+    });
+
+    await assertFails(
+      updateDoc(doc(superAdminDb, 'applications', SENT_APP_ID), {
+        whatsappConfirmation: {
+          status: 'failed',
+          idempotencyKey: 'wa-confirm-NSK-2026-123456',
+          recipientPhone: '201040009577',
+          attempts: 2,
+          lastAttemptAtIso: '2026-11-28T11:00:00.000Z',
+          failureReason: 'Downgrade attempt',
+          templateParameters: ['أحمد محمد علي', 'NSK-2026-123456', '2', '15,800'],
+          messagePreview: 'أهلًا أحمد محمد علي، تم تسجيل طلب التأشيرة السياحية السعودية مع نشكا للسياحة.',
+        },
+        updatedAt: serverTimestamp(),
+      })
+    );
   } finally {
     await testEnv.cleanup();
   }
 }
+

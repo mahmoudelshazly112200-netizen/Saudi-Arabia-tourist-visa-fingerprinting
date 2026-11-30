@@ -4,6 +4,7 @@ import { AlertCircle, ArrowRight, FileCheck2, Search } from 'lucide-react';
 import { CustomerLayout } from '../../components/layout/CustomerLayout';
 import { TextField } from '../../components/ui/FormControls';
 import { Button } from '../../components/ui/Button';
+import { NashkaIcon } from '../../components/ui/NashkaIcon';
 import {
   ApplicationStatusBadge,
   DocumentStatusBadge,
@@ -20,6 +21,8 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 export function TrackPage() {
   usePageMeta({
     title: 'متابعة حالة طلب التأشيرة | نشكا للسياحة',
+    description:
+      'استعلم عن حالة طلب التأشيرة السياحية السعودية ومراجعة مستنداتك لدى نشكا للسياحة باستخدام رقم الطلب المرجعي ورقم الهاتف',
     robots: 'noindex, follow',
   });
 
@@ -35,7 +38,7 @@ export function TrackPage() {
 
   const executeLookup = useCallback(async (refVal: string, phoneVal: string) => {
     if (!refVal.trim() || !phoneVal.trim()) {
-      setErrorMsg('يرجى إدخال رقم الطلب المرجعي ورقم الهاتف المسجل بالطلب للمتابعة.');
+      setErrorMsg('يرجى إدخال رقم الطلب المرجعي ورقم الهاتف المسجل بالطلب للمتابعة');
       setTrackingResult(null);
       return;
     }
@@ -67,31 +70,33 @@ export function TrackPage() {
 
   return (
     <CustomerLayout>
-      <section className="bg-[#171C91] text-white py-10 sm:py-14">
-        <div className="max-w-3xl mx-auto px-4 min-[390px]:px-5 sm:px-6 lg:px-8">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-[length:var(--text-caption)] font-bold text-[#C5E5FF] hover:text-white mb-4 min-h-[44px]"
-          >
-            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>العودة إلى الصفحة الرئيسية</span>
-          </Link>
-          <h1 className="text-[length:var(--text-h1)] font-bold leading-tight">
-            متابعة حالة طلب التأشيرة السياحية
-          </h1>
-          <p className="mt-3 text-[length:var(--text-body)] font-normal text-[#C5E5FF] leading-relaxed">
+      <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F7FAFE] text-[#17213B] py-4 sm:py-6 border-b border-[#E8EDF4]">
+        <div className="w-full max-w-[960px] mx-auto px-[var(--page-outer-px)] sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <h1 className="text-[20px] sm:text-[26px] lg:text-[28px] font-extrabold leading-tight text-[#161A8D]">
+              متابعة حالة طلب التأشيرة السياحية
+            </h1>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-[length:var(--text-caption)] font-bold text-[#004AAD] hover:text-[#161A8D] min-h-[38px] px-2 -mx-2 rounded-[var(--radius-btn)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
+            >
+              <NashkaIcon icon={ArrowRight} size="sm" tone="inherit" />
+              <span>العودة إلى الصفحة الرئيسية</span>
+            </Link>
+          </div>
+          <p className="mt-1.5 text-[13px] sm:text-[15px] font-normal text-[#525E73] leading-relaxed md:max-w-2xl">
             أدخل رقم الطلب المرجعي المؤكد ورقم الهاتف المسجل للاستعلام المباشر عن حالة مراجعة ملفك
-            ومستنداتك لدى نشكا للسياحة.
+            ومستنداتك لدى نشكا للسياحة
           </p>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 bg-[#F3F7FC]">
-        <div className="max-w-3xl mx-auto px-4 min-[390px]:px-5 sm:px-6 lg:px-8 space-y-6">
+      <section className="py-4 sm:py-10 lg:py-12 bg-[#F3F7FC]">
+        <div className="w-full max-w-[960px] mx-auto px-[var(--page-outer-px)] sm:px-6 space-y-4 md:space-y-6">
           <form
             onSubmit={handleTrackSubmit}
             noValidate
-            className="bg-white rounded-2xl border border-[#E6ECF4] p-5 min-[390px]:p-6 sm:p-8 space-y-6"
+            className="bg-white rounded-2xl border border-[#E6ECF4] p-4 sm:p-7 space-y-5 shadow-[var(--shadow-card)]"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <TextField
@@ -120,7 +125,7 @@ export function TrackPage() {
                 role="alert"
                 className="rounded-xl border border-[#DC3545]/35 bg-[#FDECEE] p-4 flex items-start gap-2.5 text-sm font-medium text-[#DC3545]"
               >
-                <AlertCircle className="w-4 h-4 text-[#DC3545] shrink-0 mt-0.5" aria-hidden="true" />
+                <NashkaIcon icon={AlertCircle} size="sm" tone="destructive" className="mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -128,11 +133,11 @@ export function TrackPage() {
             <Button
               type="submit"
               variant="primary"
-              size="md"
+              size="lg"
               isLoading={isLoading}
-              className="w-full sm:w-auto min-h-[48px]"
+              leadingIcon={Search}
+              className="w-full sm:w-auto"
             >
-              <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{isLoading ? 'جاري البحث...' : 'استعلام عن حالة الطلب'}</span>
             </Button>
           </form>
@@ -142,11 +147,11 @@ export function TrackPage() {
             <section
               data-testid="tracking-result-card"
               aria-live="polite"
-              className="bg-white rounded-2xl border border-[#C5E5FF] p-5 min-[390px]:p-6 sm:p-8 space-y-6 shadow-[var(--shadow-card)]"
+              className="bg-white rounded-2xl border border-[#C5E5FF] p-4 sm:p-8 space-y-6 shadow-[var(--shadow-card)]"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E6ECF4]">
                 <div>
-                  <span className="text-[length:var(--text-caption)] font-medium text-[#68758A] block">
+                  <span className="text-[length:var(--text-caption)] font-medium text-[#525E73] block">
                     رقم المرجع الرسمي
                   </span>
                   <h2
@@ -163,19 +168,19 @@ export function TrackPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                 <div className="p-4 rounded-xl bg-[#F3F7FC] border border-[#E6ECF4]">
-                  <span className="text-xs text-[#68758A] block">اسم المتقدم</span>
+                  <span className="text-xs text-[#525E73] block">اسم المتقدم</span>
                   <span className="font-bold text-[#17213B] block mt-1">
                     {trackingResult.fullName}
                   </span>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F3F7FC] border border-[#E6ECF4]">
-                  <span className="text-xs text-[#68758A] block">تاريخ السفر المتوقع</span>
+                  <span className="text-xs text-[#525E73] block">تاريخ السفر المتوقع</span>
                   <span className="font-bold text-[#17213B] font-en tabular-nums block text-right mt-1" dir="ltr">
                     {trackingResult.expectedTravelDate}
                   </span>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F3F7FC] border border-[#E6ECF4]">
-                  <span className="text-xs text-[#68758A] block">الأفراد وإجمالي الباقة</span>
+                  <span className="text-xs text-[#525E73] block">الأفراد وإجمالي الباقة</span>
                   <span className="font-bold text-[#171C91] tabular-nums block mt-1">
                     {formatApplicantsLabel(trackingResult.applicantsCount)} ·{' '}
                     {formatEgpAmount(trackingResult.totalAmountEgp)} ج.م
@@ -185,19 +190,26 @@ export function TrackPage() {
 
               <div>
                 <h3 className="text-sm font-bold text-[#17213B] mb-3 flex items-center gap-2">
-                  <FileCheck2 className="w-4 h-4 text-[#D5A43B]" aria-hidden="true" />
+                  <NashkaIcon icon={FileCheck2} size="sm" tone="gold" />
                   <span>حالة فحص المستندات المرفوعة</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {trackingResult.documents.map((doc) => (
                     <div
                       key={doc.type}
-                      className="p-3.5 rounded-xl border border-[#E6ECF4] flex items-center justify-between gap-3"
+                      className="p-3.5 rounded-xl border border-[#E6ECF4] space-y-2"
                     >
-                      <span className="text-sm font-semibold text-[#17213B]">{doc.labelAr}</span>
-                      <DocumentStatusBadge
-                        status={doc.verificationStatus as DocumentVerificationStatus}
-                      />
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-semibold text-[#17213B]">{doc.labelAr}</span>
+                        <DocumentStatusBadge
+                          status={doc.verificationStatus as DocumentVerificationStatus}
+                        />
+                      </div>
+                      {doc.replacementReason && (
+                        <p className="text-xs text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2.5 py-1.5 leading-relaxed">
+                          سبب طلب الاستبدال: {doc.replacementReason}
+                        </p>
+                      )}
                     </div>
                   ))}
                 </div>

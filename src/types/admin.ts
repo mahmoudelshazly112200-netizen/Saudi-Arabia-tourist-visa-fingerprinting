@@ -31,6 +31,29 @@ export interface AdminDocumentItem {
   fileSizeBytes: number;
   mimeType: string;
   verificationStatus: DocumentVerificationStatus;
+  replacementReason?: string;
+}
+
+export interface WhatsappConfirmationState {
+  status: 'sent' | 'failed';
+  idempotencyKey: string;
+  recipientPhone: string;
+  attempts: number;
+  lastAttemptAtIso: string;
+  sentAtIso?: string;
+  failureReason?: string;
+  templateParameters: [string, string, string, string];
+  messagePreview: string;
+}
+
+export interface ApplicationHistoryEntry {
+  id: string;
+  timestampIso: string;
+  actorEmail: string;
+  actorRoleAr: string;
+  actionType: 'status_change' | 'document_review' | 'note_update' | 'whatsapp_notification';
+  summaryAr: string;
+  note?: string;
 }
 
 export interface AdminApplicationRecord {
@@ -49,6 +72,8 @@ export interface AdminApplicationRecord {
   explanatoryNotes: string;
   status: ApplicationRecordStatus;
   documents: AdminDocumentItem[];
+  statusHistory?: ApplicationHistoryEntry[];
+  whatsappConfirmation?: WhatsappConfirmationState;
   createdAt: string;
   source: 'backend_persisted' | 'cloud_firestore';
 }
@@ -61,6 +86,17 @@ export interface AdminCustomerSummary {
   currentProfession: string;
   applicationsCount: number;
   lastActivityAt: string;
+  hasSharedPhoneConflict?: boolean;
+  sharedPhoneDistinctNamesCount?: number;
+}
+
+export interface AdminPermissions {
+  viewApplications: boolean;
+  updateApplicationStatus: boolean;
+  reviewDocuments: boolean;
+  manageCustomers: boolean;
+  managePayments: boolean;
+  manageUsersAndRoles: boolean;
 }
 
 export interface RolePermissionMatrix {
@@ -68,14 +104,7 @@ export interface RolePermissionMatrix {
   titleAr: string;
   titleEn: string;
   descriptionAr: string;
-  permissions: {
-    viewApplications: boolean;
-    updateApplicationStatus: boolean;
-    reviewDocuments: boolean;
-    manageCustomers: boolean;
-    managePayments: boolean;
-    manageUsersAndRoles: boolean;
-  };
+  permissions: AdminPermissions;
 }
 
 export type AssignableStaffRole = Exclude<AdminRole, AdminRole.SUPER_ADMIN>;
@@ -89,3 +118,20 @@ export interface StaffDirectoryEntry {
   addedByUid: string;
   createdAtIso?: string;
 }
+
+export interface ProgressiveLeadRecord {
+  id: string;
+  leadSessionId: string;
+  fullName: string;
+  phoneNumber: string;
+  nationality: string;
+  currentProfession: string;
+  status: 'preliminary_lead' | 'converted';
+  sourceStep: 1;
+  createdAt: string;
+  updatedAt: string;
+  convertedReferenceId?: string;
+  convertedAt?: string;
+}
+
+export type IntegrationServiceStatus = 'active' | 'unverified' | 'attention_needed' | 'disabled';

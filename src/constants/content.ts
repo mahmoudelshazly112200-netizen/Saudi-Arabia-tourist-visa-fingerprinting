@@ -6,12 +6,16 @@ import {
   StepItem,
   VisaBenefitCardItem,
 } from '../types/visa';
-import { AdminRole, RolePermissionMatrix } from '../types/admin';
+import {
+  AdminPermissions,
+  AdminRole,
+  AssignableStaffRole,
+  RolePermissionMatrix,
+} from '../types/admin';
 
-import heroArabFamilyRiyadhImg from '../assets/images/hero_arab_family_riyadh_1794659157144.jpg';
-import heroRiyadhWideImg from '../assets/images/hero_riyadh_kingdom_wide_1794662637356.jpg';
+import heroFeaturedImg from '../assets/images/hero_featured_user.webp';
 import heroRiyadhPortraitImg from '../assets/images/hero_riyadh_kingdom_portrait_1794662637800.jpg';
-import umrahCourtyardImg from '../assets/images/umrah_custom_user.png';
+import umrahCourtyardImg from '../assets/images/umrah_custom_user.jpg';
 import makkahHaramImg from '../assets/images/makkah_haram_kaaba_1794659155936.jpg';
 import madinahMosqueImg from '../assets/images/madinah_prophets_mosque_1794659159543.jpg';
 import riyadhSkylineImg from '../assets/images/dest_riyadh_skyline_1794656707534.jpg';
@@ -19,13 +23,12 @@ import alulaRocksImg from '../assets/images/dest_alula_maraya_1794656707628.jpg'
 import alulaNatureImg from '../assets/images/hero_saudi_tourism_1794656705960.jpg';
 import shoppingBoulevardImg from '../assets/images/saudi_shopping_boulevard_1794659161007.jpg';
 import jeddahEventsImg from '../assets/images/dest_jeddah_redsea_1794656707699.jpg';
-import documentsShowcaseImg from '../assets/images/documents_custom_user.png';
+import diriyahHeritageImg from '../assets/images/dest_diriyah_heritage_1794656709969.jpg';
 import familyHospitalityImg from '../assets/images/saudi_family_hospitality_1794682805497.jpg';
 import riyadhSeasonFestivalImg from '../assets/images/riyadh_season_festival_1794682805164.jpg';
 
 export const GENERATED_IMAGES = {
-  heroArabFamilyRiyadh: heroArabFamilyRiyadhImg,
-  heroRiyadhWide: heroRiyadhWideImg,
+  heroFeatured: heroFeaturedImg,
   heroRiyadhPortrait: heroRiyadhPortraitImg,
   umrahCourtyard: umrahCourtyardImg,
   makkahHaram: makkahHaramImg,
@@ -35,114 +38,122 @@ export const GENERATED_IMAGES = {
   alulaNature: alulaNatureImg,
   shoppingBoulevard: shoppingBoulevardImg,
   jeddahEvents: jeddahEventsImg,
-  documentsShowcase: documentsShowcaseImg,
+  diriyahHeritage: diriyahHeritageImg,
   familyHospitality: familyHospitalityImg,
   riyadhSeasonFestival: riyadhSeasonFestivalImg,
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'لماذا نشكا؟', href: '/#why-nashka' },
-  { label: 'المزايا', href: '/#benefits' },
-  { label: 'الأسعار والخدمات', href: '/#pricing' },
+  { label: 'الرسوم', href: '/#pricing' },
+  { label: 'المستندات', href: '/#documents' },
   { label: 'خطوات التقديم', href: '/#steps' },
   { label: 'الأسئلة الشائعة', href: '/#faq' },
+  { label: 'تواصل معنا', href: '/contact' },
+] as const;
+
+export const HERO_TRUST_POINTS = [
+  { id: 'clarity', iconKey: 'fileCheck', label: 'تدقيق شامل للملف' },
+  { id: 'simplicity', iconKey: 'checkCircle', label: 'تقديم منظم وواضح' },
+  { id: 'tracking', iconKey: 'clock', label: 'متابعة مستمرة للطلب' },
+  { id: 'support', iconKey: 'headset', label: 'دعم استشاري مباشر' },
 ] as const;
 
 export const WHY_NASHKA_HEADER = {
-  kicker: 'خدمة متخصصة وموثوقة',
-  title: 'لماذا تختار نشكا؟',
-  description: 'خبرة ومتابعة موثوقة في كل خطوة من رحلتك للحصول على التأشيرة.',
+  title: 'لماذا نشكا؟',
+  description: 'نهتم بتفاصيل رحلتك لراحتك واطمئنانك',
 } as const;
 
 export const WHY_NASHKA_PROMISE = {
-  title: 'مرافقة موثوقة من البداية للنهاية',
-  description: 'نضع دقة ملفك ووضوح الإجراءات في المقام الأول لتخوض تجربتك باطمئنان.',
+  title: 'مرافقة موثوقة',
+  description: 'دقة ملفك ووضوح الإجراءات أولويتنا',
   ctaLabel: 'ابدأ طلب التأشيرة',
 } as const;
 
 export const WHY_NASHKA_CARDS = [
   {
-    id: 'precision',
+    id: 'document-review',
     iconKey: 'fileCheck',
-    title: 'دقة قبل التقديم',
-    description: 'فحص شامل للبيانات والمستندات قبل تقديم الطلب لتفادي أي ملاحظات شكلية.',
+    title: 'مراجعة المستندات',
+    description: 'تدقيق أوراقك وتوضيح الملاحظات مبكرًا',
+    detail: 'نفحص جواز السفر والصورة الشخصية بدقة قبل التقديم لتفادي أي تأخير',
+    featured: false,
   },
   {
-    id: 'clarity',
-    iconKey: 'compass',
-    title: 'وضوح وتوجيه مباشر',
-    description: 'ترتيب عملي ومنظم لكل إجراء يغنيك عن عناء البحث والحيرة في التفاصيل.',
+    id: 'file-preparation',
+    iconKey: 'clipboardList',
+    title: 'تجهيز الملف',
+    description: 'إعداد ملفك واستكمال متطلبات التأشيرة',
+    detail: 'تجهيز نموذج التقديم الإلكتروني والحجوزات المبدئية المطلوبة للملف',
+    featured: false,
   },
   {
-    id: 'followup',
-    iconKey: 'activity',
-    title: 'متابعة أولاً بأول',
-    description: 'تواصل مستمر لإطلاعك على مستجدات حالة طلبك حتى تكتمل الإجراءات.',
+    id: 'appointment-booking',
+    iconKey: 'calendarCheck',
+    title: 'حجز الموعد',
+    description: 'تنسيق موعد تساهيل وإجراءات البصمة',
+    detail: 'ننسّق لك أقرب موعد مناسب لدى مركز تساهيل مع توضيح خطوات الحضور',
+    featured: true,
   },
   {
-    id: 'support',
-    iconKey: 'headset',
-    title: 'دعم متخصص معك',
-    description: 'فريق متخصص متاح للإجابة عن استفساراتك وتقديم المساندة بثقة واهتمام.',
+    id: 'medical-insurance',
+    iconKey: 'shieldPlus',
+    title: 'التأمين الطبي',
+    description: 'توفير التأمين الطبي ضمن الخدمة',
+    detail: 'إصدار وثيقة التأمين الطبي المعتمدة للسفر وإرفاقها مباشرة ضمن ملفك',
+    featured: false,
+  },
+  {
+    id: 'continuous-followup',
+    iconKey: 'bellRing',
+    title: 'متابعة مستمرة',
+    description: 'متابعة طلبك حتى صدور التأشيرة',
+    detail: 'تحديثات واضحة لحالة الطلب خطوة بخطوة وحتى استلام التأشيرة',
+    featured: false,
   },
 ] as const;
 
 export const VISA_BENEFIT_CARDS: VisaBenefitCardItem[] = [
   {
-    id: 'umrah',
+    id: 'free-movement',
     numberLabel: '01',
-    title: 'أداء مناسك العمرة',
-    description: 'أداء العمرة وزيارة المسجد النبوي بيسر.',
-    imageUrl: GENERATED_IMAGES.umrahCourtyard,
-    imageAlt: 'معتمر يرفع يديه بالدعاء أمام الكعبة المشرفة بالمسجد الحرام',
-    featured: true,
-    imagePosition: 'top',
+    iconKey: 'mobility',
+    title: 'حرية التنقل',
+    description: 'التنقل بحرية في جميع مناطق المملكة',
   },
   {
-    id: 'explore-kingdom',
+    id: 'perform-umrah',
     numberLabel: '02',
-    title: 'استكشاف المملكة',
-    description: 'جولات حرة بين مدن المملكة ومعالمها.',
-    imageUrl: GENERATED_IMAGES.riyadhSkyline,
-    imageAlt: 'أفق مدينة الرياض وبرج المملكة وقت الغروب',
-    featured: true,
-    imagePosition: 'center',
+    iconKey: 'umrah',
+    title: 'أداء العمرة',
+    description: 'إمكانية أداء مناسك العمرة بسهولة',
   },
   {
-    id: 'visit-relatives',
+    id: 'no-medical-tests',
     numberLabel: '03',
-    title: 'زيارة الأهل والأصدقاء',
-    description: 'لقاء الأحبة وقضاء أوقات عائلية دافئة.',
-    imageUrl: GENERATED_IMAGES.familyHospitality,
-    imageAlt: 'لقاء عائلي عربي دافئ وتقديم القهوة السعودية في المملكة',
-    imagePosition: 'center',
+    iconKey: 'no-medical',
+    title: 'بدون فحوصات',
+    description: 'لا يتطلب كشفًا أو فحصًا طبيًا',
   },
   {
-    id: 'seasons-events',
+    id: 'no-sponsor',
     numberLabel: '04',
-    title: 'الفعاليات والمواسم',
-    description: 'حضور المواسم والفعاليات طوال العام.',
-    imageUrl: GENERATED_IMAGES.riyadhSeasonFestival,
-    imageAlt: 'أجواء الفعاليات والمواسم السعودية المضاءة ليلاً في الرياض',
-    imagePosition: 'center',
+    iconKey: 'no-sponsor',
+    title: 'بدون كفيل',
+    description: 'لا يتطلب كفيلًا أو قريبًا بالسعودية',
   },
   {
-    id: 'shopping-entertainment',
+    id: 'no-mahram',
     numberLabel: '05',
-    title: 'التسوق والترفيه',
-    description: 'مجمعات عصرية وتجارب ترفيهية رائعة.',
-    imageUrl: GENERATED_IMAGES.shoppingBoulevard,
-    imageAlt: 'ممشى تسوق وترفيه حديث في السعودية وقت المساء',
-    imagePosition: 'center',
+    iconKey: 'no-mahram',
+    title: 'بدون محرم',
+    description: 'لا يُشترط وجود محرم للسيدات',
   },
   {
-    id: 'heritage-nature',
+    id: 'all-ages',
     numberLabel: '06',
-    title: 'التراث والطبيعة',
-    description: 'اكتشف المواقع التراثية وطبيعة العلا.',
-    imageUrl: GENERATED_IMAGES.alulaNature,
-    imageAlt: 'التكوينات الصخرية والطبيعة الصحراوية الساحرة في العلا',
-    imagePosition: 'center',
+    iconKey: 'all-ages',
+    title: 'جميع الأعمار',
+    description: 'متاحة لمختلف الفئات العمرية',
   },
 ];
 
@@ -152,54 +163,69 @@ export const VISA_SPEC_CARDS = [
     iconKey: 'calendar',
     label: 'صلاحية التأشيرة',
     value: '90 يومًا',
+    note: 'فترة صلاحية ممتدة لترتيب موعد سفرك بمرونة',
   },
   {
     id: 'stay-duration',
     iconKey: 'clock',
     label: 'مدة الإقامة',
     value: '90 يومًا',
+    note: 'مدة إقامة متاحة للتنقل وزيارة معالم المملكة',
   },
   {
     id: 'entries',
     iconKey: 'logIn',
     label: 'عدد مرات الدخول',
     value: 'مرة واحدة',
+    note: 'دخول واحد خلال فترة الصلاحية المعتمدة للتأشيرة',
   },
   {
     id: 'processing-time',
     iconKey: 'timer',
-    label: 'مدة الإصدار',
+    label: 'مدة الإصدار المعتادة',
     value: '3 أيام عمل',
+    note: 'معالجة سريعة بعد استكمال الملف وإجراء البصمة',
   },
 ] as const;
 
-export const BIOMETRIC_NOTICE_TEXT = 'البصمة الحيوية: موعد البصمة مطلوب لدى مركز تساهيل.';
+export const BIOMETRIC_NOTICE_TEXT = 'البصمة الحيوية: يتطلب الحضور الشخصي لتسجيل البصمة';
+
+export const BIOMETRIC_REQUIREMENT_CALLOUT = {
+  title: 'البصمة الحيوية',
+  description: 'يتطلب الحضور الشخصي لتسجيل البصمة',
+} as const;
 
 /**
  * Mandatory Constraint from Section 06:
  * Exact 6 approved inclusions without adding or deleting any item.
  */
 export const PACKAGE_INCLUSIONS = [
-  'تقديم طلب التأشيرة وسداد رسوم إنجاز',
+  'حجز موعد البصمة عبر تساهيل',
   'إصدار وثيقة التأمين الطبي المعتمدة',
-  'حجز موعد البصمة عبر مركز تساهيل',
-  'حجز مبدئي لتذاكر الطيران والإقامة بالفندق',
-  'تدقيق شامل على الملف وكافة المستندات',
-  'متابعة مستمرة للطلب حتى صدور التأشيرة',
+  'حجز مبدئي لتذاكر الطيران الدولية',
+  'حجز مبدئي للإقامة بأحد الفنادق',
+  'مراجعة شاملة لكافة مستندات طلبك',
+  'متابعة مستمرة حتى صدور التأشيرة',
 ] as const;
 
 export const JOURNEY_DESTINATIONS: JourneyDestinationCardItem[] = [
   {
     id: 'dest-riyadh',
     city: 'الرياض',
-    landmark: 'برج المملكة وأفق العاصمة',
+    landmark: 'الحداثة والحياة العصرية',
     imageUrl: GENERATED_IMAGES.riyadhSkyline,
   },
   {
     id: 'dest-jeddah',
     city: 'جدة',
-    landmark: 'كورنيش جدة والبحر الأحمر',
+    landmark: 'سحر البحر الأحمر',
     imageUrl: GENERATED_IMAGES.jeddahEvents,
+  },
+  {
+    id: 'dest-alula',
+    city: 'العلا',
+    landmark: 'وجهة الطبيعة والتراث',
+    imageUrl: GENERATED_IMAGES.alulaRocks,
   },
   {
     id: 'dest-makkah',
@@ -215,12 +241,22 @@ export const JOURNEY_DESTINATIONS: JourneyDestinationCardItem[] = [
   },
 ];
 
+export const ALL_DESTINATIONS_GUIDE: JourneyDestinationCardItem[] = [
+  ...JOURNEY_DESTINATIONS,
+  {
+    id: 'dest-diriyah',
+    city: 'الدرعية التاريخية',
+    landmark: 'حي الطريف والتراث السعودي',
+    imageUrl: GENERATED_IMAGES.diriyahHeritage,
+  },
+];
+
 export const REQUIRED_DOCUMENTS_CARDS = [
   {
     id: 'doc-passport',
     iconKey: 'passport',
-    title: 'صورة جواز السفر',
-    description: 'ساري لمدة لا تقل عن 6 أشهر.',
+    title: 'جواز السفر',
+    description: 'ساري ستة أشهر على الأقل',
     timingLabel: 'عند بدء التقديم',
     isBiometricOnly: false,
   },
@@ -228,43 +264,43 @@ export const REQUIRED_DOCUMENTS_CARDS = [
     id: 'doc-photo',
     iconKey: 'photo',
     title: 'صورة شخصية',
-    description: 'صورة حديثة بمقاس 4×6 سم.',
+    description: 'حديثة بمقاس 4×6 سم واضحة',
     timingLabel: 'عند بدء التقديم',
     isBiometricOnly: false,
   },
   {
     id: 'doc-bank',
     iconKey: 'bank',
-    title: 'كشف حساب بنكي',
-    description: 'برصيد يبدأ من 50,000 ج.م.',
+    title: 'كشف حساب',
+    description: 'برصيد يبدأ من 50,000 جنيه',
     timingLabel: 'أثناء إجراء البصمة',
     isBiometricOnly: true,
   },
 ] as const;
 
 export const DOCUMENTS_EXPLANATORY_NOTE =
-  'كشف الحساب البنكي يُطلب فقط أثناء إجراء البصمة، وليس ضمن مستندات بدء التقديم.';
+  'كشف الحساب البنكي يُطلب فقط أثناء إجراء البصمة، وليس ضمن مستندات بدء التقديم';
 
 export const APPLICATION_STEPS: StepItem[] = [
   {
     stepNumber: '01',
-    title: 'المستندات',
-    description: 'أرسل جواز السفر والصورة الشخصية.',
+    title: 'طلب إنجاز',
+    description: 'مراجعة المستندات وتقديم الطلب إلكترونيًا',
   },
   {
     stepNumber: '02',
-    title: 'المراجعة',
-    description: 'ندقق المستندات ونجهز طلبك.',
+    title: 'حجز البصمة',
+    description: 'تنسيق موعد البصمة لدى تساهيل',
   },
   {
     stepNumber: '03',
-    title: 'البصمة',
-    description: 'نحجز لك موعد إجراء البصمة.',
+    title: 'التأمين الطبي',
+    description: 'إصدار وثيقة التأمين الطبي المعتمدة',
   },
   {
     stepNumber: '04',
-    title: 'المتابعة',
-    description: 'نتابع طلبك حتى صدور التأشيرة.',
+    title: 'متابعة التأشيرة',
+    description: 'متابعة الطلب حتى صدور التأشيرة',
   },
 ];
 
@@ -275,18 +311,21 @@ export const BANK_STATEMENT_OPTIONS: {
 }[] = [
   {
     value: BankStatementStatus.AVAILABLE_IF_REQUESTED,
-    labelAr: 'متوفر',
-    descriptionAr: 'لديّ كشف حساب بنكي برصيد لا يقل عن 50,000 جنيه مصري، وسأقدمه أثناء البصمة.',
+    labelAr: 'متوفر وجاهز لموعد تساهيل',
+    descriptionAr:
+      'لديّ كشف حساب بنكي برصيد لا يقل عن 50,000 جنيه مصري، وسأقدمه لاحقاً أثناء موعد البصمة فقط',
   },
   {
     value: BankStatementStatus.NOT_AVAILABLE_CURRENTLY,
-    labelAr: 'قيد التجهيز',
-    descriptionAr: 'أعمل على تجهيز كشف الحساب قبل موعد البصمة.',
+    labelAr: 'أجهّزه قبل موعد البصمة',
+    descriptionAr:
+      'سأبدأ الملف الآن بجواز السفر والصورة الشخصية فقط، وسأجهز كشف الحساب قبل موعد البصمة في تساهيل',
   },
   {
     value: BankStatementStatus.NEED_CONSULTATION,
-    labelAr: 'أحتاج إلى استشارة',
-    descriptionAr: 'أرغب في استشارة فريق نشكا بشأن متطلبات كشف الحساب.',
+    labelAr: 'أحتاج إلى استشارة من نشكا',
+    descriptionAr:
+      'أرغب في استشارة فريق نشكا حول بدائل وتفاصيل كشف الحساب المطلوب عند موعد البصمة',
   },
 ];
 
@@ -304,79 +343,101 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'cost_fees',
     question: 'كم تبلغ تكلفة خدمة التأشيرة السياحية؟',
     answer:
-      'تبلغ تكلفة خدمة التأشيرة السياحية السعودية 9,500 ج.م للفرد الواحد، وتشمل خدمات الباقة الست المعتمدة الموضحة في قسم الأسعار والخدمات.',
+      'تبلغ التكلفة الإجمالية 7,900 جنيه للفرد الواحد، وتشمل:\n- حجز موعد البصمة عبر تساهيل\n- إصدار وثيقة التأمين الطبي المعتمدة\n- حجوزات مبدئية للطيران والإقامة الفندقية\n- مراجعة شاملة لجميع مستندات الطلب\n- المتابعة المستمرة حتى صدور التأشيرة\nلا تشمل التكلفة تذاكر السفر أو الإقامة الفعلية',
   },
   {
     id: 'faq-2',
     category: 'documents_biometrics',
     question: 'ما هي المستندات المطلوبة لبدء الطلب؟',
     answer:
-      'لبدء الطلب عبر المنصة تحتاج فقط إلى مستندين عند بدء التقديم: صورة جواز السفر (ساري لمدة لا تقل عن 6 أشهر)، وصورة شخصية (صورة حديثة بمقاس 4×6 سم).',
+      '- صورة جواز سفر ساري لمدة 6 أشهر على الأقل\n- صورة شخصية حديثة بمقاس 4×6 سم',
   },
   {
     id: 'faq-3',
     category: 'documents_biometrics',
     question: 'هل كشف الحساب البنكي مطلوب عند بدء التقديم؟',
     answer:
-      'لا، كشف الحساب البنكي (برصيد لا يقل عن 50,000 جنيه مصري) يُطلب فقط أثناء إجراء البصمة لدى مركز تساهيل، وليس عند بدء التقديم.',
+      'لا، لا يُطلب كشف الحساب عند بدء التقديم، وإنما يُطلب أثناء إجراء البصمة في مركز تساهيل، برصيد يبدأ من 50,000 جنيه',
   },
   {
     id: 'faq-4',
     category: 'processing_rules',
     question: 'كم تستغرق مدة معالجة واستخراج التأشيرة؟',
     answer:
-      'تبلغ مدة الإصدار المعتادة 3 أيام عمل بعد استكمال التقديم وإجراء البصمة، بصلاحية 90 يومًا ومدة إقامة 90 يومًا لدخول مرة واحدة.',
+      'تختلف مدة المعالجة وفقًا لإجراءات الجهات المختصة، ولا يمكن ضمان موعد محدد لصدور التأشيرة',
   },
   {
     id: 'faq-5',
     category: 'documents_biometrics',
     question: 'هل يشترط الذهاب إلى مركز تساهيل شخصيًا؟',
     answer:
-      'نعم، الحضور لإجراء البصمة الحيوية لدى مركز تساهيل مطلوب، ويتولى فريق نشكا حجز الموعد ضمن خدمات الباقة.',
+      'نعم، يشترط الحضور الشخصي لمركز تساهيل لتسجيل البصمة الحيوية واستكمال الإجراءات المطلوبة',
   },
   {
     id: 'faq-6',
     category: 'processing_rules',
     question: 'هل قبول التأشيرة مضمون 100%؟',
     answer:
-      'نراجع الملف وندقق المستندات بأعلى دقة، لكن قرار قبول وإصدار التأشيرة النهائي يخضع حصريًا للجهات الرسمية المختصة بالمملكة دون ضمان مسبق.',
+      'لا، قرار إصدار التأشيرة يخضع لتقييم الجهات المختصة بالمملكة، ولا يمكن ضمان الموافقة',
   },
   {
     id: 'faq-7',
     category: 'processing_rules',
     question: 'هل تسمح التأشيرة السياحية بأداء مناسك العمرة؟',
     answer:
-      'نعم، تتيح التأشيرة السياحية أداء مناسك العمرة وزيارة المسجد الحرام والمسجد النبوي، إلى جانب زيارة مدن وفعاليات المملكة وفق الضوابط الرسمية.',
+      'نعم، تسمح التأشيرة السياحية بأداء مناسك العمرة، وفقًا للضوابط والتعليمات المعمول بها',
   },
   {
     id: 'faq-8',
     category: 'cost_fees',
     question: 'هل توجد أي رسوم أو مصاريف إضافية غير معلنة؟',
     answer:
-      'السعر المعلن هو 9,500 ج.م للفرد الواحد، ويشمل تقديم طلب التأشيرة وسداد رسوم إنجاز، إصدار وثيقة التأمين الطبي المعتمدة، حجز موعد البصمة عبر مركز تساهيل، حجز مبدئي لتذاكر الطيران والإقامة بالفندق، تدقيق شامل على الملف وكافة المستندات، ومتابعة مستمرة للطلب حتى صدور التأشيرة.',
+      'التكلفة الموضحة تشمل الخدمات المذكورة، ولا تشمل تذاكر السفر أو الإقامة الفعلية أو أي رسوم إضافية قد تفرضها الجهات المختصة',
   },
   {
     id: 'faq-9',
     category: 'application_tracking',
     question: 'كيف أبدأ في تقديم طلب التأشيرة الآن؟',
     answer:
-      'اضغط على «ابدأ طلب التأشيرة الآن» للانتقال إلى صفحة التقديم، ثم أدخل بياناتك وارفع صورة جواز السفر والصورة الشخصية وأرسل الطلب للمراجعة مع فريق نشكا.',
+      'يمكنك بدء الطلب بالتواصل معنا وإرسال صورة جواز السفر والصورة الشخصية لمراجعة المستندات واستكمال الإجراءات',
   },
   {
     id: 'faq-10',
     category: 'processing_rules',
     question: 'ما هي السياسة المتبعة في حال تعذر صدور التأشيرة؟',
     answer:
-      'في حال تعذر صدور التأشيرة نتيجة إجراءات الاستقصاء أو مراجعة الجهات المختصة، يتم التواصل مع العميل لمراجعة حالة الطلب وتوضيح الإجراءات المتاحة وفقًا لشروط الخدمة والسياسات المعتمدة لدى نشكا. ولا يُعد تعذر إصدار التأشيرة بحد ذاته ضمانًا لاسترداد أي مبالغ، إذ تخضع معالجة الحالة لمراجعة تفاصيل الطلب والرسوم المدفوعة وشروط الخدمة.',
+      'تخضع الرسوم وسياسة الاسترداد لطبيعة الخدمات المنفذة والرسوم المدفوعة للجهات ومقدمي الخدمات، ويتم توضيح الشروط قبل بدء الإجراءات',
+  },
+];
+
+export const ADMIN_ROLE_LABELS_AR: Record<AdminRole, string> = {
+  [AdminRole.SUPER_ADMIN]: 'المدير العام',
+  [AdminRole.VISA_OPERATIONS_MANAGER]: 'مدير عمليات التأشيرات',
+  [AdminRole.DOCUMENT_REVIEWER]: 'مراجع المستندات',
+  [AdminRole.CUSTOMER_SUPPORT]: 'مسؤول خدمة العملاء',
+};
+
+export const ASSIGNABLE_ROLE_OPTIONS: { value: AssignableStaffRole; labelAr: string }[] = [
+  {
+    value: AdminRole.VISA_OPERATIONS_MANAGER,
+    labelAr: ADMIN_ROLE_LABELS_AR[AdminRole.VISA_OPERATIONS_MANAGER],
+  },
+  {
+    value: AdminRole.DOCUMENT_REVIEWER,
+    labelAr: ADMIN_ROLE_LABELS_AR[AdminRole.DOCUMENT_REVIEWER],
+  },
+  {
+    value: AdminRole.CUSTOMER_SUPPORT,
+    labelAr: ADMIN_ROLE_LABELS_AR[AdminRole.CUSTOMER_SUPPORT],
   },
 ];
 
 export const ADMIN_ROLES_MATRIX: RolePermissionMatrix[] = [
   {
     role: AdminRole.SUPER_ADMIN,
-    titleAr: 'مدير النظام العام',
+    titleAr: ADMIN_ROLE_LABELS_AR[AdminRole.SUPER_ADMIN],
     titleEn: 'Super Admin',
-    descriptionAr: 'صلاحيات كاملة لإدارة النظام، الموظفين، الأدوار، الطلبات، العملاء، وسجلات النشاط.',
+    descriptionAr: 'صلاحيات كاملة لإدارة النظام، الموظفين، الأدوار، الطلبات، العملاء، وسجلات النشاط',
     permissions: {
       viewApplications: true,
       updateApplicationStatus: true,
@@ -388,9 +449,9 @@ export const ADMIN_ROLES_MATRIX: RolePermissionMatrix[] = [
   },
   {
     role: AdminRole.VISA_OPERATIONS_MANAGER,
-    titleAr: 'مدير عمليات التأشيرات',
+    titleAr: ADMIN_ROLE_LABELS_AR[AdminRole.VISA_OPERATIONS_MANAGER],
     titleEn: 'Visa Operations Manager',
-    descriptionAr: 'إدارة دورة حياة طلبات التأشيرات، تحديث الحالات، واعتماد الملفات الجاهزة للمعالجة.',
+    descriptionAr: 'إدارة دورة حياة طلبات التأشيرات، تحديث الحالات، واعتماد الملفات الجاهزة للمعالجة',
     permissions: {
       viewApplications: true,
       updateApplicationStatus: true,
@@ -402,9 +463,9 @@ export const ADMIN_ROLES_MATRIX: RolePermissionMatrix[] = [
   },
   {
     role: AdminRole.DOCUMENT_REVIEWER,
-    titleAr: 'مراجع المستندات',
+    titleAr: ADMIN_ROLE_LABELS_AR[AdminRole.DOCUMENT_REVIEWER],
     titleEn: 'Document Reviewer',
-    descriptionAr: 'فحص وضوح وصلاحية جوازات السفر والصور الشخصية المرفوعة وطلب الاستبدال عند الحاجة.',
+    descriptionAr: 'فحص وضوح وصلاحية جوازات السفر والصور الشخصية المرفوعة وطلب الاستبدال عند الحاجة',
     permissions: {
       viewApplications: true,
       updateApplicationStatus: false,
@@ -416,9 +477,9 @@ export const ADMIN_ROLES_MATRIX: RolePermissionMatrix[] = [
   },
   {
     role: AdminRole.CUSTOMER_SUPPORT,
-    titleAr: 'مسؤول خدمة العملاء',
+    titleAr: ADMIN_ROLE_LABELS_AR[AdminRole.CUSTOMER_SUPPORT],
     titleEn: 'Customer Support',
-    descriptionAr: 'متابعة استفسارات العملاء والاطلاع على حالة الطلبات والملاحظات التوضيحية.',
+    descriptionAr: 'متابعة استفسارات العملاء والاطلاع على حالة الطلبات والملاحظات التوضيحية',
     permissions: {
       viewApplications: true,
       updateApplicationStatus: false,
@@ -429,3 +490,18 @@ export const ADMIN_ROLES_MATRIX: RolePermissionMatrix[] = [
     },
   },
 ];
+
+export const EMPTY_ADMIN_PERMISSIONS: AdminPermissions = {
+  viewApplications: false,
+  updateApplicationStatus: false,
+  reviewDocuments: false,
+  manageCustomers: false,
+  managePayments: false,
+  manageUsersAndRoles: false,
+};
+
+export function getPermissionsForRole(role: AdminRole | null | undefined): AdminPermissions {
+  if (!role) return EMPTY_ADMIN_PERMISSIONS;
+  const matched = ADMIN_ROLES_MATRIX.find((item) => item.role === role);
+  return matched ? matched.permissions : EMPTY_ADMIN_PERMISSIONS;
+}

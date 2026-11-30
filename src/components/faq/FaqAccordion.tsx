@@ -4,11 +4,54 @@ import { CONTACT_CONFIG } from '../../constants/brand';
 import { FAQ_CATEGORIES, FAQ_ITEMS } from '../../constants/content';
 import { FaqCategory, FaqItem } from '../../types/visa';
 import { Button } from '../ui/Button';
+import { NashkaIcon } from '../ui/NashkaIcon';
+import { trackWhatsAppClick } from '../../tracking/trackingManager';
 
 interface FaqAccordionProps {
   items?: FaqItem[];
   enableFiltering?: boolean;
   columns?: 1 | 2;
+}
+
+function FormattedFaqAnswer({ answer }: { answer: string }) {
+  const lines = answer.split('\n').map((line) => line.trim()).filter(Boolean);
+  const blocks: Array<{ type: 'p'; text: string } | { type: 'ul'; items: string[] }> = [];
+
+  for (const line of lines) {
+    if (line.startsWith('- ')) {
+      const itemText = line.slice(2).trim();
+      const lastBlock = blocks[blocks.length - 1];
+      if (lastBlock && lastBlock.type === 'ul') {
+        lastBlock.items.push(itemText);
+      } else {
+        blocks.push({ type: 'ul', items: [itemText] });
+      }
+    } else {
+      blocks.push({ type: 'p', text: line });
+    }
+  }
+
+  return (
+    <div className="space-y-2 text-right font-body text-[14px] sm:text-[15.5px] font-normal text-[#17213B] leading-[1.72] sm:leading-[1.78]">
+      {blocks.map((block, index) =>
+        block.type === 'ul' ? (
+          <ul key={`ul-${index}`} className="space-y-1.5 pr-1">
+            {block.items.map((bullet, bulletIdx) => (
+              <li key={`li-${bulletIdx}`} className="flex items-start gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0 mt-[10px]"
+                />
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p key={`p-${index}`}>{block.text}</p>
+        )
+      )}
+    </div>
+  );
 }
 
 export function FaqAccordion({
@@ -71,54 +114,81 @@ export function FaqAccordion({
       <div
         key={item.id}
         data-open={isOpen ? 'true' : 'false'}
-        className={`nashka-card nashka-card--faq !p-0 overflow-hidden transition-[box-shadow,border-color] duration-200 ${
-          isOpen ? 'border-[#D5A43B]/45' : ''
+        className={`relative rounded-[18px] border overflow-hidden transition-[box-shadow,border-color,background-color] duration-200 ${
+          isOpen
+            ? 'border-[#97C2FA] bg-[#EAF3FC] shadow-[0_8px_22px_-12px_rgba(22,26,141,0.14)]'
+            : 'border-[#E2EBF6] bg-white hover:border-[#C5E5FF] shadow-[0_4px_14px_-10px_rgba(22,26,141,0.06)]'
         }`}
       >
-        <h3>
+        {isOpen && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-l from-transparent via-[#D6AD55]/85 to-transparent"
+          />
+        )}
+
+        <h3 className="font-heading">
           <button
             id={buttonId}
             type="button"
             aria-expanded={isOpen}
             aria-controls={panelId}
             onClick={() => toggleItem(item.id)}
-            className="w-full min-h-[54px] px-4 sm:px-5 lg:px-6 py-3.5 sm:py-4 text-right flex items-center justify-between gap-3 sm:gap-4 hover:bg-[#F3F7FC]/75 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#171C91]"
+            className={`w-full min-h-[54px] sm:min-h-[72px] px-2.5 py-3 sm:px-5 sm:py-4 text-right flex items-center justify-between gap-1.5 sm:gap-3.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#161A8D] ${
+              isOpen ? 'bg-[#EAF3FC]' : 'hover:bg-[#F5F9FE]'
+            }`}
           >
-            <span className="flex items-center gap-3 min-w-0">
-              <span className="nashka-card-index nashka-card-index--inline font-en tabular-nums shrink-0 select-none">
+            <span className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 text-right">
+              <span
+                className={`inline-flex items-center justify-center font-heading text-[11px] sm:text-xs font-extrabold leading-none tabular-nums shrink-0 select-none transition-colors sm:w-7 sm:h-7 sm:rounded-lg sm:border ${
+                  isOpen
+                    ? 'text-[#161A8D] sm:bg-[#161A8D] sm:text-white sm:border-[#161A8D]'
+                    : 'text-[#876216] sm:bg-[#FCF9F0] sm:text-[#876216] sm:border-[#D6AD55]/55'
+                }`}
+              >
                 {numLabel}
               </span>
-              <span className="text-[length:var(--text-body)] font-bold text-[#17213B] leading-[1.45]">
+              <span
+                className={`font-heading flex-1 text-right text-[12px] min-[360px]:text-[12.5px] min-[400px]:text-[13.5px] sm:text-[16px] font-bold leading-[1.45] sm:leading-[1.5] ${
+                  isOpen ? 'text-[#161A8D]' : 'text-[#17213B]'
+                }`}
+              >
                 {item.question}
               </span>
             </span>
+
             <span
-              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors border-[1.5px] ${
+              className={`w-6 h-6 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors border ${
                 isOpen
-                  ? 'border-[#D5A43B] bg-[#FCF9F0] text-[#171C91]'
-                  : 'border-[#D5A43B]/45 bg-[#F3F7FC] text-[#171C91]'
+                  ? 'border-[#161A8D] bg-[#161A8D] text-white'
+                  : 'border-[#C5E5FF] bg-[#F4F8FC] text-[#161A8D]'
               }`}
             >
-              <ChevronDown
-                className={`w-4 h-4 transition-transform duration-200 ${
-                  isOpen ? 'rotate-180' : ''
-                }`}
-                aria-hidden="true"
+              <NashkaIcon
+                icon={ChevronDown}
+                size="sm"
+                tone={isOpen ? 'gold' : 'primary'}
+                className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
               />
             </span>
           </button>
         </h3>
 
-        {isOpen && (
-          <div
-            id={panelId}
-            role="region"
-            aria-labelledby={buttonId}
-            className="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 pt-3 border-t border-[#E6ECF4] text-[length:var(--text-body)] font-normal text-[#68758A] leading-[1.65]"
-          >
-            <p>{item.answer}</p>
+        <div
+          id={panelId}
+          role="region"
+          aria-labelledby={buttonId}
+          aria-hidden={!isOpen}
+          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+          }`}
+        >
+          <div className={`overflow-hidden ${isOpen ? 'visible' : 'invisible'}`}>
+            <div className="px-3 sm:px-5 pb-4 sm:pb-5 pt-3 sm:pt-3.5 border-t border-[#C5E5FF] bg-[#EAF3FC]">
+              <FormattedFaqAnswer answer={item.answer} />
+            </div>
           </div>
-        )}
+        </div>
       </div>
     );
   };
@@ -130,48 +200,56 @@ export function FaqAccordion({
   return (
     <div className="space-y-6">
       {enableFiltering && (
-        <div className="bg-white rounded-2xl border border-[#E6ECF4] p-4 sm:p-5 space-y-4 shadow-[var(--shadow-card)]">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div className="bg-white rounded-2xl border border-[#E6ECF4] p-3 sm:p-5 space-y-3 sm:space-y-4 shadow-[var(--shadow-card)]">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
             <div className="relative flex-1">
-              <Search
-                className="w-4 h-4 text-[#68758A] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
+              <NashkaIcon
+                icon={Search}
+                size="sm"
+                tone="muted"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="ابحث عن سؤال (مثال: كشف الحساب، العمرة، تساهيل، التكلفة...)"
+                placeholder="ابحث في الأسئلة الشائعة..."
                 aria-label="ابحث في الأسئلة الشائعة"
-                className="w-full min-h-[48px] pr-10 pl-10 py-2 rounded-xl border border-[#E6ECF4] bg-[#F3F7FC] text-base text-[#17213B] placeholder:text-[#68758A]/70 focus:outline-none focus:border-[#171C91] focus:bg-white transition-colors"
+                className={[
+                  'w-full min-h-[46px] sm:min-h-[48px] pr-10 py-2 rounded-[var(--radius-btn)] border border-[#E8EDF4] bg-[#F4F8FC] text-[14px] sm:text-base text-[#17213B] placeholder:text-[#525E73]/75 focus:outline-none focus:border-[#161A8D] focus:bg-white transition-colors',
+                  searchQuery ? 'pl-10' : 'pl-3.5',
+                ].join(' ')}
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="مسح البحث"
-                  className="w-8 h-8 rounded-lg text-[#68758A] hover:text-[#17213B] flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 cursor-pointer"
+                  className="w-10 h-10 md:w-9 md:h-9 rounded-[var(--radius-btn)] text-[#525E73] hover:text-[#0B0B0D] flex items-center justify-center absolute left-1 top-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
                 >
-                  <X className="w-4 h-4" aria-hidden="true" />
+                  <NashkaIcon icon={X} size="sm" tone="muted" />
                 </button>
               )}
             </div>
 
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="md"
               onClick={handleToggleAll}
               disabled={filteredItems.length === 0}
-              className="min-h-[48px] px-4 py-2 rounded-xl border border-[#E6ECF4] bg-white hover:bg-[#F3F7FC] text-[length:var(--text-btn)] font-bold text-[#004AAD] inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
+              leadingIcon={ChevronsDownUp}
+              leadingIconClassName="text-[#D6AD55]"
+              className="min-h-[44px]"
             >
-              <ChevronsDownUp className="w-4 h-4 text-[#D5A43B]" aria-hidden="true" />
               <span>{allFilteredOpen ? 'إغلاق جميع الإجابات' : 'فتح جميع الإجابات'}</span>
-            </button>
+            </Button>
           </div>
 
           <div
             role="tablist"
             aria-label="تصنيف الأسئلة الشائعة"
-            className="flex flex-wrap items-center gap-2 pt-1"
+            className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5"
           >
             {FAQ_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.value;
@@ -183,10 +261,10 @@ export function FaqAccordion({
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(cat.value)}
                   className={[
-                    'min-h-[42px] px-4 py-1.5 rounded-xl text-[length:var(--text-caption)] font-bold transition-colors cursor-pointer border',
+                    'whitespace-nowrap min-h-[38px] px-2.5 sm:px-4 py-1.5 rounded-[var(--radius-btn)] text-[12px] sm:text-[length:var(--text-caption)] font-bold transition-colors cursor-pointer border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]',
                     isSelected
-                      ? 'bg-[#171C91] text-white border-[#171C91]'
-                      : 'bg-[#F3F7FC] text-[#17213B] border-[#E6ECF4] hover:border-[#C5E5FF] hover:text-[#004AAD]',
+                      ? 'bg-[#161A8D] text-white border-[#161A8D]'
+                      : 'bg-[#F4F8FC] text-[#17213B] border-[#E8EDF4] hover:border-[#C5E5FF] hover:text-[#161A8D]',
                   ].join(' ')}
                 >
                   {cat.label}
@@ -198,47 +276,57 @@ export function FaqAccordion({
       )}
 
       {filteredItems.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-[#E6ECF4] p-8 sm:p-10 text-center space-y-4">
-          <p className="text-[length:var(--text-h3)] font-bold text-[#17213B]">
+        <div className="bg-white rounded-2xl border border-[#E8EDF4] p-6 sm:p-10 text-center space-y-4">
+          <p className="font-heading text-[length:var(--text-h3)] font-bold text-[#17213B]">
             لم يتم العثور على أسئلة مطابقة لبحثك
           </p>
-          <p className="text-[length:var(--text-body)] text-[#68758A] max-w-md mx-auto">
-            تواصل مع فريق نشكا للسياحة مباشرة عبر واتساب للإجابة عن سؤالك بشكل فوري ودقيق.
+          <p className="font-body text-[length:var(--text-body)] text-[#475569] max-w-md mx-auto">
+            تواصل مع فريق نشكا للسياحة مباشرة عبر واتساب للإجابة عن سؤالك بشكل فوري ودقيق
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Button
               href={CONTACT_CONFIG.getWhatsappHref()}
               target="_blank"
               rel="noopener noreferrer"
-              variant="primary"
+              onClick={() =>
+                trackWhatsAppClick({
+                  button_name: 'faq_empty_search_whatsapp',
+                  button_location: 'faq_accordion_empty_state',
+                  section_name: 'faq',
+                  event_source: 'faq_accordion',
+                })
+              }
+              variant="whatsapp"
               size="md"
+              leadingIcon={MessageCircle}
+              leadingIconClassName="text-[#D6AD55]"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>اسأل فريق نشكا عبر واتساب</span>
             </Button>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="md"
               onClick={() => {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="min-h-[48px] px-4 py-2 rounded-xl border border-[#E6ECF4] text-[length:var(--text-btn)] font-bold text-[#004AAD] hover:bg-[#F3F7FC] cursor-pointer"
             >
               إعادة ضبط التصفية
-            </button>
+            </Button>
           </div>
         </div>
       ) : columns === 2 ? (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 items-start">
-          <div className="flex flex-col gap-4 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-[var(--grid-gap)] items-start">
+          <div className="flex flex-col gap-2.5 sm:gap-4 items-stretch">
             {firstColumnItems.map(renderFaqCard)}
           </div>
-          <div className="flex flex-col gap-4 items-stretch">
+          <div className="flex flex-col gap-2.5 sm:gap-4 items-stretch">
             {secondColumnItems.map((item, idx) => renderFaqCard(item, midpoint + idx))}
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 items-start">
+        <div className="grid grid-cols-1 gap-2.5 sm:gap-4 items-start">
           {filteredItems.map(renderFaqCard)}
         </div>
       )}

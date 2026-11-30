@@ -11,7 +11,15 @@ import {
   validateUploadedFile,
   validateVisaApplicationForm,
 } from '../utils/validation';
-import { submitVisaApplication } from '../services/applicationService';
+import { saveProgressiveLead, submitVisaApplication } from '../services/applicationService';
+import { trackFormError } from '../tracking/trackingManager';
+
+function createLeadSessionId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+}
 
 const INITIAL_FORM_STATE: VisaApplicationFormData = {
   fullName: '',
@@ -36,6 +44,7 @@ export function useApplicationForm() {
   });
   const isSubmittingRef = useRef(false);
   const activeObjectUrlsRef = useRef<Set<string>>(new Set());
+  const progressiveLeadSessionIdRef = useRef<string>(createLeadSessionId());
 
   useEffect(() => {
     const urls = activeObjectUrlsRef.current;
@@ -101,6 +110,12 @@ export function useApplicationForm() {
           ...prev,
           [field]: validation.errorMessage,
         }));
+        trackFormError({
+          error_type: 'file_validation',
+          step_number: 3,
+          error_count: 1,
+          invalid_fields: [field],
+        });
         return;
       }
 
@@ -164,6 +179,21 @@ export function useApplicationForm() {
     [formData]
   );
 
+  const captureStepOneLead = useCallback(() => {
+    void saveProgressiveLead({
+      leadSessionId: progressiveLeadSessionIdRef.current,
+      fullName: formData.fullName,
+      phoneNumber: formData.phoneNumber,
+      nationality: formData.nationality,
+      currentProfession: formData.currentProfession,
+    });
+  }, [
+    formData.fullName,
+    formData.phoneNumber,
+    formData.nationality,
+    formData.currentProfession,
+  ]);
+
   const handleSubmit = useCallback(
     async (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
@@ -187,7 +217,10 @@ export function useApplicationForm() {
       });
 
       try {
-        const submissionResult = await submitVisaApplication(formData);
+        const submissionResult = await submitVisaApplication(
+          formData,
+          progressiveLeadSessionIdRef.current
+        );
         setOutcome(submissionResult);
       } finally {
         isSubmittingRef.current = false;
@@ -199,6 +232,7 @@ export function useApplicationForm() {
   const resetForm = useCallback(() => {
     activeObjectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
     activeObjectUrlsRef.current.clear();
+    progressiveLeadSessionIdRef.current = createLeadSessionId();
     setFormData(INITIAL_FORM_STATE);
     setErrors({});
     setOutcome({ status: SubmissionOutcomeStatus.IDLE, message: '' });
@@ -214,6 +248,7 @@ export function useApplicationForm() {
     decrementApplicants,
     handleFileSelect,
     validateStepFields,
+    captureStepOneLead,
     handleSubmit,
     resetForm,
   };

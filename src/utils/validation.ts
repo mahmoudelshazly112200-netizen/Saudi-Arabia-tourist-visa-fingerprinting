@@ -1,4 +1,4 @@
-import { VISA_SERVICE_CONFIG } from '../constants/brand';
+import { APPLICATION_FORM_CONFIG, VISA_SERVICE_CONFIG } from '../constants/brand';
 import { FormValidationErrors, VisaApplicationFormData } from '../types/visa';
 
 export interface FileValidationResult {
@@ -55,22 +55,22 @@ export function validateUploadedFile(
       valid: false,
       errorMessage:
         documentType === 'passport'
-          ? 'يرجى إرفاق صورة أو ملف جواز السفر الساري.'
-          : 'يرجى إرفاق الصورة الشخصية الحديثة.',
+          ? 'يرجى إرفاق صورة أو ملف جواز السفر الساري'
+          : 'يرجى إرفاق الصورة الشخصية الحديثة',
     };
   }
 
   if (file.size <= 0) {
     return {
       valid: false,
-      errorMessage: 'الملف المحدد فارغ أو غير صالح، يرجى اختيار ملف آخر.',
+      errorMessage: 'الملف المحدد فارغ أو غير صالح، يرجى اختيار ملف آخر',
     };
   }
 
   if (file.size > VISA_SERVICE_CONFIG.maxFileSizeBytes) {
     return {
       valid: false,
-      errorMessage: 'حجم الملف يتجاوز الحد الأقصى المسموح به (10 ميجابايت).',
+      errorMessage: 'حجم الملف يتجاوز الحد الأقصى المسموح به (10 ميجابايت)',
     };
   }
 
@@ -84,8 +84,8 @@ export function validateUploadedFile(
       valid: false,
       errorMessage:
         documentType === 'passport'
-          ? 'صيغة الملف غير مدعومة. يرجى رفع صورة (JPG, PNG, WEBP) أو ملف PDF لجواز السفر.'
-          : 'صيغة الصورة غير مدعومة. يرجى رفع صورة شخصية بصيغة JPG أو PNG أو WEBP.',
+          ? 'صيغة الملف غير مدعومة. يرجى رفع صورة (JPG, PNG, WEBP) أو ملف PDF لجواز السفر'
+          : 'صيغة الصورة غير مدعومة. يرجى رفع صورة شخصية بصيغة JPG أو PNG أو WEBP',
     };
   }
 
@@ -102,43 +102,46 @@ export function clampApplicantsCount(value: number): number {
 
 export function validateVisaApplicationForm(
   data: VisaApplicationFormData,
-  referenceTodayIso?: string
+  referenceTodayIso?: string,
+  options?: { requireBankStatement?: boolean }
 ): FormValidationErrors {
+  const requireBankStatement =
+    options?.requireBankStatement ?? APPLICATION_FORM_CONFIG.showBankStatementRequirement;
   const errors: FormValidationErrors = {};
 
   const trimmedName = data.fullName.trim();
   if (!trimmedName) {
-    errors.fullName = 'يرجى إدخال الاسم الكامل كما هو مدون في جواز السفر.';
+    errors.fullName = 'يرجى إدخال الاسم الكامل كما هو مدون في جواز السفر';
   } else if (trimmedName.length < 5 || trimmedName.split(/\s+/).length < 2) {
-    errors.fullName = 'يرجى كتابة الاسم ثنائياً أو ثلاثياً على الأقل بشكل صحيح.';
+    errors.fullName = 'يرجى كتابة الاسم ثنائياً أو ثلاثياً على الأقل بشكل صحيح';
   } else if (trimmedName.length > 150) {
-    errors.fullName = 'الاسم المدخل طويل جداً، يرجى كتابة الاسم كما في جواز السفر (حد أقصى 150 حرفاً).';
+    errors.fullName = 'الاسم المدخل طويل جداً، يرجى كتابة الاسم كما في جواز السفر (حد أقصى 150 حرفاً)';
   }
 
   if (!data.phoneNumber.trim()) {
-    errors.phoneNumber = 'يرجى إدخال رقم الهاتف أو واتساب للتواصل.';
+    errors.phoneNumber = 'يرجى إدخال رقم الهاتف أو واتساب للتواصل';
   } else if (!validatePhoneOrWhatsapp(data.phoneNumber)) {
-    errors.phoneNumber = 'يرجى إدخال رقم هاتف صحيح مكون من أرقام صالحة (مثال: 010XXXXXXXX أو +2010XXXXXXXX).';
+    errors.phoneNumber = 'يرجى إدخال رقم هاتف صحيح مكون من أرقام صالحة (مثال: 010XXXXXXXX أو +2010XXXXXXXX)';
   }
 
   const trimmedNationality = data.nationality.trim();
   if (!trimmedNationality) {
-    errors.nationality = 'يرجى تحديد الجنسية.';
+    errors.nationality = 'يرجى تحديد الجنسية';
   } else if (trimmedNationality.length > 80) {
-    errors.nationality = 'يرجى كتابة الجنسية بشكل مختصر وصحيح.';
+    errors.nationality = 'يرجى كتابة الجنسية بشكل مختصر وصحيح';
   }
 
   const trimmedProfession = data.currentProfession.trim();
   if (!trimmedProfession) {
-    errors.currentProfession = 'يرجى إدخال المهنة الحالية أو المسمى الوظيفي.';
+    errors.currentProfession = 'يرجى إدخال المهنة الحالية أو المسمى الوظيفي';
   } else if (trimmedProfession.length < 2 || trimmedProfession.length > 120) {
-    errors.currentProfession = 'يرجى إدخال المهنة الحالية بشكل واضح.';
+    errors.currentProfession = 'يرجى إدخال المهنة الحالية بشكل واضح';
   }
 
   if (!data.expectedTravelDate) {
-    errors.expectedTravelDate = 'يرجى اختيار تاريخ السفر المتوقع.';
+    errors.expectedTravelDate = 'يرجى اختيار تاريخ السفر المتوقع';
   } else if (!validateFutureOrTodayDate(data.expectedTravelDate, referenceTodayIso)) {
-    errors.expectedTravelDate = 'يجب أن يكون تاريخ السفر المتوقع تاريخاً صحيحاً وألا يكون في الماضي.';
+    errors.expectedTravelDate = 'يجب أن يكون تاريخ السفر المتوقع تاريخاً صحيحاً وألا يكون في الماضي';
   }
 
   if (
@@ -177,16 +180,16 @@ export function validateVisaApplicationForm(
     errors.personalPhoto = photoCheck.errorMessage;
   }
 
-  if (!data.bankStatementStatus) {
-    errors.bankStatementStatus = 'يرجى اختيار الحالة التوضيحية لكشف الحساب البنكي (لا يلزم إرفاق ملف).';
+  if (requireBankStatement && !data.bankStatementStatus) {
+    errors.bankStatementStatus = 'يرجى اختيار الحالة التوضيحية لكشف الحساب البنكي (لا يلزم إرفاق ملف)';
   }
 
   if (data.explanatoryNotes.trim().length > 2000) {
-    errors.explanatoryNotes = 'الملاحظات التوضيحية لا يجب أن تتجاوز 2000 حرف.';
+    errors.explanatoryNotes = 'الملاحظات التوضيحية لا يجب أن تتجاوز 2000 حرف';
   }
 
   if (!data.dataUsageConsent) {
-    errors.dataUsageConsent = 'يجب الموافقة على استخدام البيانات لغرض مراجعة وتجهيز طلب التأشيرة.';
+    errors.dataUsageConsent = 'يجب الموافقة على استخدام البيانات لغرض مراجعة وتجهيز طلب التأشيرة';
   }
 
   return errors;

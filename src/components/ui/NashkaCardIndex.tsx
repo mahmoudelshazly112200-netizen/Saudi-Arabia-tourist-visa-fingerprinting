@@ -13,7 +13,7 @@ interface NashkaCardIndexProps {
  */
 export function NashkaCardIndex({ numberLabel, className = '' }: NashkaCardIndexProps) {
   return (
-    <span className={`nashka-card-index font-en tabular-nums select-none ${className}`}>
+    <span className={`nashka-card-index font-heading tabular-nums select-none ${className}`}>
       {numberLabel}
     </span>
   );

@@ -80,7 +80,7 @@
         },
         "totalAmountEgp": {
           "type": "integer",
-          "description": "Total approved visa package price in EGP (applicantsCount * 9500)."
+          "description": "Total approved visa package price in EGP (applicantsCount * 7900)."
         },
         "bankStatementStatus": {
           "type": "string",
@@ -119,11 +119,19 @@
         },
         "passportDoc": {
           "type": "object",
-          "description": "Passport document metadata and verification state."
+          "description": "Passport document metadata and verification state (including optional replacementReason)."
         },
         "photoDoc": {
           "type": "object",
-          "description": "Personal photo metadata and verification state."
+          "description": "Personal photo metadata and verification state (including optional replacementReason)."
+        },
+        "statusHistory": {
+          "type": "array",
+          "description": "Bounded recent audit log entries (max 20) for status and document review actions."
+        },
+        "whatsappConfirmation": {
+          "type": "object",
+          "description": "Single-send Make.com WhatsApp Business Cloud API order confirmation delivery status and metadata."
         },
         "createdAtIso": {
           "type": "string",
@@ -296,6 +304,18 @@
           "minLength": 7,
           "maxLength": 20
         },
+        "passportReplacementReason": {
+          "type": "string",
+          "description": "Optional reason when passport replacement is requested.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "photoReplacementReason": {
+          "type": "string",
+          "description": "Optional reason when personal photo replacement is requested.",
+          "minLength": 0,
+          "maxLength": 300
+        },
         "createdAtIso": {
           "type": "string",
           "format": "date-time",
@@ -366,6 +386,13 @@
           ],
           "minLength": 11,
           "maxLength": 25
+        },
+        "staffKey": {
+          "type": "string",
+          "description": "Optional deterministic SHA-256 reference into staffDirectory for live RBAC verification.",
+          "minLength": 68,
+          "maxLength": 68,
+          "pattern": "^stf_[a-f0-9]{64}$"
         },
         "addedByUid": {
           "type": "string",
