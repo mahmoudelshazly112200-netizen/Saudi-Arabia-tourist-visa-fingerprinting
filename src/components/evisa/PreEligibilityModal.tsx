@@ -75,26 +75,26 @@ export function PreEligibilityModal({
       dir="rtl"
     >
       <div
-        className="fixed inset-0 bg-[#070B3A]/65 backdrop-blur-[3px] nashka-fade-in"
+        className="fixed inset-0 bg-[#1B1C54]/65 backdrop-blur-[3px] nashka-fade-in"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[24px] bg-white border border-[#D8E6F8] shadow-[0_24px_56px_-18px_rgba(7,11,58,0.42)]">
+      <div className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[20px] bg-[#FFFFFF] border border-[#DFE5EC] shadow-[0_24px_56px_-18px_rgba(27,28,84,0.42)]">
         <span
           aria-hidden="true"
-          className="pointer-events-none block h-[3px] w-full bg-gradient-to-l from-[#2E2F7F] via-[#C9A13B] to-[#2E2F7F]"
+          className="pointer-events-none block h-[3px] w-full bg-[#C9A13B]"
         />
 
         {/* Modal Header */}
-        <div className="px-4 sm:px-7 py-4 sm:py-5 border-b border-[#E8EDF4] flex items-start justify-between gap-3">
+        <div className="px-4 sm:px-7 py-4 sm:py-5 border-b border-[#DFE5EC] flex items-start justify-between gap-3">
           <div>
-            <p className="font-heading text-xs font-bold text-[#876216] mb-1">
+            <p className="m-0 font-cairo text-xs font-bold text-[#947221] mb-1">
               فحص الأهلية المبدئي للتأشيرة الإلكترونية
             </p>
             <h2
               id="pre-eligibility-modal-title"
-              className="font-heading text-lg sm:text-xl font-extrabold text-[#2E2F7F] leading-snug"
+              className="m-0 font-cairo text-lg sm:text-xl font-extrabold text-[#2E2F7F] leading-snug"
             >
               ابدأ مراجعة أهليتك خلال خطوات واضحة
             </h2>
@@ -104,17 +104,17 @@ export function PreEligibilityModal({
             type="button"
             onClick={onClose}
             aria-label="إغلاق نافذة مراجعة الأهلية"
-            className="w-10 h-10 rounded-xl border border-[#E8EDF4] bg-[#F4F8FC] text-[#17213B] hover:border-[#C9A13B] flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[10px] border border-[#DFE5EC] bg-[#F7F8FB] text-[#161616] hover:border-[#C9A13B] flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
           >
             <NashkaIcon icon={X} size="sm" tone="black" />
           </button>
         </div>
 
         {/* Interactive Form */}
-        <div className="p-4 sm:p-7 space-y-5">
+        <div className="p-3.5 sm:p-7 space-y-4 sm:space-y-5">
           {/* 1. Nationality */}
-          <fieldset className="space-y-2">
-            <legend className="font-heading text-sm font-bold text-[#17213B]">
+          <fieldset className="space-y-2 border-0 p-0 m-0">
+            <legend className="font-cairo text-sm font-bold text-[#161616]">
               1. الجنسية في جواز السفر
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -131,10 +131,10 @@ export function PreEligibilityModal({
                     aria-pressed={active}
                     onClick={() => setNationalityGroup(opt.value as NationalityGroup)}
                     className={[
-                      'min-h-[44px] px-3.5 py-2 rounded-xl border text-xs sm:text-[13.5px] font-bold text-center transition-colors cursor-pointer',
+                      'min-h-[44px] px-3.5 py-2 rounded-[10px] border font-cairo text-xs sm:text-[13.5px] font-bold text-center transition-colors cursor-pointer',
                       active
-                        ? 'bg-[#2E2F7F] text-white border-[#2E2F7F]'
-                        : 'bg-[#F4F8FC] text-[#17213B] border-[#DCE8F8] hover:border-[#C9A13B]',
+                        ? 'bg-[#2E2F7F] text-[#FFFFFF] border-[#2E2F7F]'
+                        : 'bg-[#F7F8FB] text-[#161616] border-[#DFE5EC] hover:border-[#C9A13B]',
                     ].join(' ')}
                   >
                     {opt.label}
@@ -145,8 +145,8 @@ export function PreEligibilityModal({
           </fieldset>
 
           {/* 2. Age Bracket */}
-          <fieldset className="space-y-2">
-            <legend className="font-heading text-sm font-bold text-[#17213B]">
+          <fieldset className="space-y-2 border-0 p-0 m-0">
+            <legend className="font-cairo text-sm font-bold text-[#161616]">
               2. الفئة العمرية للمتقدم
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -163,10 +163,10 @@ export function PreEligibilityModal({
                     aria-pressed={active}
                     onClick={() => setAgeBracket(opt.value as AgeBracket)}
                     className={[
-                      'min-h-[44px] px-3.5 py-2 rounded-xl border text-xs sm:text-[13.5px] font-bold text-center transition-colors cursor-pointer',
+                      'min-h-[44px] px-3.5 py-2 rounded-[10px] border font-cairo text-xs sm:text-[13.5px] font-bold text-center transition-colors cursor-pointer',
                       active
-                        ? 'bg-[#2E2F7F] text-white border-[#2E2F7F]'
-                        : 'bg-[#F4F8FC] text-[#17213B] border-[#DCE8F8] hover:border-[#C9A13B]',
+                        ? 'bg-[#2E2F7F] text-[#FFFFFF] border-[#2E2F7F]'
+                        : 'bg-[#F7F8FB] text-[#161616] border-[#DFE5EC] hover:border-[#C9A13B]',
                     ].join(' ')}
                   >
                     {opt.label}
@@ -177,8 +177,8 @@ export function PreEligibilityModal({
           </fieldset>
 
           {/* 3. Country of Residency */}
-          <fieldset className="space-y-2">
-            <legend className="font-heading text-sm font-bold text-[#17213B]">
+          <fieldset className="space-y-2 border-0 p-0 m-0">
+            <legend className="font-cairo text-sm font-bold text-[#161616]">
               3. دولة الإقامة الحالية
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -196,10 +196,10 @@ export function PreEligibilityModal({
                     aria-pressed={active}
                     onClick={() => setResidencyStatus(opt.value as ResidencyStatus)}
                     className={[
-                      'min-h-[44px] px-3.5 py-2 rounded-xl border text-xs sm:text-[13.5px] font-bold text-right transition-colors cursor-pointer',
+                      'min-h-[44px] px-3.5 py-2 rounded-[10px] border font-cairo text-xs sm:text-[13.5px] font-bold text-right transition-colors cursor-pointer',
                       active
-                        ? 'bg-[#2E2F7F] text-white border-[#2E2F7F]'
-                        : 'bg-[#F4F8FC] text-[#17213B] border-[#DCE8F8] hover:border-[#C9A13B]',
+                        ? 'bg-[#2E2F7F] text-[#FFFFFF] border-[#2E2F7F]'
+                        : 'bg-[#F7F8FB] text-[#161616] border-[#DFE5EC] hover:border-[#C9A13B]',
                     ].join(' ')}
                   >
                     {opt.label}
@@ -211,8 +211,8 @@ export function PreEligibilityModal({
 
           {/* 4. Conditional Supporting Visa Check */}
           {needsSupportingVisaQuestion && (
-            <fieldset className="space-y-2 pt-1 border-t border-[#E8EDF4]">
-              <legend className="font-heading text-sm font-bold text-[#17213B]">
+            <fieldset className="space-y-2 pt-3 border-t border-[#DFE5EC] border-x-0 border-b-0 p-0 m-0">
+              <legend className="font-cairo text-sm font-bold text-[#161616]">
                 4. هل تمتلك تأشيرة سارية ومستخدمة مسبقًا لأمريكا أو بريطانيا أو شنغن؟
               </legend>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -234,10 +234,10 @@ export function PreEligibilityModal({
                       aria-pressed={active}
                       onClick={() => setSupportingPermit(opt.value as SupportingPermitStatus)}
                       className={[
-                        'min-h-[44px] px-3.5 py-2 rounded-xl border text-xs sm:text-[13.5px] font-bold text-right transition-colors cursor-pointer',
+                        'min-h-[44px] px-3.5 py-2 rounded-[10px] border font-cairo text-xs sm:text-[13.5px] font-bold text-right transition-colors cursor-pointer',
                         active
-                          ? 'bg-[#2E2F7F] text-white border-[#2E2F7F]'
-                          : 'bg-[#F4F8FC] text-[#17213B] border-[#DCE8F8] hover:border-[#C9A13B]',
+                          ? 'bg-[#2E2F7F] text-[#FFFFFF] border-[#2E2F7F]'
+                          : 'bg-[#F7F8FB] text-[#161616] border-[#DFE5EC] hover:border-[#C9A13B]',
                       ].join(' ')}
                     >
                       {opt.label}
@@ -252,19 +252,19 @@ export function PreEligibilityModal({
           <div
             data-testid="pre-eligibility-result"
             className={[
-              'rounded-2xl border p-4 sm:p-5 space-y-2.5',
+              'rounded-[14px] border p-4 sm:p-5 space-y-2.5',
               result.isPotentiallyEligible
-                ? 'bg-[#FCF9F0]/90 border-[#C9A13B]'
-                : 'bg-[#F4F8FC] border-[#D8E6F8]',
+                ? 'bg-[#FBF7EC] border-[#E8D6A4]'
+                : 'bg-[#F7F8FB] border-[#DFE5EC]',
             ].join(' ')}
           >
             <div className="flex items-start gap-2.5">
               <span
                 className={[
-                  'w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5',
+                  'w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 mt-0.5',
                   result.isPotentiallyEligible
-                    ? 'bg-[#2E2F7F] text-[#F2C96B]'
-                    : 'bg-white border border-[#D8E6F8] text-[#876216]',
+                    ? 'bg-[#2E2F7F] text-[#C9A13B]'
+                    : 'bg-[#FFFFFF] border border-[#DFE5EC] text-[#947221]',
                 ].join(' ')}
                 aria-hidden="true"
               >
@@ -275,13 +275,13 @@ export function PreEligibilityModal({
                 )}
               </span>
               <div className="space-y-1">
-                <h3 className="font-heading text-sm sm:text-base font-extrabold text-[#2E2F7F]">
+                <h3 className="m-0 font-cairo text-sm sm:text-base font-extrabold text-[#2E2F7F]">
                   {result.statusTitle}
                 </h3>
-                <p className="font-body text-[13px] sm:text-sm text-[#475569] leading-[1.65]">
+                <p className="m-0 font-cairo text-[13px] sm:text-sm text-[#4B5565] leading-[1.65]">
                   {result.summaryText}
                 </p>
-                <p className="font-body text-xs sm:text-[13px] font-bold text-[#876216] pt-1">
+                <p className="m-0 font-cairo text-xs sm:text-[13px] font-bold text-[#947221] pt-1">
                   المستند الداعم الأساسي: {result.requiredSupportingDoc}
                 </p>
               </div>
@@ -289,12 +289,12 @@ export function PreEligibilityModal({
           </div>
 
           {/* Modal CTA Footer */}
-          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-[#E8EDF4]">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-[#DFE5EC]">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] py-2.5 px-5 rounded-full bg-[#C9A13B] hover:bg-[#D5AD47] text-[#070B3A] font-heading text-[13.5px] sm:text-sm font-extrabold text-center leading-snug shadow-[0_10px_24px_-10px_rgba(201,161,59,0.55)] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] py-2.5 px-5 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-[14px] font-extrabold text-center leading-snug transition-colors"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{result.nextActionLabel}</span>
@@ -307,7 +307,7 @@ export function PreEligibilityModal({
                   onApplyRecommendedTrack(result.recommendedTrackId!);
                   onClose();
                 }}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] py-2.5 px-4 rounded-full border border-[#DCE8F8] bg-white hover:bg-[#F4F8FC] text-[#2E2F7F] font-heading text-xs sm:text-[13.5px] font-bold text-center leading-snug cursor-pointer transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[46px] py-2.5 px-4 rounded-[10px] border border-[#DFE5EC] bg-[#FFFFFF] hover:bg-[#F7F8FB] hover:border-[#C9A13B] text-[#2E2F7F] font-cairo text-[13.5px] font-bold text-center leading-snug cursor-pointer transition-colors sm:whitespace-nowrap"
               >
                 <Sparkles className="w-4 h-4 text-[#C9A13B] shrink-0" aria-hidden="true" />
                 <span>عرض شروط المسار بالصفحة</span>

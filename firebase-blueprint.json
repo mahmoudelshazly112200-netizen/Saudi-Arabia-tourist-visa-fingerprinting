@@ -494,6 +494,93 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "CustomerTestimonial": {
+      "title": "CustomerTestimonial",
+      "description": "Admin-managed customer testimonial record supporting visibility control, display ordering, customer publication consent, and optional circular portrait avatar.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique testimonial document identifier.",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer first and last name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "quote": {
+          "type": "string",
+          "description": "Customer review text.",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional compressed Base64 portrait data URL or HTTPS image URL.",
+          "minLength": 0,
+          "maxLength": 180000
+        },
+        "displayOrder": {
+          "type": "integer",
+          "description": "Display sort index (0 to 1000)."
+        },
+        "isVisible": {
+          "type": "boolean",
+          "description": "Whether the testimonial is published and visible on the public landing page."
+        },
+        "consentConfirmed": {
+          "type": "boolean",
+          "description": "Confirms explicit customer consent was obtained before publishing name and photo."
+        },
+        "ownerAdminEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Bootstrapped Super Admin owner email for query-enforced admin listing.",
+          "enum": ["nashkatourism@gmail.com"],
+          "minLength": 23,
+          "maxLength": 23
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator who created or last edited the testimonial.",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforced via request.time."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforced via request.time."
+        }
+      },
+      "required": [
+        "id",
+        "customerName",
+        "quote",
+        "rating",
+        "avatarUrl",
+        "displayOrder",
+        "isVisible",
+        "consentConfirmed",
+        "ownerAdminEmail",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -516,6 +603,10 @@
     "/staffDirectory/{staffKey}": {
       "schema": "StaffDirectoryEntry",
       "description": "Super-Admin-managed staff invitation & RBAC directory keyed by email SHA-256."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "CustomerTestimonial",
+      "description": "Admin-managed customer testimonials; publicly readable only when visible and consent-confirmed."
     }
   }
 }

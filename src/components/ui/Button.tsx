@@ -52,29 +52,29 @@ export type ButtonProps = ActionButtonProps | RouterLinkButtonProps | ExternalLi
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#161A8D] text-white hover:bg-[#10145F] active:bg-[#0C104D] border border-transparent shadow-xs focus-visible:outline-[#161A8D]',
+    'bg-[#2E2F7F] text-[#FFFFFF] hover:bg-[#232466] active:bg-[#1B1C54] border border-transparent focus-visible:outline-[#2E2F7F]',
   gold:
-    'bg-[#DFBA68] text-[#10145F] hover:bg-[#D6AD55] active:bg-[#C99F45] border border-[#C9A45C]/45 shadow-xs focus-visible:outline-[#161A8D]',
+    'bg-[#C9A13B] text-[#1B1C54] hover:bg-[#B8902E] active:bg-[#A68025] border border-transparent focus-visible:outline-[#2E2F7F]',
   darkGlass:
-    'bg-white/[0.1] backdrop-blur-md text-white hover:bg-white/[0.18] active:bg-white/[0.24] border border-white/30 shadow-xs focus-visible:outline-[#D6AD55]',
+    'bg-white/[0.1] backdrop-blur-md text-[#FFFFFF] hover:bg-white/[0.18] active:bg-white/[0.24] border border-white/25 focus-visible:outline-[#C9A13B]',
   secondary:
-    'bg-[#C5E5FF]/45 text-[#161A8D] hover:bg-[#C5E5FF]/85 active:bg-[#97C2FA]/45 border border-[#C5E5FF] focus-visible:outline-[#161A8D]',
+    'bg-[#EEF1FA] text-[#2E2F7F] hover:bg-[#DCE3F5] active:bg-[#CFD8F0] border border-[#DCE3F5] focus-visible:outline-[#2E2F7F]',
   ghost:
-    'bg-transparent text-[#0B0B0D] hover:text-[#161A8D] hover:bg-[#F4F8FC] active:bg-[#E8EDF4] border border-transparent focus-visible:outline-[#161A8D]',
+    'bg-transparent text-[#161616] hover:text-[#2E2F7F] hover:bg-[#F7F8FB] active:bg-[#EEF1FA] border border-transparent focus-visible:outline-[#2E2F7F]',
   whatsapp:
-    'bg-[#161A8D] text-white hover:bg-[#10145F] active:bg-[#0C104D] border border-[#D6AD55]/70 shadow-xs focus-visible:outline-[#D6AD55]',
+    'bg-[#2E2F7F] text-[#FFFFFF] hover:bg-[#232466] active:bg-[#1B1C54] border border-[#C9A13B]/60 focus-visible:outline-[#C9A13B]',
   destructive:
-    'bg-[#FDECEE] text-[#DC3545] hover:bg-[#DC3545] hover:text-white active:bg-[#B82534] active:text-white border border-[#DC3545]/35 focus-visible:outline-[#DC3545]',
+    'bg-[#FEF2F2] text-[#DC3545] hover:bg-[#DC3545] hover:text-[#FFFFFF] active:bg-[#B82534] active:text-[#FFFFFF] border border-[#DC3545]/30 focus-visible:outline-[#DC3545]',
   white:
-    'bg-white text-[#161A8D] hover:bg-[#C5E5FF] active:bg-[#DDE8FF] border border-transparent font-bold shadow-xs focus-visible:outline-[#D6AD55]',
+    'bg-[#FFFFFF] text-[#2E2F7F] hover:bg-[#F7F8FB] active:bg-[#EEF1FA] border border-transparent font-bold focus-visible:outline-[#C9A13B]',
   outline:
-    'bg-white text-[#161A8D] border border-[#E8EDF4] hover:border-[#161A8D]/45 hover:bg-[#F4F8FC] active:bg-[#E8EDF4] focus-visible:outline-[#161A8D]',
+    'bg-[#FFFFFF] text-[#2E2F7F] border border-[#DFE5EC] hover:border-[#2E2F7F]/45 hover:bg-[#F7F8FB] active:bg-[#EEF1FA] focus-visible:outline-[#2E2F7F]',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'min-h-[44px] md:min-h-[var(--btn-h-sm)] px-3.5 py-1.5 text-[13px] md:text-sm font-bold rounded-[var(--radius-btn)] gap-2',
-  md: 'min-h-[var(--btn-h-md)] px-5 py-2.5 text-[length:var(--text-btn)] font-bold rounded-[var(--radius-btn)] gap-2',
-  lg: 'min-h-[var(--btn-h-lg)] px-6 py-3 text-[length:var(--text-btn)] font-bold rounded-[var(--radius-btn)] gap-2',
+  sm: 'min-h-[44px] md:min-h-[40px] px-3.5 md:px-4 py-2 text-[13px] md:text-[13.5px] font-bold rounded-[10px] gap-2',
+  md: 'min-h-[46px] px-5 py-2.5 text-[14px] md:text-[15px] font-bold rounded-[10px] gap-2',
+  lg: 'min-h-[52px] px-6 py-3 text-[15px] md:text-[16px] font-bold rounded-[10px] gap-2',
 };
 
 const buttonIconSizes: Record<ButtonSize, NashkaIconSize> = {

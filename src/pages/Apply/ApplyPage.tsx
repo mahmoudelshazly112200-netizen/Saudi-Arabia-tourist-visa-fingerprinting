@@ -21,60 +21,60 @@ export function ApplyPage() {
 
   return (
     <CustomerLayout showPricingInFooter={false}>
-      <div className="nashka-flow-page bg-[#F4F8FC]">
+      <div className="bg-[#F7F8FB]">
         {/* Compact Page Header */}
-        <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F7FAFE] text-[#17213B] py-3 sm:py-3.5 border-b border-[#E8EDF4]">
-          <div className="w-full max-w-[960px] mx-auto px-[var(--page-outer-px)] sm:px-6 flex flex-col gap-1">
+        <section className="bg-[#FFFFFF] text-[#161616] py-3.5 sm:py-6 border-b border-[#DFE5EC]">
+          <div className="w-full max-w-[960px] mx-auto px-[16px] md:px-[24px] flex flex-col gap-1">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h1 className="text-[20px] sm:text-[26px] font-bold leading-tight text-[#161A8D]">
+              <h1 className="m-0 font-cairo text-[21px] sm:text-[28px] font-extrabold leading-tight text-[#2E2F7F]">
                 قدّم على تأشيرتك الآن
               </h1>
 
               <Link
                 to="/"
-                className="inline-flex items-center gap-1.5 text-[length:var(--text-caption)] font-bold text-[#004AAD] hover:text-[#161A8D] min-h-[38px] px-2 -mx-2 rounded-[var(--radius-btn)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
+                className="inline-flex items-center gap-1.5 font-cairo text-[13.5px] font-bold text-[#2E2F7F] hover:text-[#947221] min-h-[44px] px-2.5 -mx-2.5 rounded-[10px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
               >
                 <NashkaIcon icon={ArrowRight} size="sm" tone="inherit" />
                 <span>السابق</span>
               </Link>
             </div>
 
-            <p className="text-[13px] sm:text-sm font-normal text-[#525E73] leading-snug">
+            <p className="m-0 font-cairo text-[13.5px] sm:text-[15px] font-medium text-[#4B5565] leading-snug">
               أدخل بياناتك لبدء طلبك مع نشكا
             </p>
           </div>
         </section>
 
         {/* Main Wizard Section */}
-        <section className="pt-3.5 pb-8 sm:pt-4 sm:pb-10 lg:pb-12 bg-[#F4F8FC]">
-          <div className="w-full max-w-[960px] mx-auto px-[var(--page-outer-px)] sm:px-6 space-y-3.5 sm:space-y-4">
+        <section className="pt-3.5 pb-10 sm:pt-6 sm:pb-14 bg-[#F7F8FB]">
+          <div className="w-full max-w-[960px] mx-auto px-[16px] md:px-[24px] space-y-3.5 sm:space-y-5">
             {/* Compact Reassuring Pre-Submission Notice */}
             <aside
               aria-label="معلومات أساسية قبل التقديم"
               data-testid="apply-pre-notice"
-              className="rounded-xl border border-[#D6AD55]/45 bg-white px-3 py-2.5 sm:px-4 sm:py-3 shadow-[0_6px_18px_-14px_rgba(22,26,141,0.12)]"
+              className="rounded-[16px] border border-[#E8D6A4] bg-[#FFFFFF] px-3.5 py-3 sm:px-5 sm:py-4 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)]"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4 md:divide-x md:divide-x-reverse md:divide-[#E8EDF4]">
-                <div className="flex items-start gap-2 sm:gap-2.5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 md:divide-x md:divide-x-reverse md:divide-[#DFE5EC]">
+                <div className="flex items-start gap-2.5 sm:gap-3">
                   <span
                     aria-hidden="true"
-                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#FCF9F0] border border-[#D6AD55]/45 flex items-center justify-center shrink-0 mt-0.5"
+                    className="w-8 h-8 rounded-[8px] bg-[#FBF7EC] border border-[#E8D6A4] flex items-center justify-center shrink-0 mt-0.5"
                   >
                     <NashkaIcon icon={Info} size="sm" tone="gold" />
                   </span>
-                  <ul className="flex-1 min-w-0 space-y-1 text-[12px] min-[375px]:text-[12.5px] sm:text-[13px] text-[#525E73] leading-snug">
-                    <li className="text-[#17213B] font-medium">
+                  <ul className="m-0 p-0 list-none flex-1 min-w-0 space-y-1 font-cairo text-[12.5px] sm:text-[13.5px] text-[#4B5565] leading-relaxed">
+                    <li className="text-[#161616] font-medium">
                       لبدء الإجراءات، أرفق{' '}
-                      <strong className="text-[#171C91] font-bold">
+                      <strong className="text-[#2E2F7F] font-bold">
                         صورة جواز السفر وصورة شخصية حديثة
                       </strong>
                       .
                     </li>
                     {showBankStatement && (
                       <li>
-                        <strong className="text-[#17213B]">كشف الحساب البنكي:</strong> يُستكمل لاحقاً أثناء
+                        <strong className="text-[#161616]">كشف الحساب البنكي:</strong> يُستكمل لاحقاً أثناء
                         موعد البصمة في مركز تساهيل فقط (بحد أدنى{' '}
-                        <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-en font-semibold text-[#17213B]">
+                        <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-en font-semibold text-[#161616]">
                           50,000
                         </span>{' '}
                         جنيه مصري) ولا يعوق بدء طلبك الآن
@@ -83,19 +83,19 @@ export function ApplyPage() {
                   </ul>
                 </div>
 
-                <div className="pt-2 border-t border-[#E8EDF4] md:pt-0 md:border-t-0 md:pr-4 flex items-center sm:items-start gap-2 sm:gap-2.5">
+                <div className="pt-2.5 border-t border-[#DFE5EC] md:pt-0 md:border-t-0 md:pr-5 flex items-center sm:items-start gap-2.5 sm:gap-3">
                   <span
                     aria-hidden="true"
-                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#EEF5FE] border border-[#C5E5FF] flex items-center justify-center shrink-0 sm:mt-0.5"
+                    className="w-8 h-8 rounded-[8px] bg-[#F7F8FB] border border-[#DFE5EC] flex items-center justify-center shrink-0 sm:mt-0.5"
                   >
-                    <Fingerprint className="w-4 h-4 text-[#161A8D]" strokeWidth={1.9} />
+                    <Fingerprint className="w-4 h-4 text-[#2E2F7F]" strokeWidth={1.9} />
                   </span>
-                  <p className="flex-1 min-w-0 text-[11.5px] min-[360px]:text-[12.5px] sm:text-[13px] text-[#17213B] leading-snug">
-                    <span className="sm:hidden font-semibold text-[#161A8D]">
+                  <p className="m-0 flex-1 min-w-0 font-cairo text-[12.5px] sm:text-[13.5px] text-[#161616] leading-relaxed">
+                    <span className="sm:hidden font-bold text-[#2E2F7F]">
                       الحضور الشخصي مطلوب لتسجيل البصمة
                     </span>
                     <span className="hidden sm:inline">
-                      <strong className="font-heading font-extrabold text-[#161A8D]">
+                      <strong className="font-bold text-[#2E2F7F]">
                         {BIOMETRIC_REQUIREMENT_CALLOUT.title}:
                       </strong>{' '}
                       {BIOMETRIC_REQUIREMENT_CALLOUT.description}

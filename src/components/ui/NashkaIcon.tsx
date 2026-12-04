@@ -37,11 +37,11 @@ const ICON_SIZE_CLASSES: Record<NashkaIconSize, string> = {
 };
 
 const ICON_TONE_CLASSES: Record<NashkaIconTone, string> = {
-  primary: 'text-[#161A8D]',
-  gold: 'text-[#D6AD55]',
-  white: 'text-white',
-  muted: 'text-[#525E73]',
-  black: 'text-[#0B0B0D]',
+  primary: 'text-[#2E2F7F]',
+  gold: 'text-[#C9A13B]',
+  white: 'text-[#FFFFFF]',
+  muted: 'text-[#4B5565]',
+  black: 'text-[#161616]',
   destructive: 'text-[#DC3545]',
   inherit: 'text-current',
 };
@@ -92,9 +92,9 @@ const BOX_SIZE_CLASSES: Record<NashkaIconBoxSize, string> = {
 };
 
 const BOX_TONE_CLASSES: Record<NashkaIconBoxTone, string> = {
-  soft: 'bg-[#F4F8FC] border-[#E8EDF4]',
-  gold: 'bg-[#F4F8FC] border-[#D6AD55]/50',
-  primary: 'bg-[#161A8D] border-[#161A8D]',
+  soft: 'bg-[#F7F8FB] border-[#DFE5EC]',
+  gold: 'bg-[#FBF7EC] border-[#E8D6A4]',
+  primary: 'bg-[#2E2F7F] border-[#2E2F7F]',
 };
 
 const DEFAULT_BOX_ICON_SIZE: Record<NashkaIconBoxSize, NashkaIconSize> = {

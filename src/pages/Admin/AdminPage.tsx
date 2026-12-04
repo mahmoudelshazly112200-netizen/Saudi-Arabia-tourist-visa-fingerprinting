@@ -53,6 +53,17 @@ import { CustomersTab } from './components/CustomersTab';
 import { DocumentsReviewTab } from './components/DocumentsReviewTab';
 import { RolesTab } from './components/RolesTab';
 import { IntegrationsTab } from './components/IntegrationsTab';
+import { TestimonialsTab } from './components/TestimonialsTab';
+import {
+  createTestimonial,
+  deleteTestimonial,
+  reorderTestimonials,
+  subscribeToAdminTestimonials,
+  subscribeToPublicTestimonials,
+  toggleTestimonialVisibility,
+  updateTestimonial,
+} from '../../services/testimonialService';
+import { CustomerTestimonial, TestimonialFormInput } from '../../types/testimonial';
 
 function normalizePhoneDigits(phone: string): string {
   return phone.replace(/[^\d]/g, '');
@@ -100,13 +111,21 @@ function AdminWorkspaceContent() {
   const [staffFeedback, setStaffFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(
     null
   );
+  const [testimonials, setTestimonials] = useState<CustomerTestimonial[]>([]);
+  const [isLoadingTestimonials, setIsLoadingTestimonials] = useState(true);
+  const [testimonialFeedback, setTestimonialFeedback] = useState<{
+    type: 'ok' | 'err';
+    text: string;
+  } | null>(null);
 
   useEffect(() => {
     if (!authReady || !user || !isAuthorizedAdmin) {
       setRecords([]);
       setStaffEntries([]);
       setProgressiveLeads([]);
+      setTestimonials([]);
       setIsLoading(false);
+      setIsLoadingTestimonials(false);
       return;
     }
 
@@ -176,10 +195,41 @@ function AdminWorkspaceContent() {
         )
       : () => {};
 
+    setIsLoadingTestimonials(true);
+    const unsubscribeTestimonials = isSuperAdmin
+      ? subscribeToAdminTestimonials(
+          (items) => {
+            if (!cancelled) {
+              setTestimonials(items);
+              setIsLoadingTestimonials(false);
+            }
+          },
+          (errMessage) => {
+            if (!cancelled) {
+              setTestimonialFeedback({ type: 'err', text: errMessage });
+              setIsLoadingTestimonials(false);
+            }
+          }
+        )
+      : subscribeToPublicTestimonials(
+          (items) => {
+            if (!cancelled) {
+              setTestimonials(items);
+              setIsLoadingTestimonials(false);
+            }
+          },
+          () => {
+            if (!cancelled) {
+              setIsLoadingTestimonials(false);
+            }
+          }
+        );
+
     return () => {
       cancelled = true;
       if (unsubscribeApps) unsubscribeApps();
       unsubscribeStaff();
+      unsubscribeTestimonials();
     };
   }, [authReady, user, isAuthorizedAdmin, isSuperAdmin, permissions.manageCustomers, getIdToken]);
 
@@ -418,6 +468,77 @@ function AdminWorkspaceContent() {
       setStaffFeedback({ type: 'ok', text: `تمت إزالة ${entry.email} من فريق العمل` });
     } catch {
       setStaffFeedback({ type: 'err', text: 'تعذر إزالة عضو الفريق من قاعدة البيانات' });
+    }
+  };
+
+  const handleSaveTestimonial = async (
+    input: TestimonialFormInput,
+    editingId?: string
+  ): Promise<boolean> => {
+    if (!user || !isSuperAdmin) return false;
+    setTestimonialFeedback(null);
+    try {
+      if (editingId) {
+        await updateTestimonial(editingId, input, user.uid);
+        setTestimonialFeedback({ type: 'ok', text: 'تم حفظ تعديلات تقييم العميل بنجاح.' });
+      } else {
+        await createTestimonial(input, user.uid);
+        setTestimonialFeedback({ type: 'ok', text: 'تمت إضافة تقييم العميل بنجاح.' });
+      }
+      return true;
+    } catch (err) {
+      setTestimonialFeedback({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'تعذر حفظ تقييم العميل في قاعدة البيانات.',
+      });
+      return false;
+    }
+  };
+
+  const handleToggleTestimonialVisibility = async (
+    item: CustomerTestimonial,
+    nextVisible: boolean
+  ): Promise<void> => {
+    if (!user || !isSuperAdmin) return;
+    setTestimonialFeedback(null);
+    try {
+      await toggleTestimonialVisibility(item, nextVisible, user.uid);
+      setTestimonialFeedback({
+        type: 'ok',
+        text: nextVisible
+          ? `تم إظهار تقييم ${item.customerName} على الموقع.`
+          : `تم إخفاء تقييم ${item.customerName} عن الزوار.`,
+      });
+    } catch (err) {
+      setTestimonialFeedback({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'تعذر تحديث حالة عرض التقييم.',
+      });
+    }
+  };
+
+  const handleReorderTestimonials = async (
+    first: CustomerTestimonial,
+    second: CustomerTestimonial
+  ): Promise<void> => {
+    if (!user || !isSuperAdmin) return;
+    setTestimonialFeedback(null);
+    try {
+      await reorderTestimonials(first, second, user.uid);
+      setTestimonialFeedback({ type: 'ok', text: 'تم تحديث ترتيب عرض التقييمات.' });
+    } catch {
+      setTestimonialFeedback({ type: 'err', text: 'تعذر إعادة ترتيب التقييمات.' });
+    }
+  };
+
+  const handleDeleteTestimonial = async (id: string): Promise<void> => {
+    if (!isSuperAdmin) return;
+    setTestimonialFeedback(null);
+    try {
+      await deleteTestimonial(id);
+      setTestimonialFeedback({ type: 'ok', text: 'تم حذف التقييم بنجاح.' });
+    } catch {
+      setTestimonialFeedback({ type: 'err', text: 'تعذر حذف التقييم من قاعدة البيانات.' });
     }
   };
 
@@ -768,6 +889,19 @@ function AdminWorkspaceContent() {
             onOpenDocumentPreview={handleOpenDocumentPreview}
             onCloseDocumentPreview={closeInlinePreview}
             onDocumentReviewUpdate={handleDocumentReviewUpdate}
+          />
+        )}
+
+        {activeTab === 'testimonials' && (
+          <TestimonialsTab
+            testimonials={testimonials}
+            canManageTestimonials={isSuperAdmin}
+            isLoading={isLoadingTestimonials}
+            feedback={testimonialFeedback}
+            onSaveTestimonial={handleSaveTestimonial}
+            onToggleVisibility={handleToggleTestimonialVisibility}
+            onReorderTestimonials={handleReorderTestimonials}
+            onDeleteTestimonial={handleDeleteTestimonial}
           />
         )}
 

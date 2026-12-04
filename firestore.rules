@@ -97,38 +97,22 @@ service cloud.firestore {
     // 3. ENTITY VALIDATION BLUEPRINTS (Synced with firebase-blueprint.json)
     // =========================================================================
     function isValidApplicationStatus(status) {
-      return status is string
-        && status.size() >= 8
-        && status.size() <= 25
-        && status in [
-          'new_submission',
-          'documents_under_review',
-          'additional_info_needed',
-          'ready_for_processing',
-          'visa_issued',
-          'rejected'
-        ];
+      return status in [
+        'new_submission',
+        'documents_under_review',
+        'additional_info_needed',
+        'ready_for_processing',
+        'visa_issued',
+        'rejected'
+      ];
     }
 
     function isValidDocVerificationStatus(status) {
-      return status is string
-        && status.size() >= 7
-        && status.size() <= 20
-        && status in ['pending', 'approved', 'replacement_required'];
+      return status in ['pending', 'approved', 'replacement_required'];
     }
 
     function isValidDocumentMap(docMap, expectedType) {
       return docMap is map
-        && docMap.keys().hasAll([
-          'id',
-          'type',
-          'labelAr',
-          'fileName',
-          'storedFileName',
-          'fileSizeBytes',
-          'mimeType',
-          'verificationStatus'
-        ])
         && docMap.keys().hasOnly([
           'id',
           'type',
@@ -141,40 +125,19 @@ service cloud.firestore {
           'replacementReason'
         ])
         && isValidId(docMap.id)
-        && docMap.type is string
-        && docMap.type.size() <= 20
         && docMap.type == expectedType
-        && docMap.labelAr is string
-        && docMap.labelAr.size() >= 2
-        && docMap.labelAr.size() <= 60
-        && docMap.fileName is string
-        && docMap.fileName.size() >= 1
-        && docMap.fileName.size() <= 160
-        && docMap.storedFileName is string
-        && docMap.storedFileName.size() >= 5
-        && docMap.storedFileName.size() <= 120
+        && docMap.labelAr is string && docMap.labelAr.size() >= 2 && docMap.labelAr.size() <= 60
+        && docMap.fileName is string && docMap.fileName.size() >= 1 && docMap.fileName.size() <= 160
+        && docMap.storedFileName is string && docMap.storedFileName.size() <= 120
         && docMap.storedFileName.matches('^[0-9]+-[0-9a-f\\-]+\\.(jpg|jpeg|png|webp|pdf|bin)$')
-        && docMap.fileSizeBytes is int
-        && docMap.fileSizeBytes > 0
-        && docMap.fileSizeBytes <= 10485760
-        && docMap.mimeType is string
-        && docMap.mimeType.size() >= 6
-        && docMap.mimeType.size() <= 40
+        && docMap.fileSizeBytes is int && docMap.fileSizeBytes > 0 && docMap.fileSizeBytes <= 10485760
+        && docMap.mimeType is string && docMap.mimeType.size() <= 40
         && isValidDocVerificationStatus(docMap.verificationStatus)
         && (!('replacementReason' in docMap) || (docMap.replacementReason is string && docMap.replacementReason.size() <= 300));
     }
 
     function isValidWhatsappConfirmation(wa) {
       return wa is map
-        && wa.keys().hasAll([
-          'status',
-          'idempotencyKey',
-          'recipientPhone',
-          'attempts',
-          'lastAttemptAtIso',
-          'templateParameters',
-          'messagePreview'
-        ])
         && wa.keys().hasOnly([
           'status',
           'idempotencyKey',
@@ -186,56 +149,19 @@ service cloud.firestore {
           'templateParameters',
           'messagePreview'
         ])
-        && wa.status is string
-        && wa.status.size() >= 4
-        && wa.status.size() <= 6
         && wa.status in ['sent', 'failed']
-        && wa.idempotencyKey is string
-        && wa.idempotencyKey.size() >= 10
-        && wa.idempotencyKey.size() <= 80
-        && wa.recipientPhone is string
-        && wa.recipientPhone.size() >= 8
-        && wa.recipientPhone.size() <= 24
-        && wa.attempts is int
-        && wa.attempts >= 1
-        && wa.attempts <= 50
-        && wa.lastAttemptAtIso is string
-        && wa.lastAttemptAtIso.size() >= 20
-        && wa.lastAttemptAtIso.size() <= 35
-        && (!('sentAtIso' in wa) || (wa.sentAtIso is string && wa.sentAtIso.size() >= 20 && wa.sentAtIso.size() <= 35))
+        && wa.idempotencyKey is string && wa.idempotencyKey.size() <= 80
+        && wa.recipientPhone is string && wa.recipientPhone.size() <= 24
+        && wa.attempts is int && wa.attempts >= 1 && wa.attempts <= 50
+        && wa.lastAttemptAtIso is string && wa.lastAttemptAtIso.size() <= 35
+        && (!('sentAtIso' in wa) || (wa.sentAtIso is string && wa.sentAtIso.size() <= 35))
         && (!('failureReason' in wa) || (wa.failureReason is string && wa.failureReason.size() <= 300))
-        && wa.templateParameters is list
-        && wa.templateParameters.size() == 4
-        && wa.messagePreview is string
-        && wa.messagePreview.size() >= 20
-        && wa.messagePreview.size() <= 600;
+        && wa.templateParameters is list && wa.templateParameters.size() == 4 && wa.templateParameters[0] is string
+        && wa.messagePreview is string && wa.messagePreview.size() <= 600;
     }
 
     function isValidVisaApplication(data) {
       return data is map
-        && data.keys().hasAll([
-          'id',
-          'referenceId',
-          'trackingKey',
-          'customerId',
-          'adminOwnerEmail',
-          'fullName',
-          'phoneNumber',
-          'nationality',
-          'currentProfession',
-          'expectedTravelDate',
-          'applicantsCount',
-          'totalAmountEgp',
-          'bankStatementStatus',
-          'explanatoryNotes',
-          'dataUsageConsent',
-          'status',
-          'passportDoc',
-          'photoDoc',
-          'createdAtIso',
-          'createdAt',
-          'updatedAt'
-        ])
         && data.keys().hasOnly([
           'id',
           'referenceId',
@@ -261,65 +187,62 @@ service cloud.firestore {
           'createdAt',
           'updatedAt'
         ])
-        && data.id is string
-        && data.id.size() >= 8
-        && data.id.size() <= 128
-        && data.id.matches('^[a-zA-Z0-9_\\-]+$')
-        && data.referenceId is string
-        && data.referenceId.size() >= 15
-        && data.referenceId.size() <= 20
-        && data.referenceId.matches('^NSK-[0-9]{4}-[0-9]{6}$')
+        && data.id is string && data.id.size() >= 8 && data.id.size() <= 128 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.referenceId is string && data.referenceId.size() <= 20 && data.referenceId.matches('^NSK-[0-9]{4}-[0-9]{6}$')
         && isValidTrackingKey(data.trackingKey)
-        && data.customerId is string
-        && data.customerId.size() >= 20
-        && data.customerId.size() <= 32
-        && data.customerId.matches('^CUST-NSK-[0-9]{4}-[0-9]{6}$')
-        && data.adminOwnerEmail is string
-        && data.adminOwnerEmail.size() == 23
+        && data.customerId is string && data.customerId.size() <= 32 && data.customerId.matches('^CUST-NSK-[0-9]{4}-[0-9]{6}$')
         && data.adminOwnerEmail == 'nashkatourism@gmail.com'
-        && data.fullName is string
-        && data.fullName.size() >= 5
-        && data.fullName.size() <= 150
-        && data.phoneNumber is string
-        && data.phoneNumber.size() >= 9
-        && data.phoneNumber.size() <= 20
-        && data.phoneNumber.matches('^\\+?[0-9\\s\\-()]{9,20}$')
-        && data.nationality is string
-        && data.nationality.size() >= 2
-        && data.nationality.size() <= 80
-        && data.currentProfession is string
-        && data.currentProfession.size() >= 2
-        && data.currentProfession.size() <= 120
-        && data.expectedTravelDate is string
-        && data.expectedTravelDate.size() == 10
-        && data.expectedTravelDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-        && data.applicantsCount is int
-        && data.applicantsCount >= 1
-        && data.applicantsCount <= 20
-        && data.totalAmountEgp is int
-        && data.totalAmountEgp == data.applicantsCount * 7900
-        && data.bankStatementStatus is string
-        && data.bankStatementStatus.size() >= 17
-        && data.bankStatementStatus.size() <= 25
-        && data.bankStatementStatus in [
-          'available_if_requested',
-          'not_available_currently',
-          'need_consultation'
-        ]
-        && data.explanatoryNotes is string
-        && data.explanatoryNotes.size() <= 2000
-        && data.dataUsageConsent is bool
+        && data.fullName is string && data.fullName.size() >= 5 && data.fullName.size() <= 150
+        && data.phoneNumber is string && data.phoneNumber.size() <= 20 && data.phoneNumber.matches('^\\+?[0-9\\s\\-()]{9,20}$')
+        && data.nationality is string && data.nationality.size() >= 2 && data.nationality.size() <= 80
+        && data.currentProfession is string && data.currentProfession.size() >= 2 && data.currentProfession.size() <= 120
+        && data.expectedTravelDate is string && data.expectedTravelDate.size() == 10 && data.expectedTravelDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.applicantsCount is int && data.applicantsCount >= 1 && data.applicantsCount <= 20
+        && data.totalAmountEgp is int && data.totalAmountEgp == data.applicantsCount * 7900
+        && data.bankStatementStatus in ['available_if_requested', 'not_available_currently', 'need_consultation']
+        && data.explanatoryNotes is string && data.explanatoryNotes.size() <= 2000
         && data.dataUsageConsent == true
         && isValidApplicationStatus(data.status)
         && isValidDocumentMap(data.passportDoc, 'passport')
         && isValidDocumentMap(data.photoDoc, 'personal_photo')
         && (!('statusHistory' in data) || (data.statusHistory is list && data.statusHistory.size() <= 20))
         && (!('whatsappConfirmation' in data) || isValidWhatsappConfirmation(data.whatsappConfirmation))
-        && data.createdAtIso is string
-        && data.createdAtIso.size() >= 20
-        && data.createdAtIso.size() <= 35
+        && data.createdAtIso is string && data.createdAtIso.size() >= 20 && data.createdAtIso.size() <= 35
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function isAllowedApplicationUpdateAction(affected, existingData) {
+      return (
+          (affected.hasOnly(['status', 'updatedAt'])
+            || affected.hasOnly(['status', 'statusHistory', 'updatedAt']))
+          && canUpdateApplicationStatus()
+        )
+        || (
+          (affected.hasOnly(['passportDoc', 'updatedAt'])
+            || affected.hasOnly(['passportDoc', 'statusHistory', 'updatedAt'])
+            || affected.hasOnly(['photoDoc', 'updatedAt'])
+            || affected.hasOnly(['photoDoc', 'statusHistory', 'updatedAt']))
+          && canReviewDocuments()
+        )
+        || (
+          affected.hasOnly([
+            'status',
+            'passportDoc',
+            'photoDoc',
+            'explanatoryNotes',
+            'statusHistory',
+            'updatedAt'
+          ])
+          && canUpdateApplicationStatus()
+          && canReviewDocuments()
+        )
+        || (
+          (affected.hasOnly(['whatsappConfirmation', 'updatedAt'])
+            || affected.hasOnly(['whatsappConfirmation', 'statusHistory', 'updatedAt']))
+          && (canUpdateApplicationStatus() || canManageCustomers())
+          && (!('whatsappConfirmation' in existingData) || existingData.whatsappConfirmation.status != 'sent')
+        );
     }
 
     function isValidAttachment(data, docType) {
@@ -514,6 +437,71 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidTestimonialAvatarUrl(url) {
+      return url is string
+        && url.size() <= 180000
+        && (
+          url == ''
+          || url.matches('^https://[^\\s]{4,1000}$')
+          || url.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        );
+    }
+
+    function isValidTestimonial(data) {
+      return data is map
+        && data.keys().hasAll([
+          'id',
+          'customerName',
+          'quote',
+          'rating',
+          'avatarUrl',
+          'displayOrder',
+          'isVisible',
+          'consentConfirmed',
+          'ownerAdminEmail',
+          'updatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'customerName',
+          'quote',
+          'rating',
+          'avatarUrl',
+          'displayOrder',
+          'isVisible',
+          'consentConfirmed',
+          'ownerAdminEmail',
+          'updatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.customerName is string
+        && data.customerName.size() >= 2
+        && data.customerName.size() <= 80
+        && data.quote is string
+        && data.quote.size() >= 10
+        && data.quote.size() <= 400
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && isValidTestimonialAvatarUrl(data.avatarUrl)
+        && data.displayOrder is int
+        && data.displayOrder >= 0
+        && data.displayOrder <= 1000
+        && data.isVisible is bool
+        && data.consentConfirmed is bool
+        && (!data.isVisible || data.consentConfirmed == true)
+        && data.ownerAdminEmail is string
+        && data.ownerAdminEmail.size() == 23
+        && data.ownerAdminEmail == 'nashkatourism@gmail.com'
+        && isValidId(data.updatedByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // =========================================================================
     // 4. COLLECTION RULES
     // =========================================================================
@@ -536,9 +524,7 @@ service cloud.firestore {
         && incoming().photoDoc.verificationStatus == 'pending'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
-        && !exists(/databases/$(database)/documents/applicationTracking/$(incoming().trackingKey))
-        && existsAfter(/databases/$(database)/documents/applicationTracking/$(incoming().trackingKey))
-        && getAfter(/databases/$(database)/documents/applicationTracking/$(incoming().trackingKey)).data.applicationId == applicationId;
+        && !exists(/databases/$(database)/documents/applicationTracking/$(incoming().trackingKey));
 
       allow update: if isValidVisaApplication(incoming())
         && isVerifiedUser()
@@ -555,43 +541,9 @@ service cloud.firestore {
         && incoming().photoDoc.id == existing().photoDoc.id
         && incoming().photoDoc.storedFileName == existing().photoDoc.storedFileName
         && incoming().updatedAt == request.time
-        && (
-          (
-            (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
-              || incoming().diff(existing()).affectedKeys().hasOnly(['status', 'statusHistory', 'updatedAt']))
-            && canUpdateApplicationStatus()
-          )
-          || (
-            (incoming().diff(existing()).affectedKeys().hasOnly(['passportDoc', 'updatedAt'])
-              || incoming().diff(existing()).affectedKeys().hasOnly(['passportDoc', 'statusHistory', 'updatedAt'])
-              || incoming().diff(existing()).affectedKeys().hasOnly(['photoDoc', 'updatedAt'])
-              || incoming().diff(existing()).affectedKeys().hasOnly(['photoDoc', 'statusHistory', 'updatedAt']))
-            && canReviewDocuments()
-          )
-          || (
-            incoming().diff(existing()).affectedKeys().hasOnly([
-              'status',
-              'passportDoc',
-              'photoDoc',
-              'explanatoryNotes',
-              'statusHistory',
-              'updatedAt'
-            ])
-            && canUpdateApplicationStatus()
-            && canReviewDocuments()
-          )
-          || (
-            (incoming().diff(existing()).affectedKeys().hasOnly(['whatsappConfirmation', 'updatedAt'])
-              || incoming().diff(existing()).affectedKeys().hasOnly(['whatsappConfirmation', 'statusHistory', 'updatedAt']))
-            && (canUpdateApplicationStatus() || canManageCustomers())
-            && (!('whatsappConfirmation' in existing()) || existing().whatsappConfirmation.status != 'sent')
-          )
-        )
+        && isAllowedApplicationUpdateAction(incoming().diff(existing()).affectedKeys(), existing())
         && (!(existing().status in ['visa_issued', 'rejected']) || isBootstrappedAdmin())
-        && isAuthorizedAdmin()
-        && getAfter(/databases/$(database)/documents/applicationTracking/$(existing().trackingKey)).data.status == incoming().status
-        && getAfter(/databases/$(database)/documents/applicationTracking/$(existing().trackingKey)).data.passportVerificationStatus == incoming().passportDoc.verificationStatus
-        && getAfter(/databases/$(database)/documents/applicationTracking/$(existing().trackingKey)).data.photoVerificationStatus == incoming().photoDoc.verificationStatus;
+        && isAuthorizedAdmin();
 
       allow delete: if false;
 
@@ -607,8 +559,7 @@ service cloud.firestore {
         allow create: if isValidId(applicationId)
           && isValidAttachment(incoming(), docType)
           && incoming().applicationId == applicationId
-          && incoming().createdAt == request.time
-          && existsAfter(/databases/$(database)/documents/applications/$(applicationId));
+          && incoming().createdAt == request.time;
 
         allow update, delete: if false;
       }
@@ -627,12 +578,7 @@ service cloud.firestore {
         && incoming().photoVerificationStatus == 'pending'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
-        && !exists(/databases/$(database)/documents/applications/$(incoming().applicationId))
-        && existsAfter(/databases/$(database)/documents/applications/$(incoming().applicationId))
-        && getAfter(/databases/$(database)/documents/applications/$(incoming().applicationId)).data.trackingKey == trackingKey
-        && getAfter(/databases/$(database)/documents/applications/$(incoming().applicationId)).data.referenceId == incoming().referenceId
-        && getAfter(/databases/$(database)/documents/applications/$(incoming().applicationId)).data.applicantsCount == incoming().applicantsCount
-        && getAfter(/databases/$(database)/documents/applications/$(incoming().applicationId)).data.totalAmountEgp == incoming().totalAmountEgp;
+        && !exists(/databases/$(database)/documents/applications/$(incoming().applicationId));
 
       allow update: if isValidApplicationTracking(incoming())
         && isVerifiedUser()
@@ -769,6 +715,64 @@ service cloud.firestore {
         );
 
       allow delete: if isBootstrappedAdmin() && isValidStaffKey(staffKey);
+    }
+
+    // Admin-Managed Customer Testimonials (Public Read Strictly for Visible & Consented Entries)
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId)
+        && (
+          (existing().isVisible == true && existing().consentConfirmed == true)
+          || isAuthorizedAdmin()
+        );
+
+      allow list: if (existing().isVisible == true && existing().consentConfirmed == true)
+        || (isBootstrappedAdmin() && existing().ownerAdminEmail == request.auth.token.email);
+
+      allow create: if isVerifiedUser()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().id == testimonialId
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isBootstrappedAdmin() || canManageCustomers());
+
+      allow update: if isValidTestimonial(incoming())
+        && isVerifiedUser()
+        && isValidId(testimonialId)
+        && incoming().id == existing().id
+        && incoming().ownerAdminEmail == existing().ownerAdminEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'customerName',
+            'quote',
+            'rating',
+            'avatarUrl',
+            'displayOrder',
+            'isVisible',
+            'consentConfirmed',
+            'updatedByUid',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'isVisible',
+            'updatedByUid',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayOrder',
+            'updatedByUid',
+            'updatedAt'
+          ])
+        )
+        && (isBootstrappedAdmin() || canManageCustomers());
+
+      allow delete: if isVerifiedUser()
+        && isValidId(testimonialId)
+        && (isBootstrappedAdmin() || canManageCustomers());
     }
   }
 }

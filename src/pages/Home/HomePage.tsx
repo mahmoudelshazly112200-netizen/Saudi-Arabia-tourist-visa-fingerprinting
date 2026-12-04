@@ -1,6 +1,5 @@
 import React from 'react';
 import { CustomerLayout } from '../../components/layout/CustomerLayout';
-import { NashkaFlowDivider } from '../../components/layout/NashkaFlowDivider';
 import { HeroSection } from '../../sections/Hero/HeroSection';
 import { WhyNashkaSection } from '../../sections/Features/WhyNashkaSection';
 import { VisaBenefitsSection } from '../../sections/Benefits/VisaBenefitsSection';
@@ -9,6 +8,7 @@ import { PricingSection } from '../../sections/Pricing/PricingSection';
 import { JourneySection } from '../../sections/Journey/JourneySection';
 import { RequiredDocumentsSection } from '../../sections/Documents/RequiredDocumentsSection';
 import { ApplicationStepsSection } from '../../sections/Steps/ApplicationStepsSection';
+import { TestimonialsSection } from '../../sections/Testimonials/TestimonialsSection';
 import { FaqSection } from '../../sections/FAQ/FaqSection';
 import { FinalCtaSection } from '../../sections/CTA/FinalCtaSection';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -24,45 +24,39 @@ export function HomePage() {
 
   return (
     <CustomerLayout>
-      <div className="nashka-flow-page">
-        {/* SECTION 02 */}
+      <div>
+        {/* SECTION 01: Hero & Trust Rail */}
         <HeroSection />
 
-        {/* SECTION 03 */}
+        {/* SECTION 02: Why Nashka */}
         <WhyNashkaSection />
-        <NashkaFlowDivider variant="royal-wave" fromColor="#F4F8FC" toColor="#FFFFFF" />
 
-        {/* SECTION 04 */}
+        {/* SECTION 03: Visa Benefits */}
         <VisaBenefitsSection />
-        <NashkaFlowDivider variant="flight-trail" fromColor="#FFFFFF" toColor="#F4F8FC" />
 
-        {/* SECTION 05 */}
+        {/* SECTION 04: Visa Details & Biometric Callout */}
         <VisaDetailsSection />
-        <NashkaFlowDivider variant="horizon-skyline" fromColor="#F4F8FC" toColor="#FFFFFF" />
 
-        {/* SECTION 06 */}
+        {/* SECTION 05: Pricing & Fees */}
         <PricingSection />
-        <NashkaFlowDivider variant="golden-arc" fromColor="#FFFFFF" toColor="#f3f7fc" mirror />
 
-        {/* SECTION 07 */}
+        {/* SECTION 06: Saudi Tourist Destinations */}
         <JourneySection />
-        <NashkaFlowDivider variant="royal-wave" fromColor="#f7faff" toColor="#FFFFFF" mirror />
 
-        {/* SECTION 08 */}
+        {/* SECTION 07: Required Documents */}
         <RequiredDocumentsSection />
-        <NashkaFlowDivider variant="flight-trail" fromColor="#FFFFFF" toColor="#F4F8FC" mirror />
 
-        {/* SECTION 09 */}
+        {/* SECTION 08: Application Steps */}
         <ApplicationStepsSection />
-        <NashkaFlowDivider variant="horizon-skyline" fromColor="#F4F8FC" toColor="#FFFFFF" mirror />
 
-        {/* SECTION 10 */}
+        {/* SECTION 09: Customer Reviews */}
+        <TestimonialsSection />
+
+        {/* SECTION 10: FAQ */}
         <FaqSection />
-        <NashkaFlowDivider variant="golden-arc" fromColor="#FFFFFF" toColor="#F4F8FC" />
 
-        {/* SECTION 11 */}
+        {/* SECTION 11: Final Conversion CTA */}
         <FinalCtaSection />
-        <NashkaFlowDivider variant="royal-wave" fromColor="#F4F8FC" toColor="#13186D" />
       </div>
     </CustomerLayout>
   );

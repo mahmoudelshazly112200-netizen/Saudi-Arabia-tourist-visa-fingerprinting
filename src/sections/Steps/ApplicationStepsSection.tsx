@@ -1,21 +1,34 @@
 import React from 'react';
-import { Fingerprint } from 'lucide-react';
-import { APPLICATION_STEPS, BIOMETRIC_REQUIREMENT_CALLOUT } from '../../constants/content';
-import { SectionHeader } from '../../components/common/SectionHeader';
-import { NashkaStepCard } from '../../components/ui/NashkaStepCard';
-import { NashkaReveal } from '../../components/ui/NashkaReveal';
 import {
-  BiometricGateGlyph,
-  ReviewProcessGlyph,
-  SubmitRequestGlyph,
-  VisaIssuedGlyph,
-} from '../../components/ui/NashkaCardIcons';
+  CalendarCheck,
+  Clock,
+  FileCheck2,
+  Fingerprint,
+  ShieldCheck,
+} from 'lucide-react';
+import { NashkaReveal } from '../../components/ui/NashkaReveal';
 
-const STEP_ICONS = [
-  SubmitRequestGlyph,
-  BiometricGateGlyph,
-  ReviewProcessGlyph,
-  VisaIssuedGlyph,
+const PROCESS_STEPS = [
+  {
+    number: '01',
+    title: 'تقديم طلب إنجاز',
+    Icon: FileCheck2,
+  },
+  {
+    number: '02',
+    title: 'حجز موعد البصمة',
+    Icon: CalendarCheck,
+  },
+  {
+    number: '03',
+    title: 'إصدار التأمين الطبي',
+    Icon: ShieldCheck,
+  },
+  {
+    number: '04',
+    title: 'متابعة التأشيرة',
+    Icon: Clock,
+  },
 ] as const;
 
 export function ApplicationStepsSection() {
@@ -23,72 +36,104 @@ export function ApplicationStepsSection() {
     <section
       id="steps"
       dir="rtl"
-      className="nashka-section bg-[#F3F7FC] border-b border-[#E6ECF4]"
+      aria-labelledby="steps-heading"
+      className="relative w-full scroll-mt-20 overflow-hidden py-[36px] md:py-[64px] lg:py-[80px] bg-[#F7F8FB] border-b border-[#DFE5EC]"
     >
-      <div className="nashka-shell-container">
-        <NashkaReveal>
-          <SectionHeader
-            kicker="رحلتك تبدأ بخطوات بسيطة"
-            title="خطوات التقديم"
-            description="نتولى إجراءات طلبك بعناية، من استلام المستندات حتى صدور التأشيرة"
-            mobileDescription="نتابع طلبك من استلام المستندات حتى النتيجة"
-            align="center"
-          />
+      <div className="w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px]">
+        {/* Section Heading */}
+        <NashkaReveal className="text-center mb-[20px] md:mb-[32px] lg:mb-[48px]">
+          <h2
+            id="steps-heading"
+            className="m-0 font-cairo font-extrabold text-[#2E2F7F] leading-[1.22] tracking-tight text-[24px] sm:text-[28px] md:text-[34px] lg:text-[40px]"
+          >
+            خطوات التقديم
+          </h2>
         </NashkaReveal>
 
-        <NashkaReveal delay={0.05}>
-          <ol className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-2.5 sm:gap-4 lg:gap-5 items-stretch w-full">
-            {APPLICATION_STEPS.map((step, idx) => {
-              const StepIcon = STEP_ICONS[idx] || VisaIssuedGlyph;
+        {/* Architectural Process Timeline */}
+        <NashkaReveal delay={0.04}>
+          <ol
+            data-testid="steps-timeline"
+            className="m-0 p-0 list-none flex flex-col md:grid md:grid-cols-4 md:auto-rows-fr gap-[12px] md:gap-[16px] lg:gap-[24px] w-full"
+          >
+            {PROCESS_STEPS.map(({ number, title, Icon }, idx) => {
+              const isFirst = idx === 0;
+              const isLast = idx === PROCESS_STEPS.length - 1;
 
               return (
-                <li key={step.stepNumber} className="flex">
-                  <NashkaStepCard
-                    icon={StepIcon}
-                    stepNumber={step.stepNumber}
-                    title={step.title}
-                    description={step.description}
-                    className="w-full"
-                  />
+                <li
+                  key={number}
+                  className="relative flex flex-row md:flex-col items-stretch gap-[12px] md:gap-0"
+                >
+                  {/* Step Number Node & High-Clarity 3px Gold Connectors */}
+                  <div className="relative flex items-center justify-center shrink-0 w-[40px] md:w-full md:h-[44px] lg:h-[48px] md:mb-[16px]">
+                    {/* Mobile Vertical Gold Connectors */}
+                    {!isFirst && (
+                      <span
+                        aria-hidden="true"
+                        className="md:hidden pointer-events-none absolute top-0 bottom-1/2 left-1/2 -translate-x-1/2 w-[3px] bg-[#C9A13B]"
+                      />
+                    )}
+                    {!isLast && (
+                      <span
+                        aria-hidden="true"
+                        className="md:hidden pointer-events-none absolute top-1/2 -bottom-[12px] left-1/2 -translate-x-1/2 w-[3px] bg-[#C9A13B]"
+                      />
+                    )}
+
+                    {/* Tablet & Desktop Horizontal Gold Connectors (RTL right-to-left) */}
+                    {!isFirst && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden md:block pointer-events-none absolute top-1/2 -translate-y-1/2 right-0 left-1/2 h-[3px] bg-[#C9A13B]"
+                      />
+                    )}
+                    {!isLast && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden md:block pointer-events-none absolute top-1/2 -translate-y-1/2 right-1/2 -left-[16px] lg:-left-[24px] h-[3px] bg-[#C9A13B]"
+                      />
+                    )}
+
+                    {/* Unified Step Number Circle */}
+                    <span className="relative z-10 w-[40px] h-[40px] md:w-[44px] md:h-[44px] lg:w-[48px] lg:h-[48px] rounded-full bg-[#2E2F7F] text-[#FFFFFF] ring-[4px] ring-[#F7F8FB] font-cairo font-extrabold leading-none text-[15px] md:text-[16px] lg:text-[18px] tabular-nums flex items-center justify-center shrink-0 shadow-[0_4px_12px_-4px_rgba(46,47,127,0.38)]">
+                      {number}
+                    </span>
+                  </div>
+
+                  {/* Clean Unified Step Card */}
+                  <article className="[container-type:inline-size] group flex-1 bg-[#FFFFFF] border border-[#DFE5EC] hover:border-[#C9A13B]/75 rounded-[16px] p-[14px] sm:p-[16px] md:p-[24px] lg:p-[32px] shadow-[0_2px_10px_-6px_rgba(46,47,127,0.05)] hover:shadow-[0_10px_24px_-14px_rgba(46,47,127,0.14)] transition-all duration-200 flex flex-row md:flex-col items-center md:justify-center text-right md:text-center gap-[12px] sm:gap-[16px]">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex items-center justify-center w-[42px] h-[42px] md:w-[48px] md:h-[48px] rounded-[12px] bg-[#FBF7EC] border border-[#E8D6A4] text-[#947221] group-hover:bg-[#2E2F7F] group-hover:border-[#2E2F7F] group-hover:text-[#C9A13B] transition-colors duration-200 shrink-0"
+                    >
+                      <Icon className="w-[20px] h-[20px] md:w-[24px] md:h-[24px]" strokeWidth={1.9} />
+                    </span>
+
+                    <h3 className="m-0 font-cairo font-bold leading-[1.35] text-[#161616] whitespace-nowrap text-[clamp(14.5px,6.8cqi,17px)] md:text-[clamp(13px,9.6cqi,17px)] lg:text-[clamp(15px,9.6cqi,19px)]">
+                      {title}
+                    </h3>
+                  </article>
                 </li>
               );
             })}
           </ol>
         </NashkaReveal>
 
-        {/* Full-Width Biometric Notice Aligned With Full-Width Steps Grid */}
-        <NashkaReveal delay={0.08} className="mt-4 sm:mt-6 lg:mt-7">
+        {/* Compact Horizontal Biometric Notice Strip */}
+        <NashkaReveal delay={0.08} className="mt-[16px] md:mt-[24px]">
           <aside
-            aria-labelledby="biometric-mandatory-heading"
             data-testid="steps-biometric-notice"
-            className="relative w-full overflow-hidden rounded-[20px] bg-white border border-[#C5E5FF] shadow-[0_6px_20px_-14px_rgba(22,26,141,0.10)]"
+            className="w-full rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] px-[16px] py-[16px] md:px-[24px] flex items-center justify-center gap-[12px]"
           >
-            <span
+            <Fingerprint
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-l from-transparent via-[#D6AD55]/75 to-transparent"
+              className="w-[22px] h-[22px] text-[#C9A13B] shrink-0"
+              strokeWidth={1.9}
             />
-
-            <div className="px-3.5 py-4 sm:px-8 sm:py-6 flex flex-col items-stretch sm:items-center text-right sm:text-center gap-2 sm:gap-2.5">
-              <div className="flex items-center gap-2.5 sm:flex-col sm:gap-2.5">
-                <div
-                  aria-hidden="true"
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#EEF5FE] border border-[#C5E5FF] flex items-center justify-center shrink-0"
-                >
-                  <Fingerprint className="w-5 h-5 sm:w-6 sm:h-6 text-[#161A8D]" strokeWidth={1.8} />
-                </div>
-
-                <h3
-                  id="biometric-mandatory-heading"
-                  className="font-heading text-lg sm:text-xl font-extrabold text-[#161A8D] leading-snug"
-                >
-                  {BIOMETRIC_REQUIREMENT_CALLOUT.title}
-                </h3>
-              </div>
-
-              <p className="font-body w-full text-[13.5px] sm:text-[length:var(--text-body)] font-medium text-[#475569] leading-relaxed sm:max-w-2xl sm:mx-auto">
-                {BIOMETRIC_REQUIREMENT_CALLOUT.description}
-              </p>
-            </div>
+            <p className="m-0 font-cairo font-bold leading-[1.35] text-[#2E2F7F] text-[14px] md:text-[16px] lg:text-[17px] text-center">
+              الحضور الشخصي لإجراء البصمة إلزامي
+            </p>
           </aside>
         </NashkaReveal>
       </div>

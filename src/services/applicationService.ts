@@ -412,23 +412,33 @@ export async function submitVisaApplication(
       body: payload,
     });
 
-    const result = (await response.json()) as {
+    const rawText = await response.text();
+    let result: {
       ok?: boolean;
       referenceId?: string;
       createdAt?: string;
       totalAmountEgp?: number;
       application?: AdminApplicationRecord;
       error?: string;
-    };
+    } = {};
+    try {
+      result = rawText ? (JSON.parse(rawText) as typeof result) : {};
+    } catch {
+      result = {};
+    }
 
     if (!response.ok || !result.ok || !result.referenceId || !result.application) {
+      const fallbackMessage =
+        response.status === 413
+          ? 'حجم الملفات المرفوعة يتجاوز الحد المسموح به للخادم. يرجى ضغط الصور أو تقليل حجمها والمحاولة مرة أخرى'
+          : response.status === 429
+          ? 'تم تجاوز الحد المسموح للطلبات المتتالية مؤقتاً، يرجى الانتظار قليلاً ثم المحاولة مرة أخرى'
+          : 'تعذر إتمام حفظ الطلب على الخادم. تم الاحتفاظ ببياناتك المدخلة للمحاولة مرة أخرى';
       return {
         status: SubmissionOutcomeStatus.ERROR,
         calculatedTotalEgp: totalEgp,
         timestamp: new Date().toISOString(),
-        message:
-          result.error ||
-          'تعذر إتمام حفظ الطلب على الخادم. تم الاحتفاظ ببياناتك المدخلة للمحاولة مرة أخرى',
+        message: result.error || fallbackMessage,
       };
     }
 
@@ -452,6 +462,7 @@ export async function submitVisaApplication(
     const appDocPath = `applications/${serverApp.id}`;
     try {
       const batch = writeBatch(db);
+
       batch.set(doc(db, 'applications', serverApp.id), {
         id: serverApp.id,
         referenceId: serverApp.referenceId,
@@ -528,13 +539,16 @@ export async function submitVisaApplication(
       message:
         'تم استلام طلب التأشيرة السياحية ورفع المستندات وحفظها بنجاح في قاعدة البيانات السحابية للمنصة. احتفظ برقم الطلب المرجعي التالي لمتابعة حالة طلبك',
     };
-  } catch {
+  } catch (err) {
+    const isCloudSyncError =
+      err instanceof Error && err.message.includes('"operationType":"create"');
     return {
       status: SubmissionOutcomeStatus.ERROR,
       calculatedTotalEgp: totalEgp,
       timestamp: new Date().toISOString(),
-      message:
-        'تعذر الاتصال بخادم استلام الطلبات. تم الحفاظ على كافة البيانات التي أدخلتها لتتمكن من المحاولة مرة أخرى دون فقدانها',
+      message: isCloudSyncError
+        ? 'تعذر إتمام حفظ الطلب في قاعدة البيانات السحابية حالياً. تم الحفاظ على كافة البيانات التي أدخلتها لتتمكن من المحاولة مرة أخرى دون فقدانها'
+        : 'تعذر الاتصال بخادم استلام الطلبات. تم الحفاظ على كافة البيانات التي أدخلتها لتتمكن من المحاولة مرة أخرى دون فقدانها',
     };
   }
 }

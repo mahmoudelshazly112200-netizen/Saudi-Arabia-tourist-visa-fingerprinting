@@ -27,32 +27,32 @@ export function SectionHeader({
 
   const descAlignClass =
     align === 'center'
-      ? 'md:mx-auto md:max-w-xl'
-      : 'md:mx-auto lg:mx-0 md:max-w-xl';
+      ? 'md:mx-auto md:max-w-2xl'
+      : 'md:mx-auto lg:mx-0 md:max-w-2xl';
 
   return (
     <div className={`nashka-section-header ${alignmentClass}`}>
       {kicker && (
         <p
-          className={`font-heading inline-flex items-center gap-2.5 text-[length:var(--text-caption)] font-bold leading-[var(--lh-caption)] mb-2 ${kickerAlignClass} ${
-            inverted ? 'text-[#D5A43B]' : 'text-[#876216]'
+          className={`font-cairo inline-flex items-center gap-2 text-[12.5px] sm:text-[13.5px] font-bold leading-[1.4] mb-2 ${kickerAlignClass} ${
+            inverted ? 'text-[#C9A13B]' : 'text-[#947221]'
           }`}
         >
-          <span className="w-6 h-[2px] bg-[#D5A43B] rounded-full shrink-0" aria-hidden="true" />
+          <span className="w-5 h-[1.5px] bg-[#C9A13B] rounded-full shrink-0" aria-hidden="true" />
           <span>{kicker}</span>
         </p>
       )}
       <h2
-        className={`font-heading text-[21.5px] min-[375px]:text-[length:var(--text-h2)] font-bold leading-[var(--lh-h2)] tracking-tight ${
-          inverted ? 'text-white' : 'text-[#171C91]'
+        className={`m-0 font-cairo font-extrabold leading-[1.28] tracking-tight text-[24px] sm:text-[30px] lg:text-[38px] ${
+          inverted ? 'text-[#FFFFFF]' : 'text-[#2E2F7F]'
         }`}
       >
         {title}
       </h2>
       {(description || mobileDescription) && (
         <p
-          className={`font-body mt-2 text-[12px] min-[360px]:text-[13.5px] min-[410px]:text-[14.5px] sm:text-[length:var(--text-body)] font-normal leading-[var(--lh-body)] md:[text-wrap:balance] ${descAlignClass} ${
-            inverted ? 'text-[#C5E5FF]' : 'text-[#525E73]'
+          className={`font-cairo mt-2 text-[14px] sm:text-[15.5px] lg:text-[16.5px] font-medium leading-[1.65] md:[text-wrap:balance] ${descAlignClass} ${
+            inverted ? 'text-[#DCE3F5]' : 'text-[#4B5565]'
           }`}
         >
           {mobileDescription ? (

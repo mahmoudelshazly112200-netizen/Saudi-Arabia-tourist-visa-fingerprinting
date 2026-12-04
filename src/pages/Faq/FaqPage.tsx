@@ -25,37 +25,54 @@ export function FaqPage() {
 
   return (
     <CustomerLayout>
-      <section className="bg-gradient-to-b from-[#FFFFFF] to-[#F7FAFE] text-[#17213B] py-4 sm:py-6 border-b border-[#E8EDF4]">
-        <div className="w-full max-w-[1040px] mx-auto px-[var(--page-outer-px)] sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <h1 className="text-[20px] sm:text-[26px] lg:text-[28px] font-extrabold leading-tight text-[#161A8D]">
+      <section className="bg-[#FFFFFF] text-[#161616] py-4 sm:py-8 border-b border-[#DFE5EC]">
+        <div className="w-full max-w-[1040px] mx-auto px-[16px] md:px-[24px]">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+            <h1 className="m-0 font-cairo text-[21px] sm:text-[28px] lg:text-[32px] font-extrabold leading-tight text-[#2E2F7F]">
               الأسئلة الشائعة عن التأشيرة السياحية السعودية
             </h1>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-[length:var(--text-caption)] font-bold text-[#004AAD] hover:text-[#161A8D] min-h-[38px] px-2 -mx-2 rounded-[var(--radius-btn)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
+              className="inline-flex items-center gap-1.5 font-cairo text-[13.5px] font-bold text-[#2E2F7F] hover:text-[#947221] min-h-[44px] px-2.5 -mx-2.5 rounded-[10px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
             >
               <NashkaIcon icon={ArrowRight} size="sm" tone="inherit" />
               <span>العودة إلى الصفحة الرئيسية</span>
             </Link>
           </div>
-          <p className="mt-1.5 text-[13px] sm:text-[15px] font-normal text-[#525E73] leading-relaxed md:max-w-2xl">
+          <p className="mt-1.5 sm:mt-2 font-cairo text-[13.5px] sm:text-[15.5px] font-medium text-[#4B5565] leading-relaxed md:max-w-2xl">
             ابحث أو صفِّ حسب الموضوع للوصول السريع إلى كل ما يخص المستندات، التكلفة المعتمدة،
             ومواعيد البصمة لدى مركز تساهيل
           </p>
         </div>
       </section>
 
-      <section className="py-4 sm:py-10 lg:py-12 bg-[#F3F7FC]">
-        <div className="w-full max-w-[1040px] mx-auto px-[var(--page-outer-px)] sm:px-6 space-y-5 md:space-y-8">
+      <section className="py-5 sm:py-10 lg:py-12 bg-[#F7F8FB]">
+        <div className="w-full max-w-[1040px] mx-auto px-[16px] md:px-[24px] space-y-5 md:space-y-8">
           <FaqAccordion items={FAQ_ITEMS} enableFiltering columns={1} />
 
-          <div className="rounded-2xl bg-white border border-[#E6ECF4] p-4 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-[var(--shadow-card)]">
+          <div
+            id="service-policy"
+            className="scroll-mt-[calc(var(--header-h)+16px)] rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] p-5 sm:p-7 space-y-3 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)]"
+          >
+            <h2 className="m-0 font-cairo text-[18px] sm:text-[20px] font-bold text-[#2E2F7F]">
+              ضوابط وسياسة الخدمة والخصوصية
+            </h2>
+            <ul className="space-y-2 font-cairo text-[14px] sm:text-[15px] text-[#4B5565] leading-[1.7] list-disc pr-5">
+              <li>تُستخدم بيانات ومستندات المتقدم حصريًا لتجهيز طلب التأشيرة وحجز موعد البصمة.</li>
+              <li>تخضع الموافقة النهائية على إصدار التأشيرة للجهات المختصة بالمملكة العربية السعودية.</li>
+              <li>
+                تخضع الرسوم وسياسة الاسترداد لطبيعة الخدمات المنفذة والرسوم المدفوعة للجهات ومقدمي
+                الخدمات، ويتم توضيح الشروط قبل بدء الإجراءات.
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)]">
             <div>
-              <h2 className="text-[length:var(--text-h3)] font-bold text-[#17213B]">
+              <h2 className="m-0 font-cairo text-[18px] sm:text-[20px] font-bold text-[#2E2F7F]">
                 جاهز لبدء طلب التأشيرة السياحية الآن؟
               </h2>
-              <p className="mt-1 text-[length:var(--text-caption)] font-normal text-[#525E73]">
+              <p className="mt-1.5 font-cairo text-[14px] text-[#4B5565]">
                 سجّل بياناتك وارفع صورة جواز السفر والصورة الشخصية في دقائق، أو تواصل مع مستشارينا
               </p>
             </div>
@@ -92,7 +109,7 @@ export function FaqPage() {
                 variant="whatsapp"
                 size="md"
                 leadingIcon={MessageCircle}
-                leadingIconClassName="text-[#D6AD55]"
+                leadingIconClassName="text-[#C9A13B]"
               >
                 <span>تواصل واتساب</span>
               </Button>

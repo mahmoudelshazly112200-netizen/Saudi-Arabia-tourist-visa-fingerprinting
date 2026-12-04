@@ -1,33 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { VISA_SERVICE_CONFIG } from '../../constants/brand';
-import { GENERATED_IMAGES } from '../../constants/content';
+import { Award, BadgeCheck, Clock, Eye, ShieldCheck } from 'lucide-react';
+import { GENERATED_IMAGES, HERO_TRUST_RAIL } from '../../constants/content';
 import { trackCtaClick } from '../../tracking/trackingManager';
-import { formatEgpAmount } from '../../utils/formatters';
 import { ArrowRtlLineIcon } from './HeroIcons';
 
-const HERO_FACT_RAIL = [
-  {
-    num: '01',
-    value: `${formatEgpAmount(VISA_SERVICE_CONFIG.pricePerPersonEgp)} ${VISA_SERVICE_CONFIG.currencyLabelAr}`,
-    label: 'تكلفة واضحة للفرد شاملة التأمين والحجوزات',
-  },
-  {
-    num: '02',
-    value: '90 يومًا',
-    label: 'صلاحية التأشيرة وإقامة داخل المملكة',
-  },
-  {
-    num: '03',
-    value: 'جواز + صورة فقط',
-    label: 'مطلوبتان للبدء وكشف الحساب عند البصمة',
-  },
-  {
-    num: '04',
-    value: '3 أيام عمل',
-    label: 'متوسط مدة الإصدار بعد إتمام البصمة',
-  },
-] as const;
+const TRUST_RAIL_ICONS = {
+  shieldCheck: ShieldCheck,
+  award: Award,
+  badgeCheck: BadgeCheck,
+  clock: Clock,
+} as const;
 
 export function HeroSection() {
   const [heroImageFailed, setHeroImageFailed] = useState(false);
@@ -37,43 +20,46 @@ export function HeroSection() {
       id="hero"
       dir="rtl"
       aria-label="التأشيرة السياحية السعودية"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F7FAFE] to-[#FFFFFF] text-[#17213B] border-b border-[#E8EDF4]"
+      className="relative w-full overflow-hidden bg-[#FFFFFF] text-[#161616] border-b border-[#DFE5EC]"
     >
-      {/* Subtle Architectural Sky Glow Behind Visual Showcase */}
+      {/* Subtle Brand Ambient Light Behind Visual Showcase */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            'radial-gradient(ellipse 62% 70% at 18% 42%, rgba(197, 229, 255, 0.42) 0%, rgba(214, 173, 85, 0.06) 45%, rgba(255, 255, 255, 0) 74%)',
+            'radial-gradient(ellipse 56% 68% at 18% 46%, rgba(46, 47, 127, 0.045) 0%, rgba(201, 161, 59, 0.04) 44%, rgba(255, 255, 255, 0) 74%)',
         }}
       />
 
-      {/* Main Split Editorial Stage */}
-      <div className="relative z-10 nashka-shell-container pt-[var(--hero-stage-pt)] pb-[var(--hero-stage-pb)]">
+      {/* Main Split Editorial Stage — Canonical 1440px Grid */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px] pt-[var(--hero-stage-pt)] pb-[var(--hero-stage-pb)]">
         <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-[var(--hero-split-gap)]">
           {/* Right Column (RTL Start): Editorial Value Proposition & Conversion */}
-          <div className="w-full flex flex-col items-start text-right min-w-0">
-            <div className="flex items-center gap-3 text-[length:var(--hero-eyebrow-fs)] font-heading font-bold text-[#876216]">
-              <span className="w-[var(--hero-eyebrow-line-w)] h-[2px] bg-[#D6AD55] shrink-0" aria-hidden="true" />
-              <span>المملكة العربية السعودية</span>
+          <div className="w-full flex flex-col items-center text-center lg:items-start lg:text-right min-w-0">
+            <p className="m-0 w-full font-cairo font-bold leading-[1.3] whitespace-nowrap text-[#947221] text-center lg:text-right text-[clamp(15px,4.2vw,19px)] md:text-[21px] lg:text-[24px]">
+              المملكة العربية السعودية
+            </p>
+
+            <div className="w-full mt-[6px] md:mt-[12px] [container-type:inline-size]">
+              <h1 className="m-0 w-full font-cairo font-extrabold leading-[1.12] tracking-tight text-[#2E2F7F] whitespace-nowrap text-center lg:text-right text-[clamp(33px,11.2cqi,46px)] md:text-[clamp(48px,8.6vw,64px)] lg:text-[clamp(54px,11cqi,84px)]">
+                تأشيرة السياحة
+              </h1>
             </div>
 
-            <h1 className="font-heading mt-[var(--hero-mt-h1)] text-[length:var(--hero-h1-fs)] font-black leading-[1.15] tracking-tight text-[#161A8D] [text-wrap:balance]">
-              <span className="md:hidden">تأشيرة السياحة</span>
-              <span className="hidden md:inline">تأشيــــــرة السياحة</span>
-            </h1>
-
-            <p className="font-heading mt-[var(--hero-mt-lead)] text-[length:var(--hero-lead-fs)] font-bold leading-[1.35] text-[#17213B]">
-              رحلتك تبدأ <span className="text-[#876216]">مع نشكا</span>
+            <p className="m-0 mt-[8px] md:mt-[16px] w-full font-cairo font-bold leading-[1.28] whitespace-nowrap text-[#161616] text-center lg:text-right text-[clamp(19px,5.8vw,26px)] md:text-[28px] lg:text-[34px]">
+              رحلتك تبدأ مع <span className="text-[#947221]">نشكا</span>
             </p>
 
-            <p className="font-body mt-[var(--hero-mt-desc)] text-[length:var(--hero-desc-fs)] leading-[1.75] text-[#525E73] max-w-[54ch] [text-wrap:balance]">
-              نتولى إجراءات تأشيرتك، من تجهيز الملف إلى متابعة صدورها
+            <p className="m-0 mt-[8px] md:mt-[16px] w-full font-cairo font-medium leading-[1.6] text-[#374151] text-center lg:text-right lg:max-w-[46ch] text-[14.5px] md:text-[17px] lg:text-[19px]">
+              <span className="md:hidden">نتولى إجراءات تأشيرتك باحترافية</span>
+              <span className="hidden md:inline">
+                نتولى إجراءات تأشيرتك، من تجهيز الملف إلى متابعة صدورها
+              </span>
             </p>
 
-            {/* Primary Action */}
-            <div className="mt-[var(--hero-mt-cta)] w-full sm:w-auto flex items-center">
+            {/* Primary Conversion Action */}
+            <div className="mt-[16px] md:mt-[24px] lg:mt-[32px] w-full flex justify-center lg:justify-start">
               <Link
                 to="/apply"
                 onClick={() =>
@@ -85,24 +71,45 @@ export function HeroSection() {
                     target_path: '/apply',
                   })
                 }
-                className="group inline-flex items-center justify-center gap-2 sm:gap-2.5 w-full sm:w-auto sm:min-w-[235px] h-[var(--hero-btn-h)] px-[var(--hero-cta-px)] rounded-xl bg-[#161A8D] hover:bg-[#10145F] text-white font-heading text-[length:var(--hero-cta-fs)] font-extrabold border border-[#D6AD55]/55 shadow-[0_14px_28px_-12px_rgba(22,26,141,0.45)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D] whitespace-nowrap"
+                className="group inline-flex items-center justify-center gap-[10px] sm:gap-[12px] w-full sm:w-auto sm:min-w-[264px] lg:min-w-[288px] h-[50px] md:h-[56px] lg:h-[60px] px-[24px] md:px-[32px] rounded-[12px] bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] font-cairo font-bold leading-none text-[16px] md:text-[18px] border border-[#2E2F7F] shadow-[0_12px_28px_-12px_rgba(46,47,127,0.52)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F] whitespace-nowrap"
               >
                 <span>قدّم طلبك الآن</span>
-                <ArrowRtlLineIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#D6AD55] shrink-0 transition-transform duration-200 group-hover:-translate-x-1" />
+                <ArrowRtlLineIcon className="w-[20px] h-[20px] text-[#C9A13B] shrink-0 transition-transform duration-200 group-hover:-translate-x-1" />
               </Link>
             </div>
 
-            {/* Clean Unboxed Typographic Trust Line */}
-            <div className="mt-[var(--hero-mt-trust)] flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 text-[length:var(--hero-trust-fs)] font-medium text-[#525E73]">
-              <span>مراجعة شاملة للملف</span>
-              <span aria-hidden="true" className="text-[#D6AD55]">·</span>
-              <span>بدون كفيل أو فحص طبي</span>
-              <span aria-hidden="true" className="text-[#D6AD55]">·</span>
-              <span>إشراف حتى استلام التأشيرة</span>
+            {/* Single-Row Brand Values Directly Below CTA */}
+            <div className="mt-[14px] md:mt-[24px] w-full flex items-center justify-center lg:justify-start gap-[10px] sm:gap-[12px] md:gap-[16px] font-cairo font-bold text-[#2E2F7F] text-[13.5px] sm:text-[14px] md:text-[15px] lg:text-[16px] leading-none whitespace-nowrap">
+              <span className="inline-flex items-center gap-[6px] sm:gap-[8px] shrink-0">
+                <Eye
+                  className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px] lg:w-[20px] lg:h-[20px] text-[#C9A13B] shrink-0"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span>شفافية</span>
+              </span>
+              <span aria-hidden="true" className="w-px h-[15px] bg-[#DFE5EC] shrink-0" />
+              <span className="inline-flex items-center gap-[6px] sm:gap-[8px] shrink-0">
+                <Award
+                  className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px] lg:w-[20px] lg:h-[20px] text-[#C9A13B] shrink-0"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span>احترافية</span>
+              </span>
+              <span aria-hidden="true" className="w-px h-[15px] bg-[#DFE5EC] shrink-0" />
+              <span className="inline-flex items-center gap-[6px] sm:gap-[8px] shrink-0">
+                <ShieldCheck
+                  className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px] lg:w-[20px] lg:h-[20px] text-[#C9A13B] shrink-0"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span>مصداقية</span>
+              </span>
             </div>
           </div>
 
-          {/* Left Column (RTL End): Featured Saudi Travel Visual */}
+          {/* Left Column (RTL End): Featured Saudi Travel Visual — Full Prominence */}
           <div className="w-full max-w-[var(--hero-img-w)] lg:w-[var(--hero-img-w)] mx-auto lg:mx-0 min-w-0 shrink-0">
             <div className="relative aspect-square w-full flex items-center justify-center">
               {!heroImageFailed ? (
@@ -112,10 +119,10 @@ export function HeroSection() {
                   loading="eager"
                   fetchPriority="high"
                   onError={() => setHeroImageFailed(true)}
-                  className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_18px_36px_rgba(22,26,141,0.12)] nashka-fade-in"
+                  className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_16px_32px_rgba(46,47,127,0.1)] nashka-fade-in"
                 />
               ) : (
-                <div className="w-full h-full rounded-2xl bg-gradient-to-br from-[#161A8D] to-[#10145F] flex items-center justify-center text-white font-heading font-bold">
+                <div className="w-full h-full rounded-[16px] bg-[#2E2F7F] flex items-center justify-center text-[#FFFFFF] font-cairo font-bold px-[24px] text-center">
                   التأشيرة السياحية السعودية — نشكا للسياحة
                 </div>
               )}
@@ -124,29 +131,42 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Full-Width Bottom Architectural Fact Rail */}
-      <div className="relative z-10 border-t border-[#E8EDF4] bg-white">
-        <div className="nashka-shell-container">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#E8EDF4] border-x border-[#E8EDF4]">
-            {HERO_FACT_RAIL.map((fact) => (
-              <div
-                key={fact.num}
-                className="bg-white px-3 sm:px-5 py-[var(--hero-rail-py)] flex flex-col justify-between gap-1"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <dt className="font-heading text-[length:var(--hero-rail-val-fs)] font-extrabold text-[#161A8D] tabular-nums leading-snug">
-                    {fact.value}
-                  </dt>
-                  <span className="font-heading text-[11px] font-bold text-[#876216] tabular-nums shrink-0">
-                    {fact.num}
+      {/* Bottom Architectural Trust Rail (قسم الثقة) — Aligned to Canonical 1440px Grid */}
+      <div
+        id="trust"
+        aria-label="قسم الثقة"
+        className="relative z-10 border-t border-[#DFE5EC] bg-[#FFFFFF]"
+      >
+        <div className="w-full max-w-[1440px] mx-auto px-[14px] sm:px-[16px] md:px-[24px] lg:px-[32px]">
+          <ul
+            data-testid="hero-trust-rail"
+            className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-px bg-[#DFE5EC] border-x border-[#DFE5EC] m-0 p-0 list-none"
+          >
+            {HERO_TRUST_RAIL.map((pillar) => {
+              const IconComponent = TRUST_RAIL_ICONS[pillar.iconKey];
+
+              return (
+                <li
+                  key={pillar.id}
+                  className="group relative [container-type:inline-size] bg-[#FFFFFF] hover:bg-[#F7F8FB] transition-colors duration-200 h-full px-[10px] py-[14px] md:px-[16px] md:py-[24px] lg:px-[24px] flex flex-col items-center justify-center text-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center w-[36px] h-[36px] md:w-[44px] md:h-[44px] rounded-[10px] md:rounded-[12px] bg-[#FBF7EC] border border-[#E8D6A4] text-[#947221] group-hover:bg-[#2E2F7F] group-hover:border-[#2E2F7F] group-hover:text-[#C9A13B] transition-colors duration-200 shrink-0"
+                  >
+                    <IconComponent
+                      className="w-[18px] h-[18px] md:w-[22px] md:h-[22px]"
+                      strokeWidth={1.9}
+                    />
                   </span>
-                </div>
-                <dd className="font-body text-[length:var(--hero-rail-lbl-fs)] text-[#525E73] leading-relaxed">
-                  {fact.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
+
+                  <p className="m-0 mt-[8px] md:mt-[12px] w-full font-cairo font-bold text-[#2E2F7F] leading-[1.3] whitespace-nowrap text-[clamp(12.5px,7.6cqi,14px)] md:text-[15px] lg:text-[16px]">
+                    {pillar.title}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

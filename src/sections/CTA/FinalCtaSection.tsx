@@ -1,141 +1,50 @@
 import React from 'react';
-import { ArrowLeft, MessageCircle, Phone } from 'lucide-react';
-import { CONTACT_CONFIG } from '../../constants/brand';
-import { Button } from '../../components/ui/Button';
-import { NashkaIcon } from '../../components/ui/NashkaIcon';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { NashkaReveal } from '../../components/ui/NashkaReveal';
-import {
-  trackCtaClick,
-  trackPhoneClick,
-  trackWhatsAppClick,
-} from '../../tracking/trackingManager';
+import { trackCtaClick } from '../../tracking/trackingManager';
 
 export function FinalCtaSection() {
   return (
     <section
       id="final-cta"
       dir="rtl"
-      className="pt-[var(--section-py)] pb-8 sm:pb-16 lg:pb-20 bg-[#F4F8FC]"
+      aria-labelledby="final-cta-heading"
+      className="relative w-full bg-[#F7F8FB] py-[36px] md:py-[64px] lg:py-[80px]"
     >
-      <div className="nashka-shell-container">
+      <div className="w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px]">
         <NashkaReveal>
-          <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-white text-[#17213B] px-3.5 py-4 sm:px-7 sm:py-9 lg:px-12 lg:py-11 border border-[#E5CF97]/85 shadow-[0_10px_28px_-16px_rgba(22,26,141,0.09)]">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-l from-transparent via-[#D6AD55]/85 to-transparent"
-            />
+          <div
+            data-testid="final-cta-card"
+            className="bg-[#2E2F7F] border border-[#232466] rounded-[20px] py-[28px] px-[18px] sm:px-[24px] md:py-[48px] md:px-[48px] lg:py-[64px] lg:px-[64px] shadow-[0_16px_36px_-16px_rgba(46,47,127,0.36)] flex flex-col items-center justify-center text-center gap-[20px] md:gap-[32px]"
+          >
+            <h2
+              id="final-cta-heading"
+              className="m-0 font-cairo font-extrabold text-[#FFFFFF] leading-[1.24] whitespace-nowrap text-[clamp(22px,6.8vw,28px)] md:text-[36px] lg:text-[42px]"
+            >
+              جاهز لرحلتك القادمة؟
+            </h2>
 
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-y-3.5 md:gap-x-8 md:gap-y-6 items-center">
-              {/* 1. Heading & Description Block (Compact Unit — Right on Tablet/Desktop, First on Mobile) */}
-              <div className="md:col-span-7 xl:col-span-6 md:col-start-1 md:row-start-1 md:self-center text-right">
-                <p className="font-heading inline-flex items-center gap-2 text-[length:var(--text-caption)] font-bold leading-[1.4] text-[#876216]">
-                  <span className="w-5 h-[1.5px] bg-[#D6AD55] rounded-full shrink-0" aria-hidden="true" />
-                  <span>ابدأ رحلتك بسهولة</span>
-                </p>
-                <h2 className="font-heading mt-1 text-[length:var(--text-h2)] font-extrabold leading-[1.28] text-[#161A8D] md:[text-wrap:balance]">
-                  جاهز لرحلتك القادمة؟
-                </h2>
-                <p className="font-body mt-1 text-[13px] min-[360px]:text-[13.5px] sm:text-[length:var(--text-body)] leading-[1.6] sm:leading-[1.68] font-normal text-[#475569] md:max-w-xl">
-                  <span className="sm:hidden">سجّل بياناتك لنبدأ تجهيز ملفك</span>
-                  <span className="hidden sm:inline">
-                    سجّل بياناتك الآن عبر صفحة التقديم لنبدأ تجهيز ملفك ومتابعة طلبك حتى صدور النتيجة
-                  </span>
-                </p>
-              </div>
-
-              {/* 2. Action Buttons Block (Left on Tablet/Desktop centered vertically; Full-Width Primary then Secondary on Mobile) */}
-              <div className="md:col-span-5 xl:col-span-6 md:col-start-8 xl:col-start-7 md:row-start-1 md:self-center flex flex-col xl:flex-row items-stretch md:items-stretch xl:items-center md:justify-end gap-2.5 sm:gap-3 xl:gap-2.5">
-                <Button
-                  to="/apply"
-                  variant="primary"
-                  size="lg"
-                  fullWidth
-                  className="xl:w-auto px-5 sm:px-6 xl:px-5 text-[15px] sm:text-base font-extrabold border border-[#D6AD55]/55 shadow-[0_12px_26px_-10px_rgba(22,26,141,0.42)] hover:shadow-[0_16px_30px_-10px_rgba(16,20,95,0.52)]"
-                  trailingIcon={ArrowLeft}
-                  trailingIconClassName="text-[#D6AD55]"
-                  onClick={() =>
-                    trackCtaClick({
-                      button_name: 'final_cta_apply',
-                      button_location: 'final_cta_actions',
-                      section_name: 'final_cta',
-                      event_source: 'final_cta_section',
-                      target_path: '/apply',
-                    })
-                  }
-                >
-                  <span>الانتقال لنموذج التقديم</span>
-                </Button>
-
-                <Button
-                  href={CONTACT_CONFIG.getWhatsappHref()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="outline"
-                  size="lg"
-                  fullWidth
-                  leadingIcon={MessageCircle}
-                  leadingIconClassName="text-[#D6AD55]"
-                  className="xl:w-auto xl:px-4 bg-white border-[#DDE7F3] text-[#161A8D] hover:border-[#161A8D]/40 shadow-none"
-                  onClick={() =>
-                    trackWhatsAppClick({
-                      button_name: 'final_cta_whatsapp',
-                      button_location: 'final_cta_actions',
-                      section_name: 'final_cta',
-                      event_source: 'final_cta_section',
-                    })
-                  }
-                >
-                  <span>تواصل عبر واتساب</span>
-                </Button>
-              </div>
-
-              {/* 3. Approved Contact Numbers (2-Col App Strip on Mobile, Clean Row Below Split on Tablet/Desktop) */}
-              <div className="md:col-span-12 md:row-start-2 pt-3 md:pt-5 border-t border-[#E8EDF4] grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-start gap-2 sm:gap-x-8 sm:gap-y-2.5 text-[11.5px] min-[375px]:text-[12px] sm:text-[length:var(--text-caption)] text-[#525E73]">
-                <a
-                  href={CONTACT_CONFIG.getPhoneHref()}
-                  onClick={() =>
-                    trackPhoneClick({
-                      button_name: 'final_cta_phone_number',
-                      button_location: 'final_cta_contact_row',
-                      section_name: 'final_cta',
-                      event_source: 'final_cta_section',
-                    })
-                  }
-                  className="flex flex-col sm:inline-flex sm:flex-row items-start sm:items-center justify-center sm:justify-start gap-0.5 sm:gap-2 bg-[#F4F8FC] border border-[#E8EDF4] hover:border-[#C5E5FF] sm:bg-transparent sm:border-0 hover:text-[#161A8D] transition-colors min-h-[44px] sm:min-h-[40px] px-2.5 py-1.5 sm:p-0 rounded-[var(--radius-btn)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <NashkaIcon icon={Phone} size="sm" tone="gold" />
-                    <span>هاتف الشركة:</span>
-                  </span>
-                  <span className="font-en font-bold text-[#17213B] tabular-nums [unicode-bidi:isolate] pr-6 sm:pr-0" dir="ltr">
-                    {CONTACT_CONFIG.companyPhoneDisplay}
-                  </span>
-                </a>
-
-                <a
-                  href={CONTACT_CONFIG.getWhatsappHref()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackWhatsAppClick({
-                      button_name: 'final_cta_whatsapp_number',
-                      button_location: 'final_cta_contact_row',
-                      section_name: 'final_cta',
-                      event_source: 'final_cta_section',
-                    })
-                  }
-                  className="flex flex-col sm:inline-flex sm:flex-row items-start sm:items-center justify-center sm:justify-start gap-0.5 sm:gap-2 bg-[#F4F8FC] border border-[#E8EDF4] hover:border-[#C5E5FF] sm:bg-transparent sm:border-0 hover:text-[#161A8D] transition-colors min-h-[44px] sm:min-h-[40px] px-2.5 py-1.5 sm:p-0 rounded-[var(--radius-btn)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <NashkaIcon icon={MessageCircle} size="sm" tone="gold" />
-                    <span>واتساب الاستفسارات:</span>
-                  </span>
-                  <span className="font-en font-bold text-[#17213B] tabular-nums [unicode-bidi:isolate] pr-6 sm:pr-0" dir="ltr">
-                    {CONTACT_CONFIG.whatsappDisplay}
-                  </span>
-                </a>
-              </div>
-            </div>
+            <Link
+              to="/apply"
+              onClick={() =>
+                trackCtaClick({
+                  button_name: 'final_cta_apply',
+                  button_location: 'final_cta_actions',
+                  section_name: 'final_cta',
+                  event_source: 'final_cta_section',
+                  target_path: '/apply',
+                })
+              }
+              className="group w-full sm:w-[288px] lg:w-[320px] h-[52px] md:h-[56px] px-[32px] rounded-[12px] bg-[#C9A13B] hover:bg-[#B8902E] active:bg-[#A68025] text-[#1B1C54] font-cairo font-extrabold leading-none whitespace-nowrap text-[16px] md:text-[18px] inline-flex items-center justify-center gap-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#FFFFFF]"
+            >
+              <span>ابدأ طلب التأشيرة</span>
+              <ArrowLeft
+                className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] transition-transform duration-200 group-hover:-translate-x-0.5 shrink-0"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </Link>
           </div>
         </NashkaReveal>
       </div>

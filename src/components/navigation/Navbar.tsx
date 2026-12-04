@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Menu, MessageCircle, X } from 'lucide-react';
+import { Menu, MessageCircle, X } from 'lucide-react';
 import { CONTACT_CONFIG } from '../../constants/brand';
 import { NAV_LINKS } from '../../constants/content';
-import { Button } from '../ui/Button';
-import { NashkaIcon } from '../ui/NashkaIcon';
 import { NashkaLogo } from '../ui/NashkaLogo';
 import {
   trackCtaClick,
@@ -29,7 +27,6 @@ export function Navbar({
   hasDarkHero = false,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState<string>('');
   const location = useLocation();
@@ -37,9 +34,9 @@ export function Navbar({
 
   const isHomeRoute = location.pathname === '/';
   const isHeroPage = isHomeRoute || hasDarkHero;
-  const isApplyRoute = location.pathname.startsWith('/apply');
+  const isTrackRoute = location.pathname.startsWith('/track');
   const isHeroOverlay = hasDarkHero && !isScrolled;
-  const isDarkNavbar = isHeroOverlay || isApplyRoute;
+  const isDarkNavbar = isHeroOverlay;
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -48,15 +45,10 @@ export function Navbar({
   useEffect(() => {
     let rafId = 0;
 
-    const updateProgress = () => {
+    const updateScrollState = () => {
       rafId = 0;
-      const doc = document.documentElement;
       const scrollTop = window.scrollY;
-      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 0);
-      const ratio = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
-      setScrollProgress(ratio);
-      setIsScrolled(scrollTop > 40);
-
+      setIsScrolled(scrollTop > 24);
       if (isHeroPage && scrollTop < 260) {
         setActiveSectionId('');
       }
@@ -64,10 +56,10 @@ export function Navbar({
 
     const onScroll = () => {
       if (rafId !== 0) return;
-      rafId = window.requestAnimationFrame(updateProgress);
+      rafId = window.requestAnimationFrame(updateScrollState);
     };
 
-    updateProgress();
+    updateScrollState();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
 
@@ -180,44 +172,44 @@ export function Navbar({
   };
 
   const desktopCtaClass = [
-    'inline-flex items-center justify-center h-11 min-[1440px]:h-[50px] min-[1920px]:h-[58px] px-5 min-[1440px]:px-7 min-[1920px]:px-8 rounded-full font-heading text-[13.5px] lg:text-[14.5px] min-[1440px]:text-[15.5px] min-[1920px]:text-[17px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2',
+    'inline-flex items-center justify-center h-[44px] px-[24px] rounded-[12px] font-cairo font-bold text-[14px] lg:text-[15px] leading-none transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2',
     isDarkNavbar
-      ? 'border border-[#C9A13B]/75 bg-[#070B3A]/55 backdrop-blur-[6px] hover:bg-[#C9A13B]/25 text-[#F7EED7] hover:border-[#F2C96B] focus-visible:outline-[#F2C96B]'
-      : 'border border-[#D6AD55]/55 bg-[#161A8D] hover:bg-[#10145F] text-white shadow-[0_10px_22px_-12px_rgba(22,26,141,0.45)] focus-visible:outline-[#161A8D]',
+      ? 'bg-[#C9A13B] hover:bg-[#B8902E] text-[#2E2F7F] focus-visible:outline-[#FFFFFF]'
+      : 'bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] focus-visible:outline-[#2E2F7F]',
   ].join(' ');
 
   return (
     <>
       <header
+        dir="rtl"
         className={[
           hasDarkHero ? 'fixed top-0 inset-x-0' : 'sticky top-0',
-          'relative z-50 w-full h-[var(--header-h)] transition-colors duration-200',
+          'z-50 w-full h-[var(--header-h)] font-cairo transition-[background-color,border-color,box-shadow] duration-200',
           isHeroOverlay
-            ? 'bg-transparent text-white'
-            : isApplyRoute
-            ? 'bg-[#0B104E] text-white border-b border-white/12 shadow-[0_6px_24px_-14px_rgba(11,16,78,0.45)]'
-            : 'bg-white/[0.97] backdrop-blur-md text-[#17213B] border-b border-[#E8EDF4] shadow-[0_6px_24px_-14px_rgba(22,26,141,0.14)]',
+            ? 'bg-transparent text-[#FFFFFF] border-b border-transparent'
+            : [
+                'bg-[#FFFFFF]/95 backdrop-blur-md text-[#161616] border-b border-[#DFE5EC]',
+                isScrolled ? 'shadow-[0_4px_18px_-12px_rgba(46,47,127,0.16)]' : '',
+              ].join(' '),
         ].join(' ')}
       >
-        <div
-          className="nashka-shell-container h-full flex items-center justify-between gap-4 md:gap-6 lg:gap-8"
-        >
-          {/* Zone 1 (Right in RTL): Compact Nashka Logo with Clean Breathing Space */}
+        <div className="w-full max-w-[1440px] mx-auto px-[14px] sm:px-[16px] md:px-[24px] lg:px-[32px] h-full flex items-center justify-between gap-[10px] md:gap-[24px] lg:gap-[32px]">
+          {/* Zone 1 (Right in RTL): Official Brand Wordmark */}
           <Link
             to="/"
             aria-label="نشكا للسياحة — الصفحة الرئيسية"
-            className="inline-flex items-center min-h-[44px] py-1 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6AD55]"
+            className="inline-flex items-center min-h-[44px] shrink-0 rounded-[8px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A13B]"
           >
             <NashkaLogo
               variant={isDarkNavbar ? 'dark' : 'light'}
-              size="header"
+              imgClassName="w-[106px] sm:w-[118px] md:w-[136px] lg:w-[152px] h-auto"
             />
           </Link>
 
-          {/* Zone 2 (Center on Tablet & Desktop): Concise Links including Contact Us */}
+          {/* Zone 2 (Center on Tablet & Desktop): Clean Single-Line Navigation */}
           <nav
             aria-label="التنقل الرئيسي"
-            className="hidden md:flex items-center justify-center gap-4 lg:gap-7 min-[1440px]:gap-10 min-[1920px]:gap-12 h-full text-[13px] lg:text-[15px] min-[1440px]:text-[16px] min-[1920px]:text-[18px] font-bold"
+            className="hidden md:flex items-center justify-center gap-[16px] lg:gap-[24px] xl:gap-[32px] h-full"
           >
             {navLinks.map((item) => {
               const isHashLink = item.href.includes('#');
@@ -227,19 +219,20 @@ export function Navbar({
                 : location.pathname === item.href;
 
               const linkClass = [
-                'relative h-full inline-flex items-center transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm',
+                'group relative h-full inline-flex items-center font-cairo text-[14px] lg:text-[15.5px] leading-none transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[4px]',
+                isActive ? 'font-bold' : 'font-semibold',
                 isDarkNavbar
                   ? [
-                      'focus-visible:outline-[#F2C96B]',
+                      'focus-visible:outline-[#C9A13B]',
                       isActive
-                        ? 'text-[#F2C96B]'
-                        : 'text-[#EBF2FF]/90 hover:text-[#F2C96B]',
+                        ? 'text-[#C9A13B]'
+                        : 'text-[#FFFFFF]/90 hover:text-[#FFFFFF]',
                     ].join(' ')
                   : [
-                      'focus-visible:outline-[#161A8D]',
+                      'focus-visible:outline-[#2E2F7F]',
                       isActive
-                        ? 'text-[#161A8D]'
-                        : 'text-[#17213B] hover:text-[#161A8D]',
+                        ? 'text-[#2E2F7F]'
+                        : 'text-[#2D3648] hover:text-[#2E2F7F]',
                     ].join(' '),
               ].join(' ');
 
@@ -249,10 +242,10 @@ export function Navbar({
                   <span
                     aria-hidden="true"
                     className={[
-                      'absolute inset-x-0 bottom-2.5 h-[2px] rounded-full transition-opacity duration-150',
+                      'absolute inset-x-0 bottom-0 h-[2px] bg-[#C9A13B] origin-center transition-transform duration-200',
                       isActive
-                        ? 'bg-[#C9A13B] opacity-100'
-                        : 'bg-[#C9A13B]/65 opacity-0 hover:opacity-100',
+                        ? 'scale-x-100'
+                        : 'scale-x-0 group-hover:scale-x-100',
                     ].join(' ')}
                   />
                 </>
@@ -285,7 +278,7 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Zone 3 (Left in RTL): Primary Header Action (Track Application) */}
+          {/* Zone 3 (Left in RTL): Single Primary Header Action */}
           <div className="hidden md:flex items-center shrink-0">
             {onHeaderCtaClick ? (
               <button
@@ -293,7 +286,7 @@ export function Navbar({
                 onClick={onHeaderCtaClick}
                 className={desktopCtaClass}
               >
-                <span>{headerCtaLabel}</span>
+                {headerCtaLabel}
               </button>
             ) : headerCtaHref ? (
               <a
@@ -302,7 +295,7 @@ export function Navbar({
                 rel="noopener noreferrer"
                 className={desktopCtaClass}
               >
-                <span>{headerCtaLabel}</span>
+                {headerCtaLabel}
               </a>
             ) : (
               <Link
@@ -318,13 +311,64 @@ export function Navbar({
                 }
                 className={desktopCtaClass}
               >
-                <span>{headerCtaLabel}</span>
+                {headerCtaLabel}
               </Link>
             )}
           </div>
 
-          {/* Mobile (< 768px) Left Control: Clean Menu Icon */}
-          <div className="md:hidden flex items-center shrink-0">
+          {/* Mobile (< 768px) Quick Action + Menu Toggle */}
+          <div className="md:hidden flex items-center gap-2 shrink-0">
+            {onHeaderCtaClick ? (
+              <button
+                type="button"
+                onClick={onHeaderCtaClick}
+                className={[
+                  'inline-flex items-center justify-center min-h-[44px] h-[44px] px-3 rounded-[10px] font-cairo font-bold text-[12.5px] leading-none whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2',
+                  isDarkNavbar
+                    ? 'bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] focus-visible:outline-[#FFFFFF]'
+                    : 'bg-[#EEF1FA] hover:bg-[#DCE3F5] text-[#2E2F7F] border border-[#DCE3F5] focus-visible:outline-[#2E2F7F]',
+                ].join(' ')}
+              >
+                <span className="max-[359px]:hidden">{headerCtaLabel}</span>
+                <span className="hidden max-[359px]:inline">تأكيد الأهلية</span>
+              </button>
+            ) : headerCtaHref ? (
+              <a
+                href={headerCtaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={[
+                  'inline-flex items-center justify-center min-h-[44px] h-[44px] px-3 rounded-[10px] font-cairo font-bold text-[12.5px] leading-none whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2',
+                  isDarkNavbar
+                    ? 'bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] focus-visible:outline-[#FFFFFF]'
+                    : 'bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] focus-visible:outline-[#2E2F7F]',
+                ].join(' ')}
+              >
+                {headerCtaLabel}
+              </a>
+            ) : (
+              <Link
+                to={isTrackRoute ? '/apply' : headerCtaTo}
+                onClick={() =>
+                  trackCtaClick({
+                    button_name: isTrackRoute ? 'header_apply_mobile' : 'header_track_mobile',
+                    button_location: 'navbar_mobile',
+                    section_name: 'header',
+                    event_source: 'navbar_mobile',
+                    target_path: isTrackRoute ? '/apply' : headerCtaTo,
+                  })
+                }
+                className={[
+                  'inline-flex items-center justify-center min-h-[44px] h-[44px] px-3.5 rounded-[10px] font-cairo font-bold text-[12.5px] leading-none whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2',
+                  isDarkNavbar
+                    ? 'bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] focus-visible:outline-[#FFFFFF]'
+                    : 'bg-[#EEF1FA] hover:bg-[#DCE3F5] text-[#2E2F7F] border border-[#DCE3F5] focus-visible:outline-[#2E2F7F]',
+                ].join(' ')}
+              >
+                {isTrackRoute ? 'قدّم الآن' : headerCtaLabel}
+              </Link>
+            )}
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -332,37 +376,33 @@ export function Navbar({
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? 'إغلاق القائمة الجانبية' : 'فتح القائمة الجانبية'}
               className={[
-                'w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2',
+                'w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-[10px] flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2',
                 isDarkNavbar
-                  ? 'border border-white/25 bg-white/8 text-white hover:bg-white/15 focus-visible:outline-[#F2C96B]'
-                  : 'border border-[#E8EDF4] bg-[#F4F8FC] text-[#161A8D] hover:bg-[#E8EDF4]/70 focus-visible:outline-[#161A8D]',
+                  ? 'border border-white/25 bg-white/10 text-[#FFFFFF] hover:bg-white/15 focus-visible:outline-[#C9A13B]'
+                  : 'border border-[#DFE5EC] bg-[#FFFFFF] text-[#2E2F7F] hover:bg-[#F5F7FB] focus-visible:outline-[#2E2F7F]',
               ].join(' ')}
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                <X className="w-[20px] h-[20px]" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                <Menu className="w-[20px] h-[20px]" strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
-
-        {/* Scroll Progress Thread (Visible once scrolled past Hero or on inner routes) */}
-        {!isHeroOverlay && (
-          <div className="nashka-scroll-rail" aria-hidden="true">
-            <span
-              className="nashka-scroll-rail-fill"
-              style={{ transform: `scaleX(${scrollProgress})` }}
-            />
-          </div>
-        )}
       </header>
 
-      {/* Slide-Over Mobile Side Drawer */}
+      {/* Clean Slide-Over Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
+        <div
+          dir="rtl"
+          className="md:hidden fixed inset-0 z-[70] font-cairo"
+          role="dialog"
+          aria-modal="true"
+          aria-label="قائمة التنقل"
+        >
           <div
-            className="nashka-fade-in fixed inset-0 bg-[#10145F]/35 backdrop-blur-[2px]"
+            className="nashka-fade-in fixed inset-0 bg-[#1B1C54]/35 backdrop-blur-[2px]"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
@@ -370,22 +410,24 @@ export function Navbar({
           <nav
             id="mobile-navigation-drawer"
             aria-label="قائمة الجوال الجانبية"
-            className="nashka-drawer-slide fixed inset-y-0 right-0 z-[75] w-[min(86vw,340px)] bg-white border-l border-[#E8EDF4] shadow-xl flex flex-col justify-between p-5 overflow-y-auto"
+            className="nashka-drawer-slide fixed inset-y-0 right-0 z-[75] w-[min(84vw,320px)] bg-[#FFFFFF] border-l border-[#DFE5EC] shadow-xl flex flex-col justify-between p-5 overflow-y-auto"
           >
             <div>
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E8EDF4]">
-                <NashkaLogo variant="light" size="sm" />
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#DFE5EC]">
+                <NashkaLogo variant="light" imgClassName="w-[116px] h-auto" />
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="إغلاق القائمة"
-                  className="w-11 h-11 rounded-[var(--radius-btn)] border border-[#E8EDF4] text-[#0B0B0D] hover:bg-[#F4F8FC] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
+                  className="w-[40px] h-[40px] min-w-[44px] min-h-[44px] rounded-[10px] border border-[#DFE5EC] text-[#2E2F7F] hover:bg-[#F5F7FB] flex items-center justify-center cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
                 >
-                  <NashkaIcon icon={X} size="lg" tone="black" />
+                  <X className="w-[20px] h-[20px]" strokeWidth={2} aria-hidden="true" />
                 </button>
               </div>
 
-              <ul className="mt-3 flex flex-col divide-y divide-[#E8EDF4]">
+              {/* Primary Navigation Links */}
+              <ul className="m-0 mt-3 p-0 list-none flex flex-col gap-1">
                 {navLinks.map((item) => {
                   const isHashLink = item.href.includes('#');
                   const targetId = isHashLink ? item.href.split('#')[1] : '';
@@ -394,10 +436,10 @@ export function Navbar({
                     : location.pathname === item.href;
 
                   const mobileLinkClass = [
-                    'flex items-center min-h-[48px] px-2.5 text-base font-bold transition-colors',
+                    'flex items-center min-h-[46px] px-3 rounded-[10px] text-[15px] leading-[1.4] transition-colors duration-200',
                     isActive
-                      ? 'text-[#161A8D] bg-[#F4F8FC] border-r-2 border-[#D6AD55]'
-                      : 'text-[#17213B] hover:text-[#161A8D]',
+                      ? 'font-bold text-[#2E2F7F] bg-[#F5F7FB]'
+                      : 'font-semibold text-[#161616] hover:text-[#2E2F7F] hover:bg-[#F5F7FB]',
                   ].join(' ');
 
                   if (!isHashLink) {
@@ -428,80 +470,78 @@ export function Navbar({
                     </li>
                   );
                 })}
-                <li>
-                  <Link
-                    to="/saudi-electronic-tourist-visa"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center min-h-[48px] px-2.5 text-base font-semibold text-[#004AAD] hover:text-[#161A8D]"
-                  >
-                    التأشيرة السياحية الإلكترونية
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/umrah-visa"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center min-h-[48px] px-2.5 text-base font-semibold text-[#004AAD] hover:text-[#161A8D]"
-                  >
-                    تأشيرة العمرة
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/faq"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center min-h-[48px] px-2.5 text-base font-semibold text-[#004AAD] hover:text-[#161A8D]"
-                  >
-                    صفحة الأسئلة الشائعة التفاعلية
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/track"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center min-h-[48px] px-2.5 text-base font-semibold text-[#004AAD] hover:text-[#161A8D]"
-                  >
-                    متابعة حالة الطلب
-                  </Link>
-                </li>
               </ul>
+
+              {/* Secondary Visa Pages */}
+              <div className="mt-3 pt-3 border-t border-[#DFE5EC]">
+                <ul className="m-0 p-0 list-none flex flex-col gap-1">
+                  <li>
+                    <Link
+                      to="/saudi-electronic-tourist-visa"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center min-h-[44px] px-3 rounded-[10px] text-[14px] font-semibold text-[#4B5563] hover:text-[#2E2F7F] hover:bg-[#F5F7FB] transition-colors duration-200"
+                    >
+                      التأشيرة الإلكترونية
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/umrah-visa"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center min-h-[44px] px-3 rounded-[10px] text-[14px] font-semibold text-[#4B5563] hover:text-[#2E2F7F] hover:bg-[#F5F7FB] transition-colors duration-200"
+                    >
+                      تأشيرة العمرة
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E8EDF4] space-y-2.5">
+            {/* Bottom Actions */}
+            <div className="pt-4 mt-4 border-t border-[#DFE5EC] space-y-2.5">
+              {!location.pathname.startsWith('/apply') && !onHeaderCtaClick && !headerCtaHref && (
+                <Link
+                  to="/apply"
+                  onClick={() => {
+                    trackCtaClick({
+                      button_name: 'mobile_drawer_apply',
+                      button_location: 'navbar_mobile_drawer',
+                      section_name: 'header',
+                      event_source: 'mobile_drawer',
+                      target_path: '/apply',
+                    });
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full min-h-[46px] rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo font-extrabold text-[15px] inline-flex items-center justify-center transition-colors duration-200"
+                >
+                  قدّم طلبك الآن
+                </Link>
+              )}
+
               {onHeaderCtaClick ? (
-                <Button
+                <button
                   type="button"
-                  variant="primary"
-                  size="lg"
-                  fullWidth
-                  trailingIcon={ArrowLeft}
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onHeaderCtaClick();
                   }}
+                  className="w-full min-h-[46px] rounded-[10px] bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] font-cairo font-bold text-[15px] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
                 >
-                  <span>{headerCtaLabel}</span>
-                </Button>
+                  {headerCtaLabel}
+                </button>
               ) : headerCtaHref ? (
-                <Button
+                <a
                   href={headerCtaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="primary"
-                  size="lg"
-                  fullWidth
-                  trailingIcon={ArrowLeft}
                   onClick={() => setMobileMenuOpen(false)}
+                  className="w-full min-h-[46px] rounded-[10px] bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] font-cairo font-bold text-[15px] inline-flex items-center justify-center transition-colors duration-200"
                 >
-                  <span>{headerCtaLabel}</span>
-                </Button>
+                  {headerCtaLabel}
+                </a>
               ) : (
-                <Button
+                <Link
                   to={headerCtaTo}
-                  variant="primary"
-                  size="lg"
-                  fullWidth
-                  trailingIcon={ArrowLeft}
                   onClick={() => {
                     trackCtaClick({
                       button_name: 'mobile_drawer_track_application',
@@ -512,10 +552,12 @@ export function Navbar({
                     });
                     setMobileMenuOpen(false);
                   }}
+                  className="w-full min-h-[46px] rounded-[10px] bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] font-cairo font-bold text-[15px] inline-flex items-center justify-center transition-colors duration-200"
                 >
-                  <span>{headerCtaLabel}</span>
-                </Button>
+                  {headerCtaLabel}
+                </Link>
               )}
+
               <a
                 href={CONTACT_CONFIG.getWhatsappHref()}
                 target="_blank"
@@ -528,10 +570,10 @@ export function Navbar({
                     event_source: 'mobile_drawer',
                   })
                 }
-                className="flex items-center justify-center gap-2 min-h-[44px] rounded-[var(--radius-btn)] border border-[#E8EDF4] text-[#161A8D] font-bold text-sm hover:bg-[#F4F8FC]"
+                className="w-full min-h-[44px] rounded-[10px] border border-[#DFE5EC] hover:border-[#2E2F7F]/40 bg-[#FFFFFF] hover:bg-[#F5F7FB] text-[#2E2F7F] font-cairo font-bold text-[14px] inline-flex items-center justify-center gap-2 transition-colors duration-200"
               >
-                <NashkaIcon icon={MessageCircle} size="sm" tone="gold" />
-                <span>استشارة عبر واتساب</span>
+                <MessageCircle className="w-[17px] h-[17px] text-[#C9A13B] shrink-0" aria-hidden="true" />
+                <span>واتساب</span>
               </a>
             </div>
           </nav>

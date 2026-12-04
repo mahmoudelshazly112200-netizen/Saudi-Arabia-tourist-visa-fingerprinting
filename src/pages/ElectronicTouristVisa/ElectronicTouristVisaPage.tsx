@@ -17,7 +17,6 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { CustomerLayout } from '../../components/layout/CustomerLayout';
-import { NashkaFlowDivider } from '../../components/layout/NashkaFlowDivider';
 import { SectionHeader } from '../../components/common/SectionHeader';
 import { FaqAccordion } from '../../components/faq/FaqAccordion';
 import { PreEligibilityModal } from '../../components/evisa/PreEligibilityModal';
@@ -90,7 +89,7 @@ export function ElectronicTouristVisaPage() {
         <section
           id="evisa-hero"
           aria-label="تأشيرة السعودية الإلكترونية"
-          className="relative w-full md:min-h-[800px] min-[1440px]:min-h-[840px] min-[1920px]:min-h-[960px] overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#070B3A] via-[#0F1458] to-[#1A1E6E] text-white font-heading border-b border-[#C9A13B]/35"
+          className="relative w-full md:min-h-[760px] min-[1440px]:min-h-[800px] overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#1B1C54] via-[#232466] to-[#2E2F7F] text-[#FFFFFF] font-cairo border-b border-[#C9A13B]/35"
         >
           <div
             aria-hidden="true"
@@ -101,8 +100,8 @@ export function ElectronicTouristVisaPage() {
             }}
           />
 
-          <div className="relative z-10 nashka-shell-container pt-[calc(var(--header-h)+24px)] pb-8 md:pt-[calc(var(--header-h)+32px)] md:pb-12 min-[1920px]:pt-[calc(var(--header-h)+40px)] min-[1920px]:pb-14 flex-1 flex items-center">
-            <div className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-7 md:gap-9 lg:gap-10 min-[1440px]:gap-12 min-[1920px]:gap-14">
+          <div className="relative z-10 nashka-shell-container pt-[calc(var(--header-h)+14px)] pb-6 md:pt-[calc(var(--header-h)+32px)] md:pb-12 min-[1920px]:pt-[calc(var(--header-h)+40px)] min-[1920px]:pb-14 flex-1 flex items-center">
+            <div className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-5 sm:gap-7 md:gap-9 lg:gap-10 min-[1440px]:gap-12 min-[1920px]:gap-14">
               {/* Right Column: Copy & Primary Gold CTA */}
               <div className="w-full flex flex-col items-start text-right min-w-0">
                 <div className="flex items-center gap-2.5 text-xs sm:text-[13px] min-[1440px]:text-sm font-heading font-bold text-[#F2C96B]">
@@ -112,36 +111,43 @@ export function ElectronicTouristVisaPage() {
                   <span>المسار الإلكتروني المعتمد</span>
                 </div>
 
-                <h1 className="font-heading mt-3 text-[length:var(--hero-h1-size)] font-extrabold leading-[1.15] tracking-tight text-white [text-wrap:balance]">
+                <h1 className="font-heading mt-2.5 sm:mt-3 text-[length:var(--hero-h1-size)] font-extrabold leading-[1.15] tracking-tight text-white [text-wrap:balance]">
                   تأشيرة السعودية الإلكترونية
                 </h1>
 
-                <p className="font-heading mt-2.5 md:mt-3 text-[length:var(--hero-lead-size)] font-bold leading-[1.38] text-[#F2C96B]">
+                <p className="font-heading mt-2 md:mt-3 text-[length:var(--hero-lead-size)] font-bold leading-[1.38] text-[#F2C96B]">
                   إجراءات إلكترونية معتمدة <span className="text-white">لسفر ميسّر من مصر</span>
                 </p>
 
-                <p className="font-body mt-3 md:mt-3.5 w-full text-[length:var(--hero-desc-size)] leading-[1.7] max-w-[44ch] text-[#EBF2FF] font-medium">
+                <p className="font-body mt-2.5 md:mt-3.5 w-full text-[length:var(--hero-desc-size)] leading-[1.68] max-w-[44ch] text-[#EBF2FF] font-medium">
                   سافر إلى السعودية بإجراءات إلكترونية مبسطة وصلاحية تصل إلى سنة واحدة متعددة الدخول
                 </p>
 
-                <div className="mt-6 md:mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3.5">
+                <div className="mt-5 md:mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3">
                   <button
                     type="button"
                     data-testid="evisa-hero-eligibility-cta"
                     onClick={handleOpenEligibilityModal}
-                    className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-w-[232px] lg:min-w-[252px] h-[var(--hero-btn-h)] px-7 min-[1440px]:px-8 min-[1920px]:px-10 font-heading text-[15px] md:text-[16px] min-[1440px]:text-[17px] min-[1920px]:text-[18px] font-extrabold bg-[#C9A13B] hover:bg-[#D5AD47] text-[#070B3A] rounded-xl shadow-[0_16px_36px_-10px_rgba(201,161,59,0.58)] hover:shadow-[0_20px_42px_-10px_rgba(242,201,107,0.65)] motion-safe:hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C96B] whitespace-nowrap select-none cursor-pointer"
+                    className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-w-[232px] lg:min-w-[252px] h-[50px] md:h-[52px] px-7 font-cairo text-[15.5px] md:text-[17px] font-extrabold bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] rounded-[10px] shadow-[0_14px_30px_-12px_rgba(201,161,59,0.52)] motion-safe:hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A13B] whitespace-nowrap select-none cursor-pointer"
                   >
                     <span>ابدأ مراجعة أهليتك</span>
-                    <ArrowRtlLineIcon className="w-[18px] h-[18px] min-[1920px]:w-5 min-[1920px]:h-5 text-[#070B3A] shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-1" />
+                    <ArrowRtlLineIcon className="w-[18px] h-[18px] text-[#1B1C54] shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-1" />
                   </button>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] min-[1440px]:text-sm text-[#DCE9FF]">
-                  <span>تقديم إلكتروني بالكامل</span>
-                  <span aria-hidden="true" className="text-[#C9A13B]">·</span>
-                  <span>بدون بصمة قبل السفر</span>
-                  <span aria-hidden="true" className="text-[#C9A13B]">·</span>
-                  <span>شامل التأمين الطبي</span>
+                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-[13px] min-[1440px]:text-sm text-[#DCE9FF]">
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                    <span>تقديم إلكتروني بالكامل</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                    <span>بدون بصمة قبل السفر</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                    <span>شامل التأمين الطبي</span>
+                  </span>
                 </div>
               </div>
 
@@ -291,14 +297,9 @@ export function ElectronicTouristVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="royal-wave" fromColor="#FFFFFF" toColor="#F4F8FC" />
-
-        {/* ====================================================================
-            SECTION 2 — مسارات الأهلية (4 Equal Square Cards + Expanded Track Panel)
-           ==================================================================== */}
         <section
           id="eligibility"
-          className="nashka-section bg-[#F4F8FC] border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -420,7 +421,7 @@ export function ElectronicTouristVisaPage() {
                   <button
                     type="button"
                     onClick={handleOpenEligibilityModal}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#C9A13B] hover:bg-[#D5AD47] text-[#070B3A] font-heading text-sm font-extrabold shadow-[0_10px_22px_-10px_rgba(201,161,59,0.55)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-sm font-extrabold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>ابدأ مراجعة أهليتك</span>
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -447,14 +448,9 @@ export function ElectronicTouristVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="flight-trail" fromColor="#F4F8FC" toColor="#FFFFFF" />
-
-        {/* ====================================================================
-            SECTION 3 — المستندات المطلوبة (Core Docs + Dynamic Track Supporting Doc + Contact Info)
-           ==================================================================== */}
         <section
           id="evisa-documents"
-          className="nashka-section bg-white border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -522,14 +518,14 @@ export function ElectronicTouristVisaPage() {
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#C9A13B]/35 flex flex-wrap gap-1.5">
+                  <div className="mt-4 pt-3 border-t border-[#C9A13B]/35 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                     {ELIGIBILITY_TRACKS.map((track) => (
                       <button
                         key={track.id}
                         type="button"
                         onClick={() => setSelectedTrackId(track.id)}
                         className={[
-                          'px-2 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer',
+                          'min-h-[44px] md:min-h-[36px] px-2.5 py-2 rounded-[10px] text-[11.5px] sm:text-xs font-bold leading-snug text-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]',
                           selectedTrackId === track.id
                             ? 'bg-[#2E2F7F] text-white'
                             : 'bg-white border border-[#DCE8F8] text-[#17213B] hover:border-[#C9A13B]',
@@ -572,14 +568,9 @@ export function ElectronicTouristVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="horizon-skyline" fromColor="#FFFFFF" toColor="#F9FBFF" />
-
-        {/* ====================================================================
-            SECTION 4 — خدمات نشكا والتكلفة (9,500 ج.م Price Card + Inclusions)
-           ==================================================================== */}
         <section
           id="evisa-pricing"
-          className="nashka-section bg-gradient-to-b from-[#F9FBFF] to-white border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -648,7 +639,7 @@ export function ElectronicTouristVisaPage() {
                   <button
                     type="button"
                     onClick={handleOpenEligibilityModal}
-                    className="w-full min-h-[48px] px-6 rounded-full bg-[#C9A13B] hover:bg-[#D5AD47] text-[#070B3A] font-heading text-sm sm:text-[15px] font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] px-6 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-sm sm:text-[15px] font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <span>ابدأ مراجعة أهليتك</span>
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -691,14 +682,9 @@ export function ElectronicTouristVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="golden-arc" fromColor="#FFFFFF" toColor="#F4F8FC" />
-
-        {/* ====================================================================
-            SECTION 5 — خطوات التقديم (7 Stages Connected by Thin Gold Line)
-           ==================================================================== */}
         <section
           id="evisa-steps"
-          className="nashka-section bg-[#F4F8FC] border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -805,7 +791,7 @@ export function ElectronicTouristVisaPage() {
                   <button
                     type="button"
                     onClick={handleOpenEligibilityModal}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[#C9A13B] hover:bg-[#D5AD47] text-[#070B3A] font-heading text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer transition-colors"
                   >
                     <span>افحص أهليتك الآن</span>
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -816,14 +802,9 @@ export function ElectronicTouristVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="royal-wave" fromColor="#F4F8FC" toColor="#FFFFFF" />
-
-        {/* ====================================================================
-            SECTION 6 — البصمة والاشتراطات (Before Travel vs On Arrival + Expandable Conditions)
-           ==================================================================== */}
         <section
           id="evisa-biometrics"
-          className="nashka-section bg-white border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -935,14 +916,9 @@ export function ElectronicTouristVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="flight-trail" fromColor="#FFFFFF" toColor="#F4F8FC" />
-
-        {/* ====================================================================
-            SECTION 7 — الأسئلة الشائعة (Egyptian Eligibility First, Single-Col Mobile)
-           ==================================================================== */}
         <section
           id="evisa-faq"
-          className="nashka-section bg-[#F4F8FC] border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -984,7 +960,7 @@ export function ElectronicTouristVisaPage() {
                     <button
                       type="button"
                       onClick={handleOpenEligibilityModal}
-                      className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full bg-[#C9A13B] hover:bg-[#D5AD47] text-[#070B3A] font-heading text-sm sm:text-[15px] font-extrabold shadow-[0_10px_22px_-10px_rgba(201,161,59,0.55)] transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-sm sm:text-[15px] font-extrabold transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <span>ابدأ مراجعة أهليتك</span>
                       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -998,21 +974,20 @@ export function ElectronicTouristVisaPage() {
                       size="lg"
                       leadingIcon={MessageCircle}
                       leadingIconClassName="text-[#C9A13B]"
-                      className="bg-white border-[#DDE7F3] text-[#2E2F7F]"
                     >
                       <span>تواصل عبر واتساب</span>
                     </Button>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#DCE8F8] flex flex-wrap items-center gap-6 text-xs sm:text-sm text-[#525E73]">
+                <div className="mt-5 pt-4 border-t border-[#DFE5EC] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#4B5565]">
                   <a
                     href={CONTACT_CONFIG.getPhoneHref()}
-                    className="inline-flex items-center gap-2 hover:text-[#2E2F7F]"
+                    className="inline-flex items-center gap-2 min-h-[44px] py-1.5 hover:text-[#2E2F7F]"
                   >
                     <NashkaIcon icon={Phone} size="sm" tone="gold" />
                     <span>هاتف الشركة:</span>
-                    <span dir="ltr" className="font-en font-bold text-[#17213B] tabular-nums">
+                    <span dir="ltr" className="font-en font-bold text-[#161616] tabular-nums">
                       {CONTACT_CONFIG.companyPhoneDisplay}
                     </span>
                   </a>
@@ -1020,11 +995,11 @@ export function ElectronicTouristVisaPage() {
                     href={CONTACT_CONFIG.getWhatsappHref()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-[#2E2F7F]"
+                    className="inline-flex items-center gap-2 min-h-[44px] py-1.5 hover:text-[#2E2F7F]"
                   >
                     <NashkaIcon icon={MessageCircle} size="sm" tone="gold" />
                     <span>واتساب الاستفسارات:</span>
-                    <span dir="ltr" className="font-en font-bold text-[#17213B] tabular-nums">
+                    <span dir="ltr" className="font-en font-bold text-[#161616] tabular-nums">
                       {CONTACT_CONFIG.whatsappDisplay}
                     </span>
                   </a>
@@ -1033,8 +1008,6 @@ export function ElectronicTouristVisaPage() {
             </NashkaReveal>
           </div>
         </section>
-
-        <NashkaFlowDivider variant="royal-wave" fromColor="#FFFFFF" toColor="#13186D" />
       </div>
 
       <PreEligibilityModal

@@ -9,7 +9,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CustomerLayout } from '../../components/layout/CustomerLayout';
-import { NashkaFlowDivider } from '../../components/layout/NashkaFlowDivider';
 import { SectionHeader } from '../../components/common/SectionHeader';
 import { FaqAccordion } from '../../components/faq/FaqAccordion';
 import { Button } from '../../components/ui/Button';
@@ -58,7 +57,7 @@ export function UmrahVisaPage() {
         <section
           id="umrah-hero"
           aria-label="تأشيرة العمرة"
-          className="relative w-full md:min-h-[780px] min-[1440px]:min-h-[800px] min-[1920px]:min-h-[920px] overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#070B3A] via-[#0F1458] to-[#191D6A] text-white font-heading border-b border-[#D6AD55]/35"
+          className="relative w-full md:min-h-[740px] min-[1440px]:min-h-[780px] overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#1B1C54] via-[#232466] to-[#2E2F7F] text-[#FFFFFF] font-cairo border-b border-[#C9A13B]/35"
         >
           <div
             aria-hidden="true"
@@ -69,8 +68,8 @@ export function UmrahVisaPage() {
             }}
           />
 
-          <div className="relative z-10 nashka-shell-container pt-[calc(var(--header-h)+24px)] pb-8 md:pt-[calc(var(--header-h)+32px)] md:pb-12 min-[1920px]:pt-[calc(var(--header-h)+40px)] min-[1920px]:pb-14 flex-1 flex items-center">
-            <div className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-7 md:gap-9 lg:gap-10 min-[1440px]:gap-12 min-[1920px]:gap-14">
+          <div className="relative z-10 nashka-shell-container pt-[calc(var(--header-h)+14px)] pb-6 md:pt-[calc(var(--header-h)+32px)] md:pb-12 min-[1920px]:pt-[calc(var(--header-h)+40px)] min-[1920px]:pb-14 flex-1 flex items-center">
+            <div className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-5 sm:gap-7 md:gap-9 lg:gap-10 min-[1440px]:gap-12 min-[1920px]:gap-14">
               <div className="w-full flex flex-col items-start text-right min-w-0">
                 <div className="flex items-center gap-2.5 text-xs sm:text-[13px] min-[1440px]:text-sm font-heading font-bold text-[#F2C96B]">
                   <span className="w-7 h-[1.5px] bg-[#C9A13B] shrink-0" aria-hidden="true" />
@@ -79,20 +78,20 @@ export function UmrahVisaPage() {
                   <span>خدمة ضيوف الرحمن</span>
                 </div>
 
-                <h1 className="font-heading mt-3 text-[length:var(--hero-h1-size)] font-extrabold leading-[1.15] tracking-tight text-white">
+                <h1 className="font-heading mt-2.5 sm:mt-3 text-[length:var(--hero-h1-size)] font-extrabold leading-[1.15] tracking-tight text-white">
                   تأشيرة العمرة
                 </h1>
 
-                <p className="font-heading mt-2.5 md:mt-3 text-[length:var(--hero-lead-size)] font-bold leading-[1.38] text-[#F2C96B]">
+                <p className="font-heading mt-2 md:mt-3 text-[length:var(--hero-lead-size)] font-bold leading-[1.38] text-[#F2C96B]">
                   رحلتك إلى بيت الله الحرام بتنظيم موثوق
                 </p>
 
-                <p className="font-body mt-3 md:mt-3.5 w-full text-[length:var(--hero-desc-size)] leading-[1.7] max-w-[44ch] text-[#DCE9FF]/95">
+                <p className="font-body mt-2.5 md:mt-3.5 w-full text-[length:var(--hero-desc-size)] leading-[1.68] max-w-[44ch] text-[#DCE9FF]/95">
                   نجهّز ملف تأشيرة العمرة بدقة كاملة، وننسّق التأمين الطبي ومواعيد المتابعة حتى
                   استلام التأشيرة والاستعداد للسفر
                 </p>
 
-                <div className="mt-6 md:mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3.5">
+                <div className="mt-5 md:mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3">
                   <a
                     href={umrahWhatsappHref}
                     target="_blank"
@@ -112,12 +111,19 @@ export function UmrahVisaPage() {
                   </a>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] min-[1440px]:text-sm text-[#DCE9FF]">
-                  <span>مراجعة فورية للملف</span>
-                  <span aria-hidden="true" className="text-[#C9A13B]">·</span>
-                  <span>التأمين الطبي المعتمد</span>
-                  <span aria-hidden="true" className="text-[#C9A13B]">·</span>
-                  <span>إرشادات نسك</span>
+                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-[13px] min-[1440px]:text-sm text-[#DCE9FF]">
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                    <span>مراجعة فورية للملف</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                    <span>التأمين الطبي المعتمد</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                    <span>إرشادات نسك</span>
+                  </span>
                 </div>
               </div>
 
@@ -236,14 +242,9 @@ export function UmrahVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="royal-wave" fromColor="#FFFFFF" toColor="#F4F8FC" />
-
-        {/* ====================================================================
-            UMRAH BENEFITS & HARAMAIN HIGHLIGHTS
-           ==================================================================== */}
         <section
           id="umrah-benefits"
-          className="nashka-section bg-[#F4F8FC] border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -325,14 +326,9 @@ export function UmrahVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="flight-trail" fromColor="#F4F8FC" toColor="#FFFFFF" />
-
-        {/* ====================================================================
-            UMRAH DOCUMENTS
-           ==================================================================== */}
         <section
           id="umrah-documents"
-          className="nashka-section bg-white border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -377,14 +373,9 @@ export function UmrahVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="horizon-skyline" fromColor="#FFFFFF" toColor="#F4F8FC" />
-
-        {/* ====================================================================
-            UMRAH APPLICATION STEPS
-           ==================================================================== */}
         <section
           id="umrah-steps"
-          className="nashka-section bg-[#F4F8FC] border-b border-[#E6ECF4]"
+          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
         >
           <div className="nashka-shell-container">
             <NashkaReveal>
@@ -424,12 +415,7 @@ export function UmrahVisaPage() {
           </div>
         </section>
 
-        <NashkaFlowDivider variant="golden-arc" fromColor="#F4F8FC" toColor="#FFFFFF" />
-
-        {/* ====================================================================
-            UMRAH FAQ
-           ==================================================================== */}
-        <section id="umrah-faq" className="nashka-section bg-white border-b border-[#E6ECF4]">
+        <section id="umrah-faq" className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]">
           <div className="nashka-shell-container">
             <NashkaReveal>
               <SectionHeader
@@ -449,19 +435,19 @@ export function UmrahVisaPage() {
         {/* ====================================================================
             CLOSING UMRAH CTA
            ==================================================================== */}
-        <section className="pt-[var(--section-py)] pb-12 sm:pb-16 lg:pb-20 bg-[#F4F8FC]">
+        <section className="py-[40px] md:py-[56px] lg:py-[72px] bg-[#F7F8FB]">
           <div className="nashka-shell-container">
             <NashkaReveal>
-              <div className="rounded-2xl md:rounded-3xl bg-white border border-[#C9A13B]/65 p-5 sm:p-9 lg:p-11 shadow-[0_10px_28px_-16px_rgba(22,26,141,0.12)]">
+              <div className="rounded-[20px] bg-[#FFFFFF] border border-[#E8D6A4] p-5 sm:p-9 lg:p-11 shadow-[0_8px_24px_-14px_rgba(46,47,127,0.12)]">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                   <div className="md:col-span-7">
-                    <p className="font-heading text-xs font-bold text-[#876216] mb-1">
+                    <p className="font-cairo text-xs font-bold text-[#947221] mb-1">
                       خدمة حجز ومتابعة تأشيرة العمرة
                     </p>
-                    <h2 className="font-heading text-[length:var(--text-h2)] font-extrabold text-[#161A8D]">
+                    <h2 className="font-cairo text-[length:var(--text-h2)] font-extrabold text-[#2E2F7F]">
                       جاهز لترتيب رحلة العمرة؟
                     </h2>
-                    <p className="font-body mt-2 text-sm sm:text-base text-[#475569] leading-relaxed">
+                    <p className="font-cairo mt-2 text-sm sm:text-base text-[#4B5565] leading-relaxed">
                       تواصل مع فريق نشكا لتحديد الموعد المناسب ومراجعة أوراقك قبل البدء
                     </p>
                   </div>
@@ -473,7 +459,7 @@ export function UmrahVisaPage() {
                       variant="whatsapp"
                       size="lg"
                       leadingIcon={MessageCircle}
-                      leadingIconClassName="text-[#D6AD55]"
+                      leadingIconClassName="text-[#C9A13B]"
                     >
                       <span>تواصل عبر واتساب</span>
                     </Button>
@@ -493,8 +479,6 @@ export function UmrahVisaPage() {
             </NashkaReveal>
           </div>
         </section>
-
-        <NashkaFlowDivider variant="royal-wave" fromColor="#F4F8FC" toColor="#13186D" />
       </div>
     </CustomerLayout>
   );

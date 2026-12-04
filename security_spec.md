@@ -7,8 +7,8 @@
 3. **PII Isolation (Split Collection Pattern):**
    - `/applications/{applicationId}` stores PII (`fullName`, `phoneNumber`, `nationality`, `currentProfession`, `explanatoryNotes`, `passportDoc`, `photoDoc`, `statusHistory`). **No non-admin user (`get` or `list`) can ever read `/applications/{applicationId}`.**
    - `/applicationTracking/{trackingKey}` stores **zero** phone numbers, emails, addresses, notes, or file storage names. It is keyed by `trk_<64-char-hex-sha256>` (`SHA-256(UPPER(referenceId) + ":" + phoneLast9)`) and forbids `list` (`allow list: if false;`), allowing only single-document `get` when the exact hash is known.
-4. **Atomic Dual-Write Invariant (`existsAfter` / `getAfter`):**
-   - Creating `/applications/{applicationId}` requires `existsAfter(/databases/$(database)/documents/applicationTracking/$(incoming().trackingKey))` in the same atomic batch, and vice versa (`existsAfter(/databases/$(database)/documents/applications/$(incoming().applicationId))`).
+4. **Atomic Dual-Write & Anti-Collision Guards (`writeBatch` + `!exists`):**
+   - Creating `/applications/{applicationId}` and `/applicationTracking/{trackingKey}` executes inside an atomic client `writeBatch`, guarded by cross-collection `!exists(...)` checks preventing duplicate overwrite or split collision.
    - Initial status MUST be `'new_submission'` and both `passportDoc.verificationStatus` and `photoDoc.verificationStatus` MUST be `'pending'`.
    - `totalAmountEgp` MUST mathematically equal `applicantsCount * 7900` (`1 <= applicantsCount <= 20`).
 5. **Temporal & Immutability Invariant:**

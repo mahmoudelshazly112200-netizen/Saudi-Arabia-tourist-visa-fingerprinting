@@ -32,10 +32,10 @@ function FormattedFaqAnswer({ answer }: { answer: string }) {
   }
 
   return (
-    <div className="space-y-2 text-right font-body text-[14px] sm:text-[15.5px] font-normal text-[#17213B] leading-[1.72] sm:leading-[1.78]">
+    <div className="space-y-2 text-right font-cairo text-[14px] sm:text-[15.5px] font-medium text-[#4B5565] leading-[1.72] sm:leading-[1.78]">
       {blocks.map((block, index) =>
         block.type === 'ul' ? (
-          <ul key={`ul-${index}`} className="space-y-1.5 pr-1">
+          <ul key={`ul-${index}`} className="space-y-1.5 pr-1 m-0 list-none">
             {block.items.map((bullet, bulletIdx) => (
               <li key={`li-${bulletIdx}`} className="flex items-start gap-2.5">
                 <span
@@ -47,7 +47,9 @@ function FormattedFaqAnswer({ answer }: { answer: string }) {
             ))}
           </ul>
         ) : (
-          <p key={`p-${index}`}>{block.text}</p>
+          <p key={`p-${index}`} className="m-0">
+            {block.text}
+          </p>
         )
       )}
     </div>
@@ -114,43 +116,36 @@ export function FaqAccordion({
       <div
         key={item.id}
         data-open={isOpen ? 'true' : 'false'}
-        className={`relative rounded-[18px] border overflow-hidden transition-[box-shadow,border-color,background-color] duration-200 ${
+        className={`relative rounded-[14px] border overflow-hidden transition-[box-shadow,border-color,background-color] duration-200 ${
           isOpen
-            ? 'border-[#97C2FA] bg-[#EAF3FC] shadow-[0_8px_22px_-12px_rgba(22,26,141,0.14)]'
-            : 'border-[#E2EBF6] bg-white hover:border-[#C5E5FF] shadow-[0_4px_14px_-10px_rgba(22,26,141,0.06)]'
+            ? 'border-[#C9A13B] bg-[#FFFFFF] shadow-[0_8px_22px_-14px_rgba(46,47,127,0.14)]'
+            : 'border-[#DFE5EC] bg-[#FFFFFF] hover:border-[#2E2F7F]/35 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.04)]'
         }`}
       >
-        {isOpen && (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-l from-transparent via-[#D6AD55]/85 to-transparent"
-          />
-        )}
-
-        <h3 className="font-heading">
+        <h3 className="m-0 font-cairo">
           <button
             id={buttonId}
             type="button"
             aria-expanded={isOpen}
             aria-controls={panelId}
             onClick={() => toggleItem(item.id)}
-            className={`w-full min-h-[54px] sm:min-h-[72px] px-2.5 py-3 sm:px-5 sm:py-4 text-right flex items-center justify-between gap-1.5 sm:gap-3.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#161A8D] ${
-              isOpen ? 'bg-[#EAF3FC]' : 'hover:bg-[#F5F9FE]'
+            className={`w-full min-h-[56px] sm:min-h-[68px] px-3.5 py-3 sm:px-5 sm:py-4 text-right flex items-center justify-between gap-2.5 sm:gap-3.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2E2F7F] ${
+              isOpen ? 'bg-[#FBF7EC]/55' : 'hover:bg-[#F7F8FB]'
             }`}
           >
-            <span className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 text-right">
+            <span className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 text-right">
               <span
-                className={`inline-flex items-center justify-center font-heading text-[11px] sm:text-xs font-extrabold leading-none tabular-nums shrink-0 select-none transition-colors sm:w-7 sm:h-7 sm:rounded-lg sm:border ${
+                className={`inline-flex items-center justify-center font-cairo text-[11px] sm:text-xs font-extrabold leading-none tabular-nums shrink-0 select-none transition-colors w-6 h-6 sm:w-7 sm:h-7 rounded-[8px] border ${
                   isOpen
-                    ? 'text-[#161A8D] sm:bg-[#161A8D] sm:text-white sm:border-[#161A8D]'
-                    : 'text-[#876216] sm:bg-[#FCF9F0] sm:text-[#876216] sm:border-[#D6AD55]/55'
+                    ? 'bg-[#2E2F7F] text-[#FFFFFF] border-[#2E2F7F]'
+                    : 'bg-[#FBF7EC] text-[#947221] border-[#E8D6A4]'
                 }`}
               >
                 {numLabel}
               </span>
               <span
-                className={`font-heading flex-1 text-right text-[12px] min-[360px]:text-[12.5px] min-[400px]:text-[13.5px] sm:text-[16px] font-bold leading-[1.45] sm:leading-[1.5] ${
-                  isOpen ? 'text-[#161A8D]' : 'text-[#17213B]'
+                className={`font-cairo flex-1 text-right text-[13.5px] sm:text-[16px] font-bold leading-[1.45] ${
+                  isOpen ? 'text-[#2E2F7F]' : 'text-[#161616]'
                 }`}
               >
                 {item.question}
@@ -158,10 +153,10 @@ export function FaqAccordion({
             </span>
 
             <span
-              className={`w-6 h-6 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors border ${
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-colors border ${
                 isOpen
-                  ? 'border-[#161A8D] bg-[#161A8D] text-white'
-                  : 'border-[#C5E5FF] bg-[#F4F8FC] text-[#161A8D]'
+                  ? 'border-[#2E2F7F] bg-[#2E2F7F] text-[#C9A13B]'
+                  : 'border-[#DFE5EC] bg-[#F7F8FB] text-[#2E2F7F]'
               }`}
             >
               <NashkaIcon
@@ -184,7 +179,7 @@ export function FaqAccordion({
           }`}
         >
           <div className={`overflow-hidden ${isOpen ? 'visible' : 'invisible'}`}>
-            <div className="px-3 sm:px-5 pb-4 sm:pb-5 pt-3 sm:pt-3.5 border-t border-[#C5E5FF] bg-[#EAF3FC]">
+            <div className="px-3.5 sm:px-5 pb-4 sm:pb-5 pt-3.5 border-t border-[#DFE5EC] bg-[#FFFFFF]">
               <FormattedFaqAnswer answer={item.answer} />
             </div>
           </div>
@@ -198,9 +193,9 @@ export function FaqAccordion({
   const secondColumnItems = filteredItems.slice(midpoint);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {enableFiltering && (
-        <div className="bg-white rounded-2xl border border-[#E6ECF4] p-3 sm:p-5 space-y-3 sm:space-y-4 shadow-[var(--shadow-card)]">
+        <div className="bg-[#FFFFFF] rounded-[16px] border border-[#DFE5EC] p-3.5 sm:p-5 space-y-3.5 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)]">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
             <div className="relative flex-1">
               <NashkaIcon
@@ -216,8 +211,8 @@ export function FaqAccordion({
                 placeholder="ابحث في الأسئلة الشائعة..."
                 aria-label="ابحث في الأسئلة الشائعة"
                 className={[
-                  'w-full min-h-[46px] sm:min-h-[48px] pr-10 py-2 rounded-[var(--radius-btn)] border border-[#E8EDF4] bg-[#F4F8FC] text-[14px] sm:text-base text-[#17213B] placeholder:text-[#525E73]/75 focus:outline-none focus:border-[#161A8D] focus:bg-white transition-colors',
-                  searchQuery ? 'pl-10' : 'pl-3.5',
+                  'w-full h-[46px] pr-10 py-2 rounded-[10px] border border-[#DFE5EC] bg-[#F7F8FB] font-cairo text-[16px] md:text-[15px] text-[#161616] placeholder:text-[#647084] focus:outline-none focus:border-[#2E2F7F] focus:bg-[#FFFFFF] transition-colors',
+                  searchQuery ? 'pl-12' : 'pl-3.5',
                 ].join(' ')}
               />
               {searchQuery && (
@@ -225,7 +220,7 @@ export function FaqAccordion({
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="مسح البحث"
-                  className="w-10 h-10 md:w-9 md:h-9 rounded-[var(--radius-btn)] text-[#525E73] hover:text-[#0B0B0D] flex items-center justify-center absolute left-1 top-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[8px] text-[#4B5565] hover:text-[#161616] flex items-center justify-center absolute left-0.5 top-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
                 >
                   <NashkaIcon icon={X} size="sm" tone="muted" />
                 </button>
@@ -239,8 +234,7 @@ export function FaqAccordion({
               onClick={handleToggleAll}
               disabled={filteredItems.length === 0}
               leadingIcon={ChevronsDownUp}
-              leadingIconClassName="text-[#D6AD55]"
-              className="min-h-[44px]"
+              leadingIconClassName="text-[#C9A13B]"
             >
               <span>{allFilteredOpen ? 'إغلاق جميع الإجابات' : 'فتح جميع الإجابات'}</span>
             </Button>
@@ -249,7 +243,7 @@ export function FaqAccordion({
           <div
             role="tablist"
             aria-label="تصنيف الأسئلة الشائعة"
-            className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5"
+            className="flex flex-nowrap sm:flex-wrap items-center gap-2 pt-0.5 overflow-x-auto pb-1 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0"
           >
             {FAQ_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.value;
@@ -261,10 +255,10 @@ export function FaqAccordion({
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(cat.value)}
                   className={[
-                    'whitespace-nowrap min-h-[38px] px-2.5 sm:px-4 py-1.5 rounded-[var(--radius-btn)] text-[12px] sm:text-[length:var(--text-caption)] font-bold transition-colors cursor-pointer border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]',
+                    'whitespace-nowrap shrink-0 min-h-[44px] md:min-h-[38px] px-3.5 rounded-[10px] font-cairo text-[13px] font-bold transition-colors cursor-pointer border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]',
                     isSelected
-                      ? 'bg-[#161A8D] text-white border-[#161A8D]'
-                      : 'bg-[#F4F8FC] text-[#17213B] border-[#E8EDF4] hover:border-[#C5E5FF] hover:text-[#161A8D]',
+                      ? 'bg-[#2E2F7F] text-[#FFFFFF] border-[#2E2F7F]'
+                      : 'bg-[#F7F8FB] text-[#161616] border-[#DFE5EC] hover:border-[#C9A13B] hover:text-[#2E2F7F]',
                   ].join(' ')}
                 >
                   {cat.label}
@@ -276,11 +270,11 @@ export function FaqAccordion({
       )}
 
       {filteredItems.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-[#E8EDF4] p-6 sm:p-10 text-center space-y-4">
-          <p className="font-heading text-[length:var(--text-h3)] font-bold text-[#17213B]">
+        <div className="bg-[#FFFFFF] rounded-[16px] border border-[#DFE5EC] p-6 sm:p-10 text-center space-y-4">
+          <p className="font-cairo text-lg font-bold text-[#161616]">
             لم يتم العثور على أسئلة مطابقة لبحثك
           </p>
-          <p className="font-body text-[length:var(--text-body)] text-[#475569] max-w-md mx-auto">
+          <p className="font-cairo text-sm sm:text-base text-[#4B5565] max-w-md mx-auto">
             تواصل مع فريق نشكا للسياحة مباشرة عبر واتساب للإجابة عن سؤالك بشكل فوري ودقيق
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -299,7 +293,7 @@ export function FaqAccordion({
               variant="whatsapp"
               size="md"
               leadingIcon={MessageCircle}
-              leadingIconClassName="text-[#D6AD55]"
+              leadingIconClassName="text-[#C9A13B]"
             >
               <span>اسأل فريق نشكا عبر واتساب</span>
             </Button>
@@ -317,16 +311,16 @@ export function FaqAccordion({
           </div>
         </div>
       ) : columns === 2 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-[var(--grid-gap)] items-start">
-          <div className="flex flex-col gap-2.5 sm:gap-4 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-start">
+          <div className="flex flex-col gap-3 items-stretch">
             {firstColumnItems.map(renderFaqCard)}
           </div>
-          <div className="flex flex-col gap-2.5 sm:gap-4 items-stretch">
+          <div className="flex flex-col gap-3 items-stretch">
             {secondColumnItems.map((item, idx) => renderFaqCard(item, midpoint + idx))}
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-2.5 sm:gap-4 items-start">
+        <div className="grid grid-cols-1 gap-3 items-start">
           {filteredItems.map(renderFaqCard)}
         </div>
       )}

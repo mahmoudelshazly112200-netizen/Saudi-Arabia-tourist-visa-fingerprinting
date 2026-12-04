@@ -281,8 +281,8 @@ export function FloatingWhatsApp() {
           onKeyDown={handleMenuKeyDown}
           className={[
             'absolute bottom-[calc(100%+12px)] left-0 w-[min(calc(100vw-2rem),268px)] origin-bottom-left',
-            'rounded-2xl bg-white border border-[#E8EDF4] p-1.5',
-            'shadow-[0_20px_44px_-12px_rgba(16,20,95,0.22)]',
+            'rounded-[14px] bg-[#FFFFFF] border border-[#DFE5EC] p-1.5',
+            'shadow-[0_18px_40px_-12px_rgba(27,28,84,0.22)]',
             'transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
             isOpen && !hidden
               ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto visible'
@@ -298,17 +298,17 @@ export function FloatingWhatsApp() {
             rel="noopener noreferrer"
             tabIndex={isOpen && !hidden ? 0 : -1}
             onClick={handleWhatsAppSelect}
-            className="group flex items-center gap-3 w-full min-h-[48px] px-3 py-2.5 rounded-xl text-right bg-transparent hover:bg-[#F4F8FC] active:bg-[#E8EDF4]/70 transition-[background-color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D] cursor-pointer"
+            className="group flex items-center gap-3 w-full min-h-[48px] px-3 py-2.5 rounded-[10px] text-right bg-transparent hover:bg-[#F7F8FB] active:bg-[#EEF1FA] transition-[background-color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F] cursor-pointer"
           >
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#E9F8F0] border border-[#16A36A]/20 text-[#25D366] shrink-0 transition-transform duration-150 group-hover:scale-105">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-[#ECFDF5] border border-[#16A36A]/20 text-[#25D366] shrink-0 transition-transform duration-150 group-hover:scale-105">
               <OfficialWhatsAppIcon className="w-[20px] h-[20px]" />
             </span>
-            <span className="font-heading text-[14px] sm:text-[15px] font-bold text-[#17213B] group-hover:text-[#161A8D] leading-snug whitespace-nowrap transition-colors duration-150">
+            <span className="font-cairo text-[14px] sm:text-[14.5px] font-bold text-[#161616] group-hover:text-[#2E2F7F] leading-snug whitespace-nowrap transition-colors duration-150">
               تواصل معنا عبر واتساب
             </span>
           </a>
 
-          <div className="my-1 border-t border-[#E8EDF4] mx-2" aria-hidden="true" />
+          <div className="my-1 border-t border-[#DFE5EC] mx-2" aria-hidden="true" />
 
           {/* Option 2: Existing Direct Chat (Wittify) */}
           <button
@@ -317,12 +317,12 @@ export function FloatingWhatsApp() {
             role="menuitem"
             tabIndex={isOpen && !hidden ? 0 : -1}
             onClick={handleLiveChatSelect}
-            className="group flex items-center gap-3 w-full min-h-[48px] px-3 py-2.5 rounded-xl text-right bg-transparent hover:bg-[#F4F8FC] active:bg-[#E8EDF4]/70 transition-[background-color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D] cursor-pointer"
+            className="group flex items-center gap-3 w-full min-h-[48px] px-3 py-2.5 rounded-[10px] text-right bg-transparent hover:bg-[#F7F8FB] active:bg-[#EEF1FA] transition-[background-color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F] cursor-pointer"
           >
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#EFF4FF] border border-[#161A8D]/15 text-[#161A8D] shrink-0 transition-transform duration-150 group-hover:scale-105">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-[#F2F3FA] border border-[#DCE3F5] text-[#2E2F7F] shrink-0 transition-transform duration-150 group-hover:scale-105">
               <ExistingChatIcon className="w-[19px] h-[19px]" />
             </span>
-            <span className="font-heading text-[14px] sm:text-[15px] font-bold text-[#17213B] group-hover:text-[#161A8D] leading-snug whitespace-nowrap transition-colors duration-150">
+            <span className="font-cairo text-[14px] sm:text-[14.5px] font-bold text-[#161616] group-hover:text-[#2E2F7F] leading-snug whitespace-nowrap transition-colors duration-150">
               ابدأ المحادثة
             </span>
           </button>
@@ -341,31 +341,31 @@ export function FloatingWhatsApp() {
           aria-label={isOpen ? 'إغلاق قائمة التواصل' : 'فتح قائمة التواصل السريع'}
           title={isOpen ? 'إغلاق قائمة التواصل' : 'تواصل معنا'}
           className={[
-            'relative inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] sm:w-[52px] sm:h-[52px] sm:min-w-[52px] sm:min-h-[52px] rounded-full cursor-pointer select-none',
+            'relative inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] sm:w-[52px] sm:h-[52px] sm:min-w-[52px] sm:min-h-[52px] rounded-full cursor-pointer select-none',
             hidden ? 'pointer-events-none' : 'pointer-events-auto',
-            'bg-[#161A8D] text-white border-[1.5px] border-[#D6AD55]/90',
-            'shadow-[0_14px_30px_-8px_rgba(16,20,95,0.48)]',
-            'hover:bg-[#10145F] hover:border-[#D6AD55] hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-8px_rgba(16,20,95,0.56)]',
+            'bg-[#2E2F7F] text-[#FFFFFF] border-[1.5px] border-[#C9A13B]',
+            'shadow-[0_12px_28px_-8px_rgba(27,28,84,0.45)]',
+            'hover:bg-[#232466] hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-8px_rgba(27,28,84,0.52)]',
             'active:translate-y-0 active:scale-95',
             'transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
-            'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#161A8D]',
+            'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#2E2F7F]',
           ].join(' ')}
         >
           <MessageCircle
             aria-hidden="true"
             className={[
-              'w-5 h-5 sm:w-6 sm:h-6 text-[#D6AD55] transition-[opacity,transform] duration-200 motion-reduce:transition-none',
+              'w-5 h-5 sm:w-6 sm:h-6 text-[#C9A13B] transition-[opacity,transform] duration-200 motion-reduce:transition-none',
               isOpen ? 'opacity-0 scale-75 rotate-45 absolute' : 'opacity-100 scale-100 rotate-0',
             ].join(' ')}
-            strokeWidth={2.1}
+            strokeWidth={2}
           />
           <X
             aria-hidden="true"
             className={[
-              'w-[18px] h-[18px] sm:w-5 sm:h-5 text-white transition-[opacity,transform] duration-200 motion-reduce:transition-none',
+              'w-[18px] h-[18px] sm:w-5 sm:h-5 text-[#FFFFFF] transition-[opacity,transform] duration-200 motion-reduce:transition-none',
               isOpen ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-75 -rotate-45 absolute',
             ].join(' ')}
-            strokeWidth={2.3}
+            strokeWidth={2.2}
           />
         </button>
       </div>

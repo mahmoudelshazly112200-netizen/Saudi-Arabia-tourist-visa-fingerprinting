@@ -8,6 +8,7 @@ interface NashkaLogoProps {
   size?: NashkaLogoSize;
   desktopSize?: NashkaLogoSize;
   className?: string;
+  imgClassName?: string;
 }
 
 const HORIZONTAL_SIZE_CLASSES: Record<NashkaLogoSize, string> = {
@@ -42,6 +43,7 @@ export function NashkaLogo({
   size = 'md',
   desktopSize,
   className = '',
+  imgClassName,
 }: NashkaLogoProps) {
   const horizontalSizeClass = [
     HORIZONTAL_SIZE_CLASSES[size],
@@ -83,8 +85,8 @@ export function NashkaLogo({
           src="/assets/nashka-logo-white-transparent.png"
           alt="نشكا للسياحة — Nashka Tourism"
           className={[
-            'w-auto object-contain block pointer-events-none',
-            horizontalSizeClass,
+            'object-contain block pointer-events-none',
+            imgClassName ? imgClassName : `w-auto ${horizontalSizeClass}`,
           ].join(' ')}
           decoding="async"
         />
@@ -104,8 +106,8 @@ export function NashkaLogo({
         src="/assets/nashka-logo-light-transparent.png"
         alt="نشكا للسياحة — Nashka Tourism"
         className={[
-          'w-auto object-contain block pointer-events-none',
-          horizontalSizeClass,
+          'object-contain block pointer-events-none',
+          imgClassName ? imgClassName : `w-auto ${horizontalSizeClass}`,
         ].join(' ')}
         decoding="async"
       />

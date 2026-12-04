@@ -1,248 +1,113 @@
-import React, { useState } from 'react';
-import { ArrowLeft, ChevronUp, MapPin, Plane } from 'lucide-react';
-import {
-  ALL_DESTINATIONS_GUIDE,
-  JOURNEY_DESTINATIONS,
-} from '../../constants/content';
-import { SectionHeader } from '../../components/common/SectionHeader';
-import { Button } from '../../components/ui/Button';
-import { NashkaIcon, NashkaIconBox } from '../../components/ui/NashkaIcon';
+import React from 'react';
+import { GENERATED_IMAGES } from '../../constants/content';
 import { ResilientImage } from '../../components/ui/ResilientImage';
 import { NashkaReveal } from '../../components/ui/NashkaReveal';
-import { trackCtaClick } from '../../tracking/trackingManager';
 
-const FOCAL_CLASSES: Record<number, string> = {
-  0: 'object-[38%_38%]',
-  1: 'object-[56%_42%]',
-  2: 'object-[50%_44%]',
-  3: 'object-[48%_36%]',
-  4: 'object-[44%_38%]',
-};
+const TRAVEL_DESTINATIONS = [
+  {
+    id: 'dest-riyadh',
+    city: 'الرياض',
+    imageUrl: GENERATED_IMAGES.riyadhSkyline,
+    focalClass: 'object-[38%_38%]',
+    isLead: true,
+  },
+  {
+    id: 'dest-jeddah',
+    city: 'جدة',
+    imageUrl: GENERATED_IMAGES.jeddahEvents,
+    focalClass: 'object-[56%_42%]',
+    isLead: false,
+  },
+  {
+    id: 'dest-alula',
+    city: 'العُلا',
+    imageUrl: GENERATED_IMAGES.alulaRocks,
+    focalClass: 'object-[50%_44%]',
+    isLead: false,
+  },
+  {
+    id: 'dest-makkah',
+    city: 'مكة المكرمة',
+    imageUrl: GENERATED_IMAGES.makkahHaram,
+    focalClass: 'object-[48%_36%]',
+    isLead: false,
+  },
+  {
+    id: 'dest-madinah',
+    city: 'المدينة المنورة',
+    imageUrl: GENERATED_IMAGES.madinahMosque,
+    focalClass: 'object-[44%_38%]',
+    isLead: false,
+  },
+] as const;
 
 export function JourneySection() {
-  const [isAllOpen, setIsAllOpen] = useState(false);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  const handleCardSelect = (id: string) => {
-    setSelectedId((prev) => {
-      if (prev === id && isAllOpen) {
-        return null;
-      }
-      return id;
-    });
-    setIsAllOpen(true);
-  };
-
-  const handleToggleAll = () => {
-    setIsAllOpen((prev) => {
-      if (!prev) {
-        trackCtaClick({
-          button_name: 'journey_explore_destinations',
-          button_location: 'journey_footer',
-          section_name: 'journey',
-          event_source: 'journey_section',
-        });
-      }
-      if (prev) {
-        setSelectedId(null);
-      }
-      return !prev;
-    });
-  };
-
   return (
     <section
       id="journey"
       dir="rtl"
-      className="nashka-gallery-section nashka-section"
+      aria-labelledby="journey-heading"
+      className="relative w-full scroll-mt-20 overflow-hidden py-[36px] md:py-[64px] lg:py-[80px] bg-[#F7F8FB] border-b border-[#DFE5EC]"
     >
-      <div className="nashka-gallery-ambient" aria-hidden="true" />
-
-      <div className="relative z-10 nashka-shell-container">
-        <NashkaReveal>
-          <SectionHeader
-            kicker="اكتشف المملكة"
-            title="وجهة عالمية بتجربة استثنائية"
-            description="أبرز المدن والمعالم التي بانتظارك في المملكة العربية السعودية"
-            align="center"
-          />
+      <div className="w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px]">
+        {/* Section Heading */}
+        <NashkaReveal className="text-center mb-[20px] md:mb-[32px] lg:mb-[48px]">
+          <h2
+            id="journey-heading"
+            className="m-0 font-cairo font-extrabold text-[#2E2F7F] leading-[1.22] tracking-tight text-[24px] sm:text-[28px] md:text-[34px] lg:text-[40px]"
+          >
+            اكتشف المملكة
+          </h2>
         </NashkaReveal>
 
-        {/* Editorial 5-Card Bento Showcase:
-            - Desktop (lg+): Tall Riyadh Lead (right 6 cols, 2 rows) + Equal 2x2 Grid (left 6 cols) with aligned top & bottom edges
-            - Tablet & Mobile (< lg): Riyadh Lead full width above, 4 destination photos in uniform 2x2 grid below */}
-        <NashkaReveal
-          delay={0.05}
-          className="grid grid-cols-2 lg:grid-cols-12 lg:grid-rows-[252px_252px] xl:grid-rows-[274px_274px] min-[1920px]:grid-rows-[320px_320px] gap-2.5 sm:gap-4 lg:gap-5"
-        >
-          {JOURNEY_DESTINATIONS.map((dest, idx) => {
-            const cardNumber = String(idx + 1).padStart(2, '0');
-            const isLead = idx === 0;
-            const isSelected = selectedId === dest.id;
-            const focalClass = FOCAL_CLASSES[idx] ?? 'object-center';
-
-            return (
-              <article
+        {/* Asymmetric Bento Grid */}
+        <NashkaReveal delay={0.04}>
+          <div
+            data-testid="journey-bento-grid"
+            className="grid grid-cols-2 lg:grid-cols-12 lg:grid-rows-[240px_240px] xl:grid-rows-[272px_272px] gap-[10px] sm:gap-[12px] md:gap-[16px] lg:gap-[24px]"
+          >
+            {TRAVEL_DESTINATIONS.map((dest) => (
+              <figure
                 key={dest.id}
-                data-gallery-slot={cardNumber}
                 className={[
-                  'group relative rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#0D104A] border transition-[border-color,box-shadow] duration-250',
-                  isLead
-                    ? 'col-span-2 h-[196px] sm:h-[280px] lg:h-full lg:col-span-6 lg:row-span-2'
-                    : 'col-span-1 h-[152px] sm:h-[224px] lg:h-full lg:col-span-3 lg:row-span-1',
-                  isSelected
-                    ? 'border-[#C9A13B] shadow-[0_12px_26px_-14px_rgba(16,20,95,0.34)] ring-2 ring-[#C9A13B]/30'
-                    : 'border-[#DCE8F8] hover:border-[#C9A13B]/75 shadow-[0_6px_18px_-12px_rgba(22,26,141,0.12)]',
+                  '[container-type:inline-size] group relative m-0 overflow-hidden bg-[#1B1C54] rounded-[16px] border border-[#DFE5EC] shadow-[0_6px_18px_-12px_rgba(22,22,22,0.18)]',
+                  dest.isLead
+                    ? 'col-span-2 aspect-[16/10] lg:aspect-auto lg:h-full lg:col-span-6 lg:row-span-2'
+                    : 'col-span-1 aspect-square lg:aspect-auto lg:h-full lg:col-span-3 lg:row-span-1',
                 ].join(' ')}
               >
-                <button
-                  type="button"
-                  onClick={() => handleCardSelect(dest.id)}
-                  aria-expanded={isAllOpen && isSelected}
-                  className="relative flex flex-col w-full h-full p-0 border-0 bg-transparent text-right cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#F2C96B]"
-                >
+                <ResilientImage
+                  src={dest.imageUrl}
+                  alt={dest.city}
+                  fallbackLabel={dest.city}
+                  loading="lazy"
+                  containerClassName="absolute inset-0 w-full h-full overflow-hidden bg-[#1B1C54]"
+                  className={`w-full h-full object-cover ${dest.focalClass} motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.03]`}
+                />
+
+                {/* Subtle Bottom-Only Dark Gradient Scrim */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#161616]/82 via-[#161616]/28 to-transparent"
+                />
+
+                {/* Bottom-Right White City Title */}
+                <figcaption className="relative z-10 flex items-end justify-start w-full h-full p-[12px] sm:p-[16px] md:p-[24px]">
                   <span
-                    className="nashka-gallery-numeral font-heading tabular-nums"
-                    aria-hidden="true"
+                    className={[
+                      'block font-cairo font-bold text-[#FFFFFF] leading-[1.3] whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]',
+                      dest.isLead
+                        ? 'text-[clamp(22px,8cqi,26px)] md:text-[32px] lg:text-[36px]'
+                        : 'text-[clamp(13.5px,10.5cqi,16px)] md:text-[22px] lg:text-[clamp(18px,10.2cqi,24px)]',
+                    ].join(' ')}
                   >
-                    {cardNumber}
+                    {dest.city}
                   </span>
-
-                  <ResilientImage
-                    src={dest.imageUrl}
-                    alt={`${dest.city} — ${dest.landmark}`}
-                    fallbackLabel={dest.city}
-                    loading="eager"
-                    containerClassName="absolute inset-0 w-full h-full overflow-hidden bg-[#0D104A]"
-                    className={`w-full h-full object-cover ${focalClass} motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.03]`}
-                  />
-
-                  {/* Subtle Dark Bottom Scrim Keeping Destination Labels Crisp & Legible */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[62%] bg-gradient-to-t from-[#080B3B]/90 via-[#0C104D]/45 to-transparent"
-                  />
-
-                  <div className="relative z-[6] mt-auto w-full flex items-end justify-between gap-2 p-2.5 sm:p-5 lg:p-5">
-                    <div className="min-w-0 flex-1">
-                      <h3
-                        className={[
-                          'font-heading font-bold text-white leading-[1.28] drop-shadow-[0_2px_8px_rgba(8,11,59,0.55)]',
-                          isLead
-                            ? 'text-[18px] sm:text-[22px] lg:text-[24px]'
-                            : 'text-[14.5px] sm:text-[18px] lg:text-[19px]',
-                        ].join(' ')}
-                      >
-                        {dest.city}
-                      </h3>
-                      <p
-                        className={[
-                          'mt-0.5 sm:mt-1 flex items-center gap-1 sm:gap-1.5 font-body font-medium text-[#EBF2FF] leading-[1.4]',
-                          isLead ? 'text-[12.5px] sm:text-sm' : 'text-[11px] sm:text-xs lg:text-[13px]',
-                        ].join(' ')}
-                      >
-                        <NashkaIcon
-                          icon={MapPin}
-                          size="sm"
-                          tone="gold"
-                          className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 text-[#F2C96B]"
-                        />
-                        <span className="truncate sm:whitespace-normal">{dest.landmark}</span>
-                      </p>
-                    </div>
-
-                    <span
-                      className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/15 border border-white/40 text-white backdrop-blur-[4px] shrink-0 transition-all duration-200 group-hover:bg-[#C9A13B] group-hover:border-[#C9A13B] group-hover:text-[#0D105A] group-hover:-translate-x-0.5"
-                      aria-hidden="true"
-                    >
-                      <NashkaIcon icon={ArrowLeft} size="sm" tone="inherit" />
-                    </span>
-                  </div>
-                </button>
-              </article>
-            );
-          })}
-        </NashkaReveal>
-
-        {/* Centered Discover Button Below Gallery */}
-        <div className="mt-5 sm:mt-8 flex justify-center">
-          <Button
-            type="button"
-            variant="primary"
-            size="lg"
-            onClick={handleToggleAll}
-            aria-expanded={isAllOpen}
-            aria-controls="nashka-destinations-overview"
-            trailingIcon={isAllOpen ? ChevronUp : ArrowLeft}
-            className="min-w-[236px] sm:min-w-[260px]"
-          >
-            <span>{isAllOpen ? 'إخفاء دليل الوجهات' : 'اكتشف جميع الوجهات'}</span>
-          </Button>
-        </div>
-
-        {/* Interactive Destination Overview Drawer (Includes Diriyah Heritage) */}
-        {isAllOpen && (
-          <div
-            id="nashka-destinations-overview"
-            className="nashka-gallery-drawer nashka-panel-reveal"
-          >
-            <div className="nashka-gallery-drawer-header">
-              <div className="flex items-center gap-3">
-                <NashkaIconBox icon={Plane} size="sm" tone="gold" iconTone="primary" />
-                <div>
-                  <h3 className="text-[length:var(--text-h3)] font-bold text-[#17213B]">
-                    دليل الوجهات المعتمدة
-                  </h3>
-                  <p className="text-[length:var(--text-caption)] text-[#525E73]">
-                    تتيح لك التأشيرة التنقل بحرية بين أبرز مدن المملكة ومعالمها التراثية والعصرية
-                  </p>
-                </div>
-              </div>
-              <Button
-                to="/apply"
-                variant="primary"
-                size="md"
-                trailingIcon={ArrowLeft}
-                onClick={() =>
-                  trackCtaClick({
-                    button_name: 'journey_drawer_apply',
-                    button_location: 'journey_destinations_drawer',
-                    section_name: 'journey',
-                    event_source: 'journey_section',
-                    target_path: '/apply',
-                  })
-                }
-              >
-                <span>تقديم طلب التأشيرة</span>
-              </Button>
-            </div>
-
-            <div className="nashka-gallery-drawer-grid">
-              {ALL_DESTINATIONS_GUIDE.map((dest, idx) => {
-                const badgeNum = String(idx + 1).padStart(2, '0');
-                const isHighlighted = selectedId === dest.id;
-                return (
-                  <div
-                    key={dest.id}
-                    className={`nashka-gallery-drawer-item ${
-                      isHighlighted ? 'nashka-gallery-drawer-item--active' : ''
-                    }`}
-                  >
-                    <span className="nashka-gallery-drawer-num font-heading tabular-nums">{badgeNum}</span>
-                    <div className="min-w-0">
-                      <p className="font-heading font-bold text-[#17213B] text-[length:var(--text-body)]">
-                        {dest.city}
-                      </p>
-                      <p className="font-body text-[length:var(--text-caption)] text-[#525E73] mt-0.5">
-                        {dest.landmark}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-        )}
+        </NashkaReveal>
       </div>
     </section>
   );

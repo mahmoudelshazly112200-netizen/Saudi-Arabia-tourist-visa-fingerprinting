@@ -38,7 +38,7 @@ export function TextField({
 
   return (
     <div className="w-full">
-      <label htmlFor={id} className="block text-sm sm:text-base font-bold text-[#17213B] mb-1.5">
+      <label htmlFor={id} className="block font-cairo text-[13.5px] sm:text-[14.5px] font-bold text-[#161616] mb-1.5">
         {label}
         {requiredMark && <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>}
       </label>
@@ -48,9 +48,9 @@ export function TextField({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : hint ? hintId : undefined}
         className={[
-          'w-full h-[52px] px-4 py-0 rounded-xl border bg-white text-base text-[#17213B] placeholder:text-[#525E73]/70',
-          'transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#171C91]/20 focus:border-[#171C91]',
-          error ? 'border-[#DC3545] bg-[#FDECEE]/45' : 'border-[#E6ECF4] hover:border-[#5B8EE6]',
+          'w-full min-h-[48px] h-[48px] sm:h-[50px] px-3.5 sm:px-4 py-0 rounded-[10px] border bg-[#FFFFFF] text-[16px] md:text-[15px] text-[#161616] placeholder:text-[#647084]/80',
+          'transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#2E2F7F]/18 focus:border-[#2E2F7F]',
+          error ? 'border-[#DC3545] bg-[#FEF2F2]/50' : 'border-[#DFE5EC] hover:border-[#2E2F7F]/45',
           inputDir === 'ltr' ? 'text-right font-en tabular-nums' : '',
           className,
         ]
@@ -59,12 +59,12 @@ export function TextField({
         {...rest}
       />
       {hint && !error && (
-        <p id={hintId} className="mt-1 text-[11.5px] min-[360px]:text-xs sm:text-[13px] leading-snug text-[#525E73]">
+        <p id={hintId} className="mt-1.5 text-[12px] sm:text-[13px] leading-snug text-[#4B5565]">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="mt-1 flex items-center gap-1.5 text-sm font-medium text-[#DC3545]">
+        <p id={errorId} role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#DC3545]">
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </p>
@@ -94,7 +94,7 @@ export function TextAreaField({
 
   return (
     <div className="w-full">
-      <label htmlFor={id} className="block text-sm sm:text-base font-bold text-[#17213B] mb-2">
+      <label htmlFor={id} className="block font-cairo text-[13.5px] sm:text-[14.5px] font-bold text-[#161616] mb-1.5">
         {label}
         {requiredMark && <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>}
       </label>
@@ -104,18 +104,18 @@ export function TextAreaField({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         className={[
-          'w-full px-4 py-3 rounded-xl border bg-white text-base text-[#17213B] placeholder:text-[#525E73]/70',
-          'transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#171C91]/20 focus:border-[#171C91]',
-          error ? 'border-[#DC3545] bg-[#FDECEE]/45' : 'border-[#E6ECF4] hover:border-[#5B8EE6]',
+          'w-full px-3.5 sm:px-4 py-3 rounded-[10px] border bg-[#FFFFFF] text-[16px] md:text-[15px] text-[#161616] placeholder:text-[#647084]/80',
+          'transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#2E2F7F]/18 focus:border-[#2E2F7F]',
+          error ? 'border-[#DC3545] bg-[#FEF2F2]/50' : 'border-[#DFE5EC] hover:border-[#2E2F7F]/45',
           className,
         ]
           .filter(Boolean)
           .join(' ')}
         {...rest}
       />
-      {hint && !error && <p className="mt-1.5 text-xs sm:text-sm text-[#525E73]">{hint}</p>}
+      {hint && !error && <p className="mt-1.5 text-[12px] sm:text-[13px] text-[#4B5565]">{hint}</p>}
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-[#DC3545]">
+        <p id={errorId} role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#DC3545]">
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </p>
@@ -142,17 +142,17 @@ export function ApplicantCounter({
 
   return (
     <div className="w-full">
-      <span className="block text-sm sm:text-base font-bold text-[#17213B] mb-1.5">
+      <span className="block font-cairo text-[13.5px] sm:text-[14.5px] font-bold text-[#161616] mb-1.5">
         عدد المتقدمين
         <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>
       </span>
-      <div className="flex items-center justify-between gap-3 px-1.5 py-1 rounded-xl border border-[#E6ECF4] bg-white h-[52px]">
+      <div className="flex items-center justify-between gap-2 px-1 py-1 rounded-[10px] border border-[#DFE5EC] bg-[#FFFFFF] h-[52px] sm:h-[54px]">
         <button
           type="button"
           onClick={onIncrement}
           disabled={!canIncrement}
           aria-label="زيادة عدد المتقدمين"
-          className="w-10 h-10 rounded-[var(--radius-btn)] bg-[#EFF4FF] text-[#161A8D] hover:bg-[#C5E5FF] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
+          className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[8px] bg-[#EEF1FA] text-[#2E2F7F] hover:bg-[#DCE3F5] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
         >
           <NashkaIcon icon={Plus} size="md" tone="primary" />
         </button>
@@ -161,11 +161,11 @@ export function ApplicantCounter({
           <span
             data-testid="applicants-count-value"
             dir="ltr"
-            className="inline-block [unicode-bidi:isolate] text-lg font-extrabold text-[#161A8D] font-en tabular-nums leading-none"
+            className="inline-block [unicode-bidi:isolate] text-lg font-extrabold text-[#2E2F7F] font-en tabular-nums leading-none"
           >
             {value}
           </span>
-          <span className="text-xs sm:text-sm text-[#525E73] leading-none">
+          <span className="text-[13px] sm:text-[14px] text-[#4B5565] font-semibold leading-none">
             {formatApplicantsLabel(value)}
           </span>
         </div>
@@ -175,13 +175,13 @@ export function ApplicantCounter({
           onClick={onDecrement}
           disabled={!canDecrement}
           aria-label="تقليل عدد المتقدمين"
-          className="w-10 h-10 rounded-[var(--radius-btn)] bg-[#F4F8FC] text-[#0B0B0D] hover:bg-[#E8EDF4] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
+          className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[8px] bg-[#F7F8FB] text-[#161616] hover:bg-[#DFE5EC] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
         >
           <NashkaIcon icon={Minus} size="md" tone="black" />
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-1 flex items-center gap-1.5 text-sm font-medium text-[#DC3545]">
+        <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#DC3545]">
           <NashkaIcon icon={AlertCircle} size="sm" tone="destructive" />
           <span>{error}</span>
         </p>
@@ -225,13 +225,13 @@ export function FileUploadField({
   };
 
   return (
-    <div className="w-full h-full flex flex-col rounded-2xl border border-[#E6ECF4] bg-[#F3F7FC] p-3.5 sm:p-5">
-      <div className="md:min-h-[76px] mb-3 sm:mb-3.5">
-        <label htmlFor={inputId} className="block text-sm sm:text-base font-bold text-[#17213B] mb-1">
+    <div className="w-full h-full flex flex-col rounded-[14px] border border-[#DFE5EC] bg-[#F7F8FB] p-3.5 sm:p-5">
+      <div className="md:min-h-[72px] mb-3 sm:mb-3.5">
+        <label htmlFor={inputId} className="block font-cairo text-[14.5px] sm:text-[15.5px] font-bold text-[#161616] mb-1">
           {label}
           <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>
         </label>
-        <p className="text-xs sm:text-sm text-[#525E73] leading-relaxed">{description}</p>
+        <p className="text-[12.5px] sm:text-[13.5px] text-[#4B5565] leading-relaxed">{description}</p>
       </div>
 
       <input
@@ -249,30 +249,30 @@ export function FileUploadField({
           type="button"
           onClick={triggerFilePicker}
           className={[
-            'w-full flex-1 min-h-[120px] sm:min-h-[124px] p-3 sm:p-4 rounded-xl border-2 border-dashed flex flex-col items-center justify-center text-center transition-colors cursor-pointer bg-white',
+            'w-full flex-1 min-h-[112px] sm:min-h-[124px] p-4 rounded-[12px] border-[1.5px] border-dashed flex flex-col items-center justify-center text-center transition-colors cursor-pointer bg-[#FFFFFF]',
             error
-              ? 'border-[#DC3545] bg-[#FDECEE]/50 hover:bg-[#FDECEE]/80'
-              : 'border-[#004AAD]/25 hover:border-[#171C91] hover:bg-[#EFF4FF]',
+              ? 'border-[#DC3545] bg-[#FEF2F2]/50 hover:bg-[#FEF2F2]/80'
+              : 'border-[#2E2F7F]/25 hover:border-[#2E2F7F] hover:bg-[#F2F3FA]/60',
           ].join(' ')}
         >
-          <div className="w-11 h-11 rounded-[var(--radius-btn)] bg-[#EAF4FF] border border-[#C5E5FF] flex items-center justify-center text-[#161A8D] mb-2">
+          <div className="w-11 h-11 rounded-[10px] bg-[#F2F3FA] border border-[#DCE3F5] flex items-center justify-center text-[#2E2F7F] mb-2.5">
             <NashkaIcon icon={Upload} size="md" tone="primary" />
           </div>
-          <span className="text-[13px] min-[375px]:text-sm sm:text-base font-bold text-[#161A8D] text-center leading-snug">
+          <span className="text-[13.5px] sm:text-[14.5px] font-bold text-[#2E2F7F] text-center leading-snug">
             اضغط لاختيار الملف من الجهاز
           </span>
         </button>
       ) : (
-        <div className="flex-1 p-3.5 sm:p-4 rounded-xl border border-[#C5E5FF] bg-white flex flex-col justify-between gap-3.5">
+        <div className="flex-1 p-3.5 sm:p-4 rounded-[12px] border border-[#C6CBEB] bg-[#FFFFFF] flex flex-col justify-between gap-3.5">
           <div className="flex items-center gap-3 min-w-0 w-full">
             {document.previewUrl ? (
               <img
                 src={document.previewUrl}
                 alt={`معاينة ${label}`}
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover border border-[#E8EDF4] shrink-0 bg-white"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-[8px] object-cover border border-[#DFE5EC] shrink-0 bg-[#FFFFFF]"
               />
             ) : (
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-[#EAF4FF] border border-[#C5E5FF] flex items-center justify-center text-[#161A8D] shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[8px] bg-[#F2F3FA] border border-[#DCE3F5] flex items-center justify-center text-[#2E2F7F] shrink-0">
                 {document.mimeType === 'application/pdf' ? (
                   <NashkaIcon icon={FileText} size="lg" tone="primary" />
                 ) : (
@@ -281,10 +281,10 @@ export function FileUploadField({
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-[#17213B] truncate font-en text-right" dir="ltr">
+              <p className="text-[13.5px] font-bold text-[#161616] truncate font-en text-right" dir="ltr">
                 {document.fileName}
               </p>
-              <p className="text-xs text-[#16A36A] font-semibold mt-0.5 tabular-nums">
+              <p className="text-[12px] text-[#15803D] font-semibold mt-0.5 tabular-nums">
                 {formatFileSize(document.fileSize)} · جاهز للإرسال
               </p>
             </div>
@@ -294,22 +294,22 @@ export function FileUploadField({
             <Button
               type="button"
               variant="secondary"
-              size="md"
+              size="sm"
               onClick={triggerFilePicker}
               aria-label={`استبدال ${label}`}
               leadingIcon={RefreshCw}
-              className="flex-1 text-xs sm:text-sm"
+              className="flex-1"
             >
               <span>استبدال</span>
             </Button>
             <Button
               type="button"
               variant="destructive"
-              size="md"
+              size="sm"
               onClick={() => onSelectFile(null)}
               aria-label={`حذف ${label}`}
               leadingIcon={Trash2}
-              className="flex-1 text-xs sm:text-sm"
+              className="flex-1"
             >
               <span>حذف</span>
             </Button>
@@ -318,7 +318,7 @@ export function FileUploadField({
       )}
 
       {error && (
-        <p role="alert" className="mt-2.5 flex items-center gap-1.5 text-sm font-medium text-[#DC3545]">
+        <p role="alert" className="mt-2.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#DC3545]">
           <NashkaIcon icon={AlertCircle} size="sm" tone="destructive" />
           <span>{error}</span>
         </p>

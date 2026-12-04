@@ -7,6 +7,7 @@ import {
   FolderKanban,
   LogOut,
   Menu,
+  MessageSquareQuote,
   ShieldCheck,
   Users,
   X,
@@ -15,7 +16,13 @@ import { NashkaLogo } from '../ui/NashkaLogo';
 import { NashkaIcon, NashkaIconComponent } from '../ui/NashkaIcon';
 import { Button } from '../ui/Button';
 
-export type AdminTabKey = 'applications' | 'customers' | 'documents' | 'roles' | 'integrations';
+export type AdminTabKey =
+  | 'applications'
+  | 'customers'
+  | 'documents'
+  | 'testimonials'
+  | 'roles'
+  | 'integrations';
 
 interface AdminLayoutProps {
   activeTab: AdminTabKey;
@@ -35,6 +42,7 @@ const ADMIN_NAV_ITEMS: {
   { key: 'applications', labelAr: 'إدارة طلبات التأشيرة', Icon: FolderKanban },
   { key: 'customers', labelAr: 'إدارة العملاء', Icon: Users },
   { key: 'documents', labelAr: 'مراجعة المستندات', Icon: FileCheck2 },
+  { key: 'testimonials', labelAr: 'آراء العملاء', Icon: MessageSquareQuote },
   { key: 'roles', labelAr: 'الأدوار والصلاحيات', Icon: ShieldCheck },
   { key: 'integrations', labelAr: 'حالة الربط الخلفي', Icon: Database },
 ];
