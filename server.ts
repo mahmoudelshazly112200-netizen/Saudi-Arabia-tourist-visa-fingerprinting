@@ -23,7 +23,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number.parseInt(process.env.PORT || '3000', 10) || 3000;
-const PRICE_PER_PERSON_EGP = 7900;
+const PRICE_PER_PERSON_EGP = 9500;
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
 const AUTHORIZED_SUPER_ADMIN_EMAIL = 'nashkatourism@gmail.com';
 const GOOGLE_SECURETOKEN_JWK_URL =
@@ -143,17 +143,25 @@ async function getGoogleSecureTokenJwks(forceRefresh = false): Promise<GoogleJwk
     return cachedJwks.keys;
   }
 
-  const response = await fetch(GOOGLE_SECURETOKEN_JWK_URL);
-  if (!response.ok) {
-    throw new Error('Unable to fetch Google SecureToken public keys');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch(GOOGLE_SECURETOKEN_JWK_URL, {
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error('Unable to fetch Google SecureToken public keys');
+    }
+    const body = (await response.json()) as { keys?: GoogleJwkKey[] };
+    const keys = Array.isArray(body.keys) ? body.keys : [];
+    cachedJwks = {
+      keys,
+      expiresAtMs: Date.now() + 60 * 60 * 1000,
+    };
+    return keys;
+  } finally {
+    clearTimeout(timer);
   }
-  const body = (await response.json()) as { keys?: GoogleJwkKey[] };
-  const keys = Array.isArray(body.keys) ? body.keys : [];
-  cachedJwks = {
-    keys,
-    expiresAtMs: Date.now() + 60 * 60 * 1000,
-  };
-  return keys;
 }
 
 async function lookupStaffDirectoryRoleFromFirestore(
@@ -664,6 +672,13 @@ function cleanupUploadedFiles(filesDict: Record<string, Express.Multer.File[]> |
   }
 }
 
+function timingSafeEqualStrings(candidate: string, expected: string): boolean {
+  if (!candidate || !expected) return false;
+  const candidateDigest = crypto.createHash('sha256').update(candidate, 'utf8').digest();
+  const expectedDigest = crypto.createHash('sha256').update(expected, 'utf8').digest();
+  return crypto.timingSafeEqual(candidateDigest, expectedDigest);
+}
+
 function requireAdminPermission(permission?: AdminPermissionKey | AdminPermissionKey[]) {
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     const authHeader = String(req.headers.authorization || '');
@@ -673,8 +688,8 @@ function requireAdminPermission(permission?: AdminPermissionKey | AdminPermissio
 
     if (
       configuredStaticToken &&
-      ((bearerToken && bearerToken === configuredStaticToken) ||
-        (headerToken && headerToken === configuredStaticToken))
+      (timingSafeEqualStrings(bearerToken, configuredStaticToken) ||
+        timingSafeEqualStrings(headerToken, configuredStaticToken))
     ) {
       (req as AdminRequest).adminSession = {
         uid: 'static_admin',
@@ -905,6 +920,9 @@ async function startServer(): Promise<void> {
         'Allow: /',
         'Allow: /apply',
         'Allow: /faq',
+        'Allow: /contact',
+        'Allow: /saudi-electronic-tourist-visa',
+        'Allow: /umrah-visa',
         'Disallow: /admin',
         'Disallow: /track',
         'Disallow: /api/',
@@ -920,7 +938,10 @@ async function startServer(): Promise<void> {
     const publicRoutes = [
       { path: '/', changefreq: 'weekly', priority: '1.0' },
       { path: '/apply', changefreq: 'weekly', priority: '0.9' },
+      { path: '/saudi-electronic-tourist-visa', changefreq: 'weekly', priority: '0.85' },
+      { path: '/umrah-visa', changefreq: 'weekly', priority: '0.85' },
       { path: '/faq', changefreq: 'weekly', priority: '0.8' },
+      { path: '/contact', changefreq: 'monthly', priority: '0.7' },
     ];
     const urlEntries = publicRoutes
       .map(
@@ -942,8 +963,11 @@ async function startServer(): Promise<void> {
 
   const submitRateLimit = createRateLimiter(20, 15 * 60 * 1000);
   const leadsRateLimit = createRateLimiter(30, 15 * 60 * 1000);
-  const trackRateLimit = createRateLimiter(60, 15 * 60 * 1000);
+  const trackRateLimit = createRateLimiter(25, 15 * 60 * 1000);
   const eventsRateLimit = createRateLimiter(120, 15 * 60 * 1000);
+  const adminRateLimit = createRateLimiter(120, 15 * 60 * 1000);
+
+  app.use('/api/admin', adminRateLimit);
 
   app.get('/api/health', async (req, res) => {
     const deepCheck = req.query.deep === '1';
@@ -1391,7 +1415,10 @@ async function startServer(): Promise<void> {
     const match = records.find((item) => {
       if (item.referenceId.toUpperCase() !== referenceId) return false;
       const storedDigits = normalizeDigits(item.phoneNumber);
-      return storedDigits === phone || storedDigits.endsWith(phone.slice(-9));
+      return (
+        storedDigits === phone ||
+        (phone.length >= 9 && storedDigits.length >= 9 && storedDigits.slice(-9) === phone.slice(-9))
+      );
     });
 
     if (!match) {
@@ -1663,7 +1690,12 @@ async function startServer(): Promise<void> {
       res.status(400).end();
       return;
     }
-    const fullPath = path.join(UPLOADS_DIR, safeName);
+    const uploadsRoot = path.resolve(UPLOADS_DIR);
+    const fullPath = path.resolve(uploadsRoot, safeName);
+    if (!fullPath.startsWith(uploadsRoot + path.sep)) {
+      res.status(400).end();
+      return;
+    }
     if (!fs.existsSync(fullPath)) {
       res.status(404).end();
       return;
@@ -1672,6 +1704,7 @@ async function startServer(): Promise<void> {
       'Content-Security-Policy',
       "default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; sandbox"
     );
+    res.setHeader('Content-Disposition', 'inline');
     res.setHeader('Cache-Control', 'private, no-store');
     res.sendFile(fullPath);
   });
@@ -1683,12 +1716,22 @@ async function startServer(): Promise<void> {
     });
   });
 
-  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+  app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
     if (err && typeof err === 'object' && 'type' in err && err.type === 'entity.parse.failed') {
       res.status(400).json({
         ok: false,
         error: 'صيغة البيانات المرسلة غير صالحة.',
       });
+      return;
+    }
+    if (req.path.startsWith('/api/')) {
+      console.error('[API Error]', err instanceof Error ? err.message : 'Unexpected server error');
+      if (!res.headersSent) {
+        res.status(500).json({
+          ok: false,
+          error: 'حدث خطأ غير متوقع أثناء معالجة الطلب. يرجى المحاولة مرة أخرى.',
+        });
+      }
       return;
     }
     next(err);

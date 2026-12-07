@@ -29,27 +29,27 @@ interface NashkaIconProps {
 
 const ICON_SIZE_CLASSES: Record<NashkaIconSize, string> = {
   sm: 'w-4 h-4',
-  md: 'w-[18px] h-[18px]',
+  md: 'w-[var(--icon-size-sm)] h-[var(--icon-size-sm)]',
   lg: 'w-[22px] h-[22px]',
-  compact: 'w-[18px] h-[18px] sm:w-5 sm:h-5',
-  standard: 'w-5 h-5 sm:w-[22px] sm:h-[22px] lg:w-6 lg:h-6',
+  compact: 'w-[var(--icon-size-sm)] h-[var(--icon-size-sm)] sm:w-[var(--icon-size-md)] sm:h-[var(--icon-size-md)]',
+  standard: 'w-[var(--icon-size-md)] h-[var(--icon-size-md)] sm:w-[22px] sm:h-[22px] lg:w-[var(--icon-size-lg)] lg:h-[var(--icon-size-lg)]',
   detailed: 'w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10',
 };
 
 const ICON_TONE_CLASSES: Record<NashkaIconTone, string> = {
-  primary: 'text-[#2E2F7F]',
-  gold: 'text-[#C9A13B]',
-  white: 'text-[#FFFFFF]',
-  muted: 'text-[#4B5565]',
-  black: 'text-[#161616]',
-  destructive: 'text-[#DC3545]',
+  primary: 'text-[var(--color-primary)]',
+  gold: 'text-[var(--color-gold)]',
+  white: 'text-[var(--color-white)]',
+  muted: 'text-[var(--color-text-muted)]',
+  black: 'text-[var(--color-text-primary)]',
+  destructive: 'text-[var(--color-error-text)]',
   inherit: 'text-current',
 };
 
 /**
  * NashkaIcon
- * Unified Lucide outline icon wrapper enforcing consistent sizes (16/18/22px),
- * uniform stroke weight (1.75-2px), brand palette tones, and accessibility attributes.
+ * Unified Lucide outline icon wrapper enforcing consistent sizes,
+ * uniform stroke weight, brand palette tokens, and accessibility attributes.
  */
 export function NashkaIcon({
   icon: IconComponent,
@@ -87,14 +87,14 @@ interface NashkaIconBoxProps {
 
 const BOX_SIZE_CLASSES: Record<NashkaIconBoxSize, string> = {
   sm: 'w-9 h-9',
-  md: 'w-10 h-10',
-  lg: 'w-11 h-11',
+  md: 'w-[var(--icon-box-sm)] h-[var(--icon-box-sm)]',
+  lg: 'w-[var(--icon-box-md)] h-[var(--icon-box-md)]',
 };
 
 const BOX_TONE_CLASSES: Record<NashkaIconBoxTone, string> = {
-  soft: 'bg-[#F7F8FB] border-[#DFE5EC]',
-  gold: 'bg-[#FBF7EC] border-[#E8D6A4]',
-  primary: 'bg-[#2E2F7F] border-[#2E2F7F]',
+  soft: 'bg-[var(--comp-icon-box-bg)] border-[var(--color-border-hairline)]',
+  gold: 'bg-[var(--comp-icon-box-gold-bg)] border-[var(--comp-icon-box-gold-border)]',
+  primary: 'bg-[var(--color-primary)] border-[var(--color-primary)]',
 };
 
 const DEFAULT_BOX_ICON_SIZE: Record<NashkaIconBoxSize, NashkaIconSize> = {
@@ -105,7 +105,7 @@ const DEFAULT_BOX_ICON_SIZE: Record<NashkaIconBoxSize, NashkaIconSize> = {
 
 /**
  * NashkaIconBox
- * Unified 36-44px rounded icon container (10px radius) with soft background & subtle border.
+ * Unified icon container bound to Component Tokens (--comp-icon-box-*).
  */
 export function NashkaIconBox({
   icon,
@@ -121,7 +121,7 @@ export function NashkaIconBox({
 
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-[10px] border shrink-0 select-none ${BOX_SIZE_CLASSES[size]} ${BOX_TONE_CLASSES[tone]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-[var(--comp-icon-box-radius)] border shrink-0 select-none ${BOX_SIZE_CLASSES[size]} ${BOX_TONE_CLASSES[tone]} ${className}`}
       aria-hidden={label ? undefined : 'true'}
     >
       <NashkaIcon

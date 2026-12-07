@@ -3,6 +3,7 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  limit,
   onSnapshot,
   query,
   serverTimestamp,
@@ -407,10 +408,18 @@ export async function submitVisaApplication(
       payload.append('attribution', JSON.stringify(consentedAttribution));
     }
 
-    const response = await fetch('/api/applications', {
-      method: 'POST',
-      body: payload,
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
+    let response: Response;
+    try {
+      response = await fetch('/api/applications', {
+        method: 'POST',
+        body: payload,
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
 
     const rawText = await response.text();
     let result: {
@@ -540,13 +549,16 @@ export async function submitVisaApplication(
         'تم استلام طلب التأشيرة السياحية ورفع المستندات وحفظها بنجاح في قاعدة البيانات السحابية للمنصة. احتفظ برقم الطلب المرجعي التالي لمتابعة حالة طلبك',
     };
   } catch (err) {
+    const isTimeout = err instanceof Error && err.name === 'AbortError';
     const isCloudSyncError =
       err instanceof Error && err.message.includes('"operationType":"create"');
     return {
       status: SubmissionOutcomeStatus.ERROR,
       calculatedTotalEgp: totalEgp,
       timestamp: new Date().toISOString(),
-      message: isCloudSyncError
+      message: isTimeout
+        ? 'استغرق رفع المستندات وقتاً أطول من المعتاد. تم الحفاظ على كافة البيانات التي أدخلتها، يرجى التحقق من الاتصال والمحاولة مرة أخرى'
+        : isCloudSyncError
         ? 'تعذر إتمام حفظ الطلب في قاعدة البيانات السحابية حالياً. تم الحفاظ على كافة البيانات التي أدخلتها لتتمكن من المحاولة مرة أخرى دون فقدانها'
         : 'تعذر الاتصال بخادم استلام الطلبات. تم الحفاظ على كافة البيانات التي أدخلتها لتتمكن من المحاولة مرة أخرى دون فقدانها',
     };
@@ -631,25 +643,47 @@ export async function queryApplicationTracking(
       referenceId: cleanRef,
       phone: phoneNumber.trim(),
     });
-    const response = await fetch(`/api/applications/track?${params.toString()}`);
-    const data = (await response.json()) as {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    let response: Response;
+    try {
+      response = await fetch(`/api/applications/track?${params.toString()}`, {
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    const rawText = await response.text();
+    let data: {
       ok?: boolean;
       tracking?: TrackingResultData;
       error?: string;
-    };
+    } = {};
+    try {
+      data = rawText ? (JSON.parse(rawText) as typeof data) : {};
+    } catch {
+      data = {};
+    }
 
     if (!response.ok || !data.ok || !data.tracking) {
       return {
         ok: false,
-        error: data.error || 'لم يتم العثور على طلب مطابق لرقم المرجع ورقم الهاتف المدخلين',
+        error:
+          response.status === 429
+            ? 'تم تجاوز عدد محاولات البحث المسموح بها مؤقتاً، يرجى الانتظار قليلاً ثم المحاولة مرة أخرى'
+            : data.error || 'لم يتم العثور على طلب مطابق لرقم المرجع ورقم الهاتف المدخلين',
       };
     }
 
     return { ok: true, tracking: data.tracking };
-  } catch {
+  } catch (err) {
+    const isTimeout = err instanceof Error && err.name === 'AbortError';
     return {
       ok: false,
-      error: 'تعذر الاتصال بخدمة متابعة الطلبات حالياً، يرجى المحاولة مرة أخرى',
+      error: isTimeout
+        ? 'استغرق الاستعلام عن حالة الطلب وقتاً أطول من المعتاد، يرجى المحاولة مرة أخرى'
+        : 'تعذر الاتصال بخدمة متابعة الطلبات حالياً، يرجى المحاولة مرة أخرى',
     };
   }
 }
@@ -660,7 +694,8 @@ export function subscribeToAdminApplications(
 ): Unsubscribe {
   const appsQuery = query(
     collection(db, 'applications'),
-    where('adminOwnerEmail', '==', BOOTSTRAPPED_SUPER_ADMIN_EMAIL)
+    where('adminOwnerEmail', '==', BOOTSTRAPPED_SUPER_ADMIN_EMAIL),
+    limit(250)
   );
 
   return onSnapshot(
@@ -1032,7 +1067,8 @@ export function subscribeToStaffDirectory(
 ): Unsubscribe {
   const staffQuery = query(
     collection(db, 'staffDirectory'),
-    where('ownerAdminEmail', '==', BOOTSTRAPPED_SUPER_ADMIN_EMAIL)
+    where('ownerAdminEmail', '==', BOOTSTRAPPED_SUPER_ADMIN_EMAIL),
+    limit(100)
   );
 
   return onSnapshot(

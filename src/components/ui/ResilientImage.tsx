@@ -16,7 +16,7 @@ export function ResilientImage({
   alt,
   fallbackLabel,
   className = 'w-full h-full object-cover',
-  containerClassName = 'relative overflow-hidden bg-[#F4F8FC]',
+  containerClassName = 'relative overflow-hidden bg-[var(--img-surface-placeholder)]',
   loading = 'eager',
 }: ResilientImageProps) {
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -39,7 +39,7 @@ export function ResilientImage({
           {!isLoaded && (
             <div
               aria-hidden="true"
-              className="nashka-img-shimmer absolute inset-0 z-0 pointer-events-none"
+              className="nashka-img-shimmer absolute inset-0 z-[var(--z-base)] pointer-events-none"
             />
           )}
           <img
@@ -61,10 +61,10 @@ export function ResilientImage({
         <div
           role="img"
           aria-label={alt}
-          className="w-full h-full min-h-[160px] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#161A8D] to-[#10145F] text-white"
+          className="w-full h-full min-h-[160px] flex flex-col items-center justify-center p-[var(--space-6)] text-center bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-dark)] text-[var(--color-white)]"
         >
           <NashkaIcon icon={Compass} size="lg" tone="gold" className="mb-2.5" />
-          <span className="text-sm font-semibold text-[#C5E5FF]">
+          <span className="text-sm font-semibold text-[var(--color-secondary)] leading-[var(--line-height-short)]">
             {fallbackLabel || alt}
           </span>
         </div>

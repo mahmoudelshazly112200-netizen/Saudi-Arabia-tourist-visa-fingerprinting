@@ -215,6 +215,9 @@ export async function dispatchMetaCapiEvent(input: CapiDispatchInput): Promise<{
 
   const body = buildMetaCapiRequestBody(input, config, Math.floor(nowMs / 1000));
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -223,6 +226,7 @@ export async function dispatchMetaCapiEvent(input: CapiDispatchInput): Promise<{
         Authorization: `Bearer ${config.accessToken}`,
       },
       body: JSON.stringify(body),
+      signal: controller.signal,
     });
 
     const data = (await response.json()) as {
@@ -244,12 +248,15 @@ export async function dispatchMetaCapiEvent(input: CapiDispatchInput): Promise<{
       eventsReceived: data.events_received ?? 1,
     };
   } catch (err) {
-    const msg = (err instanceof Error ? err.message : 'Network error').replace(
+    const isTimeout = err instanceof Error && err.name === 'AbortError';
+    const msg = (isTimeout ? 'Request timeout (5000ms)' : err instanceof Error ? err.message : 'Network error').replace(
       config.accessToken,
       '[REDACTED]'
     );
     console.error(`[Meta CAPI] Event dispatch failed (${input.eventName}): ${msg}`);
-    return { sent: false, skippedReason: 'network_error' };
+    return { sent: false, skippedReason: isTimeout ? 'timeout' : 'network_error' };
+  } finally {
+    clearTimeout(timeout);
   }
 }
 

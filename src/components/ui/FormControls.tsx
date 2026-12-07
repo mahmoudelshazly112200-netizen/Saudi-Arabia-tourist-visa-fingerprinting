@@ -38,9 +38,16 @@ export function TextField({
 
   return (
     <div className="w-full">
-      <label htmlFor={id} className="block font-cairo text-[13.5px] sm:text-[14.5px] font-bold text-[#161616] mb-1.5">
+      <label
+        htmlFor={id}
+        className="block type-label text-[var(--color-text-primary)] mb-[var(--form-label-gap)]"
+      >
         {label}
-        {requiredMark && <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>}
+        {requiredMark && (
+          <span className="text-[var(--color-error-text)] mr-[var(--space-1)]" aria-hidden="true">
+            *
+          </span>
+        )}
       </label>
       <input
         id={id}
@@ -48,10 +55,12 @@ export function TextField({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : hint ? hintId : undefined}
         className={[
-          'w-full min-h-[48px] h-[48px] sm:h-[50px] px-3.5 sm:px-4 py-0 rounded-[10px] border bg-[#FFFFFF] text-[16px] md:text-[15px] text-[#161616] placeholder:text-[#647084]/80',
-          'transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#2E2F7F]/18 focus:border-[#2E2F7F]',
-          error ? 'border-[#DC3545] bg-[#FEF2F2]/50' : 'border-[#DFE5EC] hover:border-[#2E2F7F]/45',
-          inputDir === 'ltr' ? 'text-right font-en tabular-nums' : '',
+          'w-full min-h-[var(--comp-input-min-h)] h-[var(--comp-input-min-h)] px-[var(--comp-input-px)] py-0 rounded-[var(--comp-input-radius)] border bg-[var(--comp-input-bg)] type-input text-[var(--comp-input-text)] placeholder:text-[var(--comp-input-placeholder)]',
+          'transition-colors duration-[var(--motion-duration-fast)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/18 focus:border-[var(--comp-input-border-focus)]',
+          error
+            ? 'border-[var(--comp-input-border-error)] bg-[var(--color-error-bg)]/50'
+            : 'border-[var(--comp-input-border)] hover:border-[var(--color-primary)]/45',
+          inputDir === 'ltr' ? 'text-right font-nums tabular-nums' : '',
           className,
         ]
           .filter(Boolean)
@@ -59,12 +68,99 @@ export function TextField({
         {...rest}
       />
       {hint && !error && (
-        <p id={hintId} className="mt-1.5 text-[12px] sm:text-[13px] leading-snug text-[#4B5565]">
+        <p
+          id={hintId}
+          className="mt-[var(--form-error-gap)] type-helper text-[color:var(--color-text-secondary)]"
+        >
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#DC3545]">
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-[var(--form-error-gap)] flex items-center gap-[var(--space-2)] type-error"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+interface SelectFieldProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'id'> {
+  label: string;
+  options: ReadonlyArray<{ value: string; label: string }>;
+  hint?: React.ReactNode;
+  error?: string;
+  requiredMark?: boolean;
+}
+
+export function SelectField({
+  label,
+  options,
+  hint,
+  error,
+  requiredMark = false,
+  className = '',
+  id: providedId,
+  ...rest
+}: SelectFieldProps & { id?: string }) {
+  const generatedId = useId();
+  const id = providedId || generatedId;
+  const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
+
+  return (
+    <div className="w-full">
+      <label
+        htmlFor={id}
+        className="block type-label text-[var(--color-text-primary)] mb-[var(--form-label-gap)]"
+      >
+        {label}
+        {requiredMark && (
+          <span className="text-[var(--color-error-text)] mr-[var(--space-1)]" aria-hidden="true">
+            *
+          </span>
+        )}
+      </label>
+      <select
+        id={id}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : hint ? hintId : undefined}
+        className={[
+          'w-full min-h-[var(--comp-input-min-h)] h-[var(--comp-input-min-h)] px-[var(--comp-input-px)] py-0 rounded-[var(--comp-input-radius)] border bg-[var(--comp-input-bg)] type-input text-[var(--comp-input-text)]',
+          'transition-colors duration-[var(--motion-duration-fast)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/18 focus:border-[var(--comp-input-border-focus)]',
+          error
+            ? 'border-[var(--comp-input-border-error)] bg-[var(--color-error-bg)]/50'
+            : 'border-[var(--comp-input-border)] hover:border-[var(--color-primary)]/45',
+          className,
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        {...rest}
+      >
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
+      {hint && !error && (
+        <p
+          id={hintId}
+          className="mt-[var(--form-error-gap)] type-helper text-[color:var(--color-text-secondary)]"
+        >
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-[var(--form-error-gap)] flex items-center gap-[var(--space-2)] type-error"
+        >
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </p>
@@ -91,31 +187,49 @@ export function TextAreaField({
 }: TextAreaFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
 
   return (
     <div className="w-full">
-      <label htmlFor={id} className="block font-cairo text-[13.5px] sm:text-[14.5px] font-bold text-[#161616] mb-1.5">
+      <label
+        htmlFor={id}
+        className="block type-label text-[var(--color-text-primary)] mb-[var(--form-label-gap)]"
+      >
         {label}
-        {requiredMark && <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>}
+        {requiredMark && (
+          <span className="text-[var(--color-error-text)] mr-[var(--space-1)]" aria-hidden="true">
+            *
+          </span>
+        )}
       </label>
       <textarea
         id={id}
         rows={rows}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : undefined}
+        aria-describedby={error ? errorId : hint ? hintId : undefined}
         className={[
-          'w-full px-3.5 sm:px-4 py-3 rounded-[10px] border bg-[#FFFFFF] text-[16px] md:text-[15px] text-[#161616] placeholder:text-[#647084]/80',
-          'transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#2E2F7F]/18 focus:border-[#2E2F7F]',
-          error ? 'border-[#DC3545] bg-[#FEF2F2]/50' : 'border-[#DFE5EC] hover:border-[#2E2F7F]/45',
+          'w-full px-[var(--comp-input-px)] py-[var(--space-3)] rounded-[var(--comp-input-radius)] border bg-[var(--comp-input-bg)] type-input !leading-[var(--line-height-body)] text-[var(--comp-input-text)] placeholder:text-[var(--comp-input-placeholder)]',
+          'transition-colors duration-[var(--motion-duration-fast)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/18 focus:border-[var(--comp-input-border-focus)]',
+          error
+            ? 'border-[var(--comp-input-border-error)] bg-[var(--color-error-bg)]/50'
+            : 'border-[var(--comp-input-border)] hover:border-[var(--color-primary)]/45',
           className,
         ]
           .filter(Boolean)
           .join(' ')}
         {...rest}
       />
-      {hint && !error && <p className="mt-1.5 text-[12px] sm:text-[13px] text-[#4B5565]">{hint}</p>}
+      {hint && !error && (
+        <p id={hintId} className="mt-[var(--form-error-gap)] type-helper text-[color:var(--color-text-secondary)]">
+          {hint}
+        </p>
+      )}
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#DC3545]">
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-[var(--form-error-gap)] flex items-center gap-[var(--space-2)] type-error"
+        >
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </p>
@@ -142,30 +256,32 @@ export function ApplicantCounter({
 
   return (
     <div className="w-full">
-      <span className="block font-cairo text-[13.5px] sm:text-[14.5px] font-bold text-[#161616] mb-1.5">
+      <span className="block type-label text-[var(--color-text-primary)] mb-[var(--form-label-gap)]">
         عدد المتقدمين
-        <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>
+        <span className="text-[var(--color-error-text)] mr-[var(--space-1)]" aria-hidden="true">
+          *
+        </span>
       </span>
-      <div className="flex items-center justify-between gap-2 px-1 py-1 rounded-[10px] border border-[#DFE5EC] bg-[#FFFFFF] h-[52px] sm:h-[54px]">
+      <div className="flex items-center justify-between gap-[var(--space-2)] px-[var(--space-1)] py-[var(--space-1)] rounded-[var(--comp-input-radius)] border border-[var(--comp-input-border)] bg-[var(--comp-input-bg)] min-h-[var(--comp-input-min-h)]">
         <button
           type="button"
           onClick={onIncrement}
           disabled={!canIncrement}
           aria-label="زيادة عدد المتقدمين"
-          className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[8px] bg-[#EEF1FA] text-[#2E2F7F] hover:bg-[#DCE3F5] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
+          className="w-11 h-11 min-w-[var(--btn-h-sm)] min-h-[var(--btn-h-sm)] rounded-[var(--radius-sm)] bg-[var(--color-sky-surface)] text-[var(--color-primary)] hover:bg-[var(--color-secondary)] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
         >
           <NashkaIcon icon={Plus} size="md" tone="primary" />
         </button>
 
-        <div className="flex items-baseline justify-center gap-1.5 text-center px-2">
+        <div className="flex items-baseline justify-center gap-[var(--space-2)] text-center px-[var(--space-2)]">
           <span
             data-testid="applicants-count-value"
             dir="ltr"
-            className="inline-block [unicode-bidi:isolate] text-lg font-extrabold text-[#2E2F7F] font-en tabular-nums leading-none"
+            className="inline-block type-numeral text-lg text-[var(--color-primary)]"
           >
             {value}
           </span>
-          <span className="text-[13px] sm:text-[14px] text-[#4B5565] font-semibold leading-none">
+          <span className="type-desc !font-semibold text-[var(--color-text-secondary)]">
             {formatApplicantsLabel(value)}
           </span>
         </div>
@@ -175,13 +291,16 @@ export function ApplicantCounter({
           onClick={onDecrement}
           disabled={!canDecrement}
           aria-label="تقليل عدد المتقدمين"
-          className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[8px] bg-[#F7F8FB] text-[#161616] hover:bg-[#DFE5EC] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
+          className="w-11 h-11 min-w-[var(--btn-h-sm)] min-h-[var(--btn-h-sm)] rounded-[var(--radius-sm)] bg-[var(--comp-input-bg-subtle)] text-[var(--color-text-primary)] hover:bg-[var(--color-border-hairline)] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
         >
           <NashkaIcon icon={Minus} size="md" tone="black" />
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#DC3545]">
+        <p
+          role="alert"
+          className="mt-[var(--form-error-gap)] flex items-center gap-[var(--space-2)] type-error"
+        >
           <NashkaIcon icon={AlertCircle} size="sm" tone="destructive" />
           <span>{error}</span>
         </p>
@@ -225,13 +344,20 @@ export function FileUploadField({
   };
 
   return (
-    <div className="w-full h-full flex flex-col rounded-[14px] border border-[#DFE5EC] bg-[#F7F8FB] p-3.5 sm:p-5">
-      <div className="md:min-h-[72px] mb-3 sm:mb-3.5">
-        <label htmlFor={inputId} className="block font-cairo text-[14.5px] sm:text-[15.5px] font-bold text-[#161616] mb-1">
+    <div className="w-full h-full flex flex-col rounded-[var(--comp-card-radius)] border border-[var(--comp-card-border)] bg-[var(--comp-card-subtle-bg)] p-[var(--comp-card-padding)] gap-[var(--card-content-gap)]">
+      <div>
+        <label
+          htmlFor={inputId}
+          className="block type-label text-[var(--color-text-primary)] mb-[var(--card-title-desc-gap)]"
+        >
           {label}
-          <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>
+          <span className="text-[var(--color-error-text)] mr-[var(--space-1)]" aria-hidden="true">
+            *
+          </span>
         </label>
-        <p className="text-[12.5px] sm:text-[13.5px] text-[#4B5565] leading-relaxed">{description}</p>
+        <p className="m-0 type-desc text-[var(--color-text-secondary)]">
+          {description}
+        </p>
       </div>
 
       <input
@@ -249,30 +375,30 @@ export function FileUploadField({
           type="button"
           onClick={triggerFilePicker}
           className={[
-            'w-full flex-1 min-h-[112px] sm:min-h-[124px] p-4 rounded-[12px] border-[1.5px] border-dashed flex flex-col items-center justify-center text-center transition-colors cursor-pointer bg-[#FFFFFF]',
+            'w-full flex-1 min-h-[112px] sm:min-h-[124px] p-[var(--form-upload-padding)] rounded-[var(--comp-input-radius)] border-[1.5px] border-dashed flex flex-col items-center justify-center gap-[var(--space-3)] text-center transition-colors cursor-pointer bg-[var(--comp-input-bg)]',
             error
-              ? 'border-[#DC3545] bg-[#FEF2F2]/50 hover:bg-[#FEF2F2]/80'
-              : 'border-[#2E2F7F]/25 hover:border-[#2E2F7F] hover:bg-[#F2F3FA]/60',
+              ? 'border-[var(--comp-input-border-error)] bg-[var(--color-error-bg)]/50 hover:bg-[var(--color-error-bg)]/80'
+              : 'border-[var(--color-primary)]/25 hover:border-[var(--color-primary)] hover:bg-[var(--royal-50)]/60',
           ].join(' ')}
         >
-          <div className="w-11 h-11 rounded-[10px] bg-[#F2F3FA] border border-[#DCE3F5] flex items-center justify-center text-[#2E2F7F] mb-2.5">
+          <div className="w-11 h-11 rounded-[var(--comp-input-radius)] bg-[var(--royal-50)] border border-[var(--color-secondary)] flex items-center justify-center text-[var(--color-primary)]">
             <NashkaIcon icon={Upload} size="md" tone="primary" />
           </div>
-          <span className="text-[13.5px] sm:text-[14.5px] font-bold text-[#2E2F7F] text-center leading-snug">
+          <span className="type-label text-[var(--color-primary)] text-center">
             اضغط لاختيار الملف من الجهاز
           </span>
         </button>
       ) : (
-        <div className="flex-1 p-3.5 sm:p-4 rounded-[12px] border border-[#C6CBEB] bg-[#FFFFFF] flex flex-col justify-between gap-3.5">
-          <div className="flex items-center gap-3 min-w-0 w-full">
+        <div className="flex-1 p-[var(--comp-card-padding)] rounded-[var(--comp-input-radius)] border border-[var(--royal-200)] bg-[var(--comp-input-bg)] flex flex-col justify-between gap-[var(--card-content-gap)]">
+          <div className="flex items-center gap-[var(--space-3)] min-w-0 w-full">
             {document.previewUrl ? (
               <img
                 src={document.previewUrl}
                 alt={`معاينة ${label}`}
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-[8px] object-cover border border-[#DFE5EC] shrink-0 bg-[#FFFFFF]"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-[var(--radius-sm)] object-cover border border-[var(--comp-input-border)] shrink-0 bg-[var(--comp-input-bg)]"
               />
             ) : (
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[8px] bg-[#F2F3FA] border border-[#DCE3F5] flex items-center justify-center text-[#2E2F7F] shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[var(--radius-sm)] bg-[var(--royal-50)] border border-[var(--color-secondary)] flex items-center justify-center text-[var(--color-primary)] shrink-0">
                 {document.mimeType === 'application/pdf' ? (
                   <NashkaIcon icon={FileText} size="lg" tone="primary" />
                 ) : (
@@ -281,16 +407,19 @@ export function FileUploadField({
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-[13.5px] font-bold text-[#161616] truncate font-en text-right" dir="ltr">
+              <p
+                className="m-0 type-label text-[var(--color-text-primary)] truncate font-nums [unicode-bidi:isolate] text-right"
+                dir="ltr"
+              >
                 {document.fileName}
               </p>
-              <p className="text-[12px] text-[#15803D] font-semibold mt-0.5 tabular-nums">
+              <p className="m-0 type-caption text-[var(--color-success-text)] !font-semibold mt-[var(--space-1)] tabular-nums">
                 {formatFileSize(document.fileSize)} · جاهز للإرسال
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 w-full">
+          <div className="flex items-center gap-[var(--space-3)] w-full">
             <Button
               type="button"
               variant="secondary"
@@ -318,7 +447,10 @@ export function FileUploadField({
       )}
 
       {error && (
-        <p role="alert" className="mt-2.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#DC3545]">
+        <p
+          role="alert"
+          className="mt-[var(--form-error-gap)] flex items-center gap-[var(--space-2)] type-error"
+        >
           <NashkaIcon icon={AlertCircle} size="sm" tone="destructive" />
           <span>{error}</span>
         </p>

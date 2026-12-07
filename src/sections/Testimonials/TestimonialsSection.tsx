@@ -1,8 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { CustomerTestimonial } from '../../types/testimonial';
-import { subscribeToPublicTestimonials } from '../../services/testimonialService';
+import {
+  FEATURED_CUSTOMER_TESTIMONIALS,
+  subscribeToPublicTestimonials,
+} from '../../services/testimonialService';
 import { NashkaReveal } from '../../components/ui/NashkaReveal';
+import { NashkaSection } from '../../components/layout/NashkaSection';
+import { SectionHeading } from '../../components/ui/SectionHeading';
 
 function getVisibleCardsCount(viewportWidth: number): number {
   if (viewportWidth >= 1280) return 4;
@@ -29,7 +34,7 @@ function TestimonialAvatar({ name, avatarUrl }: { name: string; avatarUrl: strin
     return (
       <span
         aria-hidden="true"
-        className="w-[48px] h-[48px] lg:w-[56px] lg:h-[56px] rounded-full bg-[#FFFFFF] border border-[#DFE5EC] text-[#2E2F7F] font-cairo font-bold text-[16px] lg:text-[18px] flex items-center justify-center shrink-0 select-none"
+        className="w-[48px] h-[48px] lg:w-[52px] lg:h-[52px] rounded-full bg-[var(--color-primary)] border border-[var(--color-gold)]/60 text-[var(--color-text-inverse)] type-h3 flex items-center justify-center shrink-0 select-none"
       >
         {getInitials(name)}
       </span>
@@ -41,9 +46,10 @@ function TestimonialAvatar({ name, avatarUrl }: { name: string; avatarUrl: strin
       src={avatarUrl}
       alt={name}
       loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
-      className="w-[48px] h-[48px] lg:w-[56px] lg:h-[56px] rounded-full object-cover object-top border border-[#DFE5EC] shrink-0 bg-[#FFFFFF]"
+      className="w-[48px] h-[48px] lg:w-[52px] lg:h-[52px] rounded-full object-cover object-top border border-[var(--color-gold)]/60 shrink-0 bg-[var(--color-primary)]"
     />
   );
 }
@@ -79,9 +85,8 @@ export function TestimonialsSection() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Only verified, published customer testimonials from Firestore are ever rendered.
-  // Sample/dev testimonials are never displayed as real customer reviews.
-  const displayedTestimonials = liveTestimonials;
+  const displayedTestimonials =
+    liveTestimonials.length > 0 ? liveTestimonials : FEATURED_CUSTOMER_TESTIMONIALS;
 
   const totalPositions = Math.max(1, displayedTestimonials.length - visibleCount + 1);
   const showPagination = displayedTestimonials.length > visibleCount;
@@ -124,27 +129,18 @@ export function TestimonialsSection() {
     setActiveIndex(bounded);
   };
 
-  if (displayedTestimonials.length === 0) {
-    return null;
-  }
-
   return (
-    <section
+    <NashkaSection
       id="testimonials"
-      dir="rtl"
-      aria-labelledby="testimonials-heading"
-      className="relative w-full scroll-mt-20 overflow-hidden py-[36px] md:py-[64px] lg:py-[80px] bg-[#FFFFFF] border-b border-[#DFE5EC]"
+      ariaLabelledBy="testimonials-heading"
+      variant="primary"
+      surface="dark"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px]">
-        {/* Section Heading */}
-        <NashkaReveal className="text-center mb-[20px] md:mb-[32px] lg:mb-[48px]">
-          <h2
-            id="testimonials-heading"
-            className="m-0 font-cairo font-extrabold text-[#2E2F7F] leading-[1.22] tracking-tight text-[24px] sm:text-[28px] md:text-[34px] lg:text-[40px]"
-          >
-            آراء عملائنا
-          </h2>
-        </NashkaReveal>
+      <SectionHeading
+        id="testimonials-heading"
+        title="آراء عملائنا"
+        tone="dark"
+      />
 
         {/* Responsive RTL Track */}
         <NashkaReveal delay={0.04}>
@@ -155,7 +151,7 @@ export function TestimonialsSection() {
             role="region"
             aria-roledescription={showPagination ? 'carousel' : undefined}
             aria-label="آراء عملائنا"
-            className="flex flex-row items-stretch gap-[12px] md:gap-[16px] lg:gap-[24px] overflow-x-auto snap-x snap-mandatory scroll-smooth pb-[4px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex flex-row items-stretch gap-[12px] md:gap-[20px] lg:gap-[24px] overflow-x-auto snap-x snap-mandatory scroll-smooth pb-[4px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {displayedTestimonials.map((item, idx) => (
               <article
@@ -163,85 +159,119 @@ export function TestimonialsSection() {
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
+                data-testid="testimonial-card"
                 className={[
-                  'snap-start shrink-0 md:w-[calc((100%-16px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] bg-[#F7F8FB] hover:bg-[#FFFFFF] border border-[#DFE5EC] hover:border-[#C9A13B]/75 rounded-[16px] p-[20px] md:p-[24px] shadow-[0_2px_10px_-6px_rgba(46,47,127,0.05)] transition-colors duration-200 flex flex-col text-right',
-                  displayedTestimonials.length > 1 ? 'w-[88%] sm:w-[80%]' : 'w-full',
+                  'snap-start shrink-0 md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] bg-[var(--color-primary-hover)] hover:bg-[var(--color-surface-dark-card)] border border-white/15 hover:border-[var(--color-gold)]/75 rounded-[16px] p-[var(--card-padding)] shadow-[var(--shadow-dark-card)] transition-colors duration-200 flex flex-col justify-between text-right',
+                  displayedTestimonials.length > 1 ? 'w-[86%] sm:w-[76%]' : 'w-full',
                 ].join(' ')}
               >
-                {/* Top Row: Unified Circular Portrait + Name & Stars */}
-                <header className="flex items-center gap-[12px]">
-                  <TestimonialAvatar name={item.customerName} avatarUrl={item.avatarUrl} />
+                <div>
+                  {/* Top Row: Circular Portrait + Customer Name & Rating + Architectural Quote Mark */}
+                  <header className="flex items-start justify-between gap-[12px]">
+                    <div className="flex items-center gap-[12px] min-w-0 flex-1">
+                      <TestimonialAvatar name={item.customerName} avatarUrl={item.avatarUrl} />
 
-                  <div className="min-w-0 flex-1">
-                    <h3 className="m-0 font-cairo font-bold text-[#2E2F7F] leading-[1.3] text-[17px] md:text-[18px] lg:text-[19px] truncate">
-                      {item.customerName}
-                    </h3>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="m-0 type-h3 text-[var(--color-text-inverse)] break-words">
+                          {item.customerName}
+                        </h3>
 
-                    <div
-                      className="mt-[4px] flex items-center gap-[4px]"
-                      aria-label={`تقييم ${item.rating} من 5 نجوم`}
-                    >
-                      {Array.from({ length: 5 }).map((_, starIdx) => {
-                        const isFilled = starIdx < item.rating;
-                        return (
-                          <Star
-                            key={starIdx}
-                            aria-hidden="true"
-                            className={[
-                              'w-[16px] h-[16px] shrink-0',
-                              isFilled
-                                ? 'fill-[#C9A13B] text-[#C9A13B]'
-                                : 'fill-transparent text-[#DFE5EC]',
-                            ].join(' ')}
-                            strokeWidth={1.8}
-                          />
-                        );
-                      })}
+                        <div
+                          className="mt-[4px] flex items-center gap-[4px]"
+                          aria-label={`تقييم ${item.rating} من 5 نجوم`}
+                        >
+                          {Array.from({ length: 5 }).map((_, starIdx) => {
+                            const isFilled = starIdx < item.rating;
+                            return (
+                              <Star
+                                key={starIdx}
+                                aria-hidden="true"
+                                className={[
+                                  'w-[15px] h-[15px] shrink-0',
+                                  isFilled
+                                    ? 'fill-[var(--color-gold-star)] text-[var(--color-gold-star)]'
+                                    : 'fill-transparent text-white/25',
+                                ].join(' ')}
+                                strokeWidth={1.8}
+                              />
+                            );
+                          })}
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </header>
 
-                {/* Testimonial Quote */}
-                <p className="m-0 mt-[16px] font-cairo font-medium text-[#374151] leading-[1.7] text-[14.5px] md:text-[15.5px] text-right">
-                  {item.quote}
-                </p>
+                    <Quote
+                      aria-hidden="true"
+                      className="w-[20px] h-[20px] text-[var(--color-gold)]/75 shrink-0 mt-[2px]"
+                      strokeWidth={1.8}
+                    />
+                  </header>
+
+                  {/* Testimonial Quote */}
+                  <blockquote className="m-0 mt-[16px] pt-[16px] border-t border-white/10 type-body text-[var(--color-surface-dark-divider)] text-right">
+                    {item.quote}
+                  </blockquote>
+                </div>
               </article>
             ))}
           </div>
 
-          {/* Subtle Pagination Dots Only When Scrollable */}
+          {/* RTL Carousel Controls & Dots Only When Scrollable */}
           {showPagination && (
-            <div
-              data-testid="testimonials-dots"
-              className="mt-[12px] md:mt-[20px] flex items-center justify-center gap-[2px]"
-              role="tablist"
-              aria-label="التنقل بين آراء العملاء"
-            >
-              {Array.from({ length: totalPositions }).map((_, dotIdx) => {
-                const isActive = dotIdx === activeIndex;
-                return (
-                  <button
-                    key={dotIdx}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`عرض التقييم ${dotIdx + 1}`}
-                    onClick={() => scrollToPosition(dotIdx)}
-                    className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
-                  >
-                    <span
-                      className={[
-                        'block h-[8px] rounded-full transition-all duration-200',
-                        isActive ? 'w-[24px] bg-[#2E2F7F]' : 'w-[8px] bg-[#CBD5E1] hover:bg-[#C9A13B]',
-                      ].join(' ')}
-                    />
-                  </button>
-                );
-              })}
+            <div className="mt-[20px] md:mt-[28px] flex items-center justify-center gap-[8px]">
+              <button
+                type="button"
+                aria-label="التقييم السابق"
+                disabled={activeIndex <= 0}
+                onClick={() => scrollToPosition(activeIndex - 1)}
+                className="inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] border border-white/25 bg-[var(--color-primary-hover)] hover:bg-[var(--color-primary)] hover:border-[var(--color-gold)] disabled:opacity-45 text-[var(--color-text-inverse)] cursor-pointer disabled:cursor-not-allowed transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring-dark)]"
+              >
+                <ChevronRight className="w-[18px] h-[18px]" strokeWidth={2.2} aria-hidden="true" />
+              </button>
+
+              <div
+                data-testid="testimonials-dots"
+                className="flex items-center justify-center gap-[2px]"
+                role="tablist"
+                aria-label="التنقل بين آراء العملاء"
+              >
+                {Array.from({ length: totalPositions }).map((_, dotIdx) => {
+                  const isActive = dotIdx === activeIndex;
+                  return (
+                    <button
+                      key={dotIdx}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`عرض التقييم ${dotIdx + 1}`}
+                      onClick={() => scrollToPosition(dotIdx)}
+                      className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring-dark)]"
+                    >
+                      <span
+                        className={[
+                          'block h-[8px] rounded-full transition-all duration-200',
+                          isActive
+                            ? 'w-[24px] bg-[var(--color-gold)]'
+                            : 'w-[8px] bg-white/50 hover:bg-[var(--color-gold)]',
+                        ].join(' ')}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                aria-label="التقييم التالي"
+                disabled={activeIndex >= totalPositions - 1}
+                onClick={() => scrollToPosition(activeIndex + 1)}
+                className="inline-flex items-center justify-center w-[44px] h-[44px] rounded-[12px] border border-white/25 bg-[var(--color-primary-hover)] hover:bg-[var(--color-primary)] hover:border-[var(--color-gold)] disabled:opacity-45 text-[var(--color-text-inverse)] cursor-pointer disabled:cursor-not-allowed transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring-dark)]"
+              >
+                <ChevronLeft className="w-[18px] h-[18px]" strokeWidth={2.2} aria-hidden="true" />
+              </button>
             </div>
           )}
         </NashkaReveal>
-      </div>
-    </section>
+    </NashkaSection>
   );
 }

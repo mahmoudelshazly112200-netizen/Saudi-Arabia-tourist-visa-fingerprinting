@@ -99,6 +99,7 @@ export function VisaApplicationForm() {
   } = useApplicationForm();
 
   const topFeedbackRef = React.useRef<HTMLDivElement>(null);
+  const errorAlertRef = React.useRef<HTMLDivElement>(null);
   const [currentStep, setCurrentStep] = React.useState<WizardStepNumber>(1);
   const [copiedRef, setCopiedRef] = React.useState(false);
 
@@ -132,6 +133,12 @@ export function VisaApplicationForm() {
     topFeedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const focusValidationSummary = () => {
+    window.requestAnimationFrame(() => {
+      errorAlertRef.current?.focus();
+    });
+  };
+
   const handleFieldChange = <K extends keyof VisaApplicationFormData>(
     field: K,
     value: VisaApplicationFormData[K]
@@ -147,6 +154,7 @@ export function VisaApplicationForm() {
       const invalidFields = activeStepConfig.fields.filter((f) => Boolean(stepValidation[f]));
       reportFormErrors('validation', currentStep, invalidFields);
       scrollToFormTop();
+      focusValidationSummary();
       return;
     }
     if (currentStep === 1) {
@@ -246,40 +254,40 @@ export function VisaApplicationForm() {
     outcome.status === SubmissionOutcomeStatus.SUBMITTED_CONFIRMED && Boolean(confirmedRef);
 
   return (
-    <div ref={topFeedbackRef} className="space-y-4 sm:space-y-6 scroll-mt-[calc(var(--header-h)+12px)]">
+    <div ref={topFeedbackRef} className="space-y-[var(--space-4)] sm:space-y-[var(--space-6)] scroll-mt-[calc(var(--header-h)+12px)]">
       {/* Server-Confirmed Submission Receipt */}
       {isConfirmed && (
         <section
           role="status"
           aria-live="polite"
           data-testid="submission-confirmed-panel"
-          className="rounded-[16px] border-2 border-[#16A36A]/45 bg-[#FFFFFF] p-5 sm:p-8 space-y-6 shadow-[0_6px_20px_-10px_rgba(22,22,22,0.08)]"
+          className="rounded-[var(--radius-lg)] border-2 border-[var(--color-success)]/45 bg-[var(--color-surface-canvas)] p-[var(--card-padding)] space-y-[var(--space-6)] shadow-[var(--shadow-card-hover)]"
         >
-          <div className="flex items-start gap-3.5">
-            <div className="w-12 h-12 rounded-[12px] bg-[#E9F8F0] border border-[#16A36A]/30 text-[#16A36A] flex items-center justify-center shrink-0">
+          <div className="flex items-start gap-[var(--space-3)] md:gap-[var(--space-4)]">
+            <div className="w-12 h-12 rounded-[var(--radius-md)] bg-[var(--color-success-bg)] border border-[var(--color-success-border)] text-[var(--color-success-text)] flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             </div>
             <div>
-              <p className="m-0 font-cairo text-xs sm:text-sm font-bold text-[#16A36A]">
+              <p className="m-0 type-eyebrow !font-bold text-[var(--color-success-text)]">
                 تم حفظ الطلب وتأكيد استلام المستندات
               </p>
-              <h2 className="m-0 mt-1 font-cairo text-lg sm:text-2xl font-extrabold text-[#2E2F7F]">
+              <h2 className="m-0 mt-1 type-h3-panel text-[var(--color-primary)]">
                 شكراً لك، تم تسجيل طلب التأشيرة السياحية بنجاح
               </h2>
-              <p className="m-0 mt-1.5 font-cairo text-sm sm:text-base text-[#4B5565] leading-relaxed">
+              <p className="m-0 mt-1.5 type-body type-prose text-[var(--color-text-secondary)]">
                 {outcome.message}
               </p>
             </div>
           </div>
 
-          <div className="rounded-[12px] bg-[#F7F8FB] border border-[#DFE5EC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-[var(--radius-md)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="font-cairo text-xs font-semibold text-[#4B5565] block">
+              <span className="type-caption !font-semibold text-[var(--color-text-secondary)] block">
                 رقم الطلب المرجعي المؤكد
               </span>
               <span
                 data-testid="confirmed-reference-id"
-                className="font-extrabold text-xl sm:text-2xl text-[#2E2F7F] font-en tabular-nums block text-right mt-0.5 tracking-wide"
+                className="type-h3-spotlight text-[var(--color-primary)] font-nums tabular-nums [unicode-bidi:isolate] [letter-spacing:0.02em] block text-right mt-0.5"
                 dir="ltr"
               >
                 {confirmedRef}
@@ -291,8 +299,8 @@ export function VisaApplicationForm() {
               variant="outline"
               size="md"
               leadingIcon={copiedRef ? Check : Copy}
-              leadingIconClassName={copiedRef ? 'text-[#16A36A]' : 'text-[#2E2F7F]'}
-              className="w-full sm:w-auto bg-[#FFFFFF]"
+              leadingIconClassName={copiedRef ? 'text-[var(--color-success-text)]' : 'text-[var(--color-primary)]'}
+              className="w-full sm:w-auto bg-[var(--color-surface-canvas)]"
               onClick={() => {
                 if (typeof navigator !== 'undefined' && navigator.clipboard) {
                   void navigator.clipboard.writeText(confirmedRef);
@@ -301,22 +309,22 @@ export function VisaApplicationForm() {
                 window.setTimeout(() => setCopiedRef(false), 2000);
               }}
             >
-              <span className={copiedRef ? 'text-[#16A36A]' : ''}>
+              <span className={copiedRef ? 'text-[var(--color-success-text)]' : ''}>
                 {copiedRef ? 'تم نسخ رقم الطلب' : 'نسخ رقم الطلب'}
               </span>
             </Button>
           </div>
 
-          <div className="rounded-[12px] bg-[#F7F8FB] border border-[#DFE5EC] p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 font-cairo text-sm">
+          <div className="rounded-[var(--radius-md)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] grid grid-cols-1 sm:grid-cols-2 gap-[var(--space-4)] type-desc">
             <div>
-              <span className="text-xs text-[#4B5565] block">اسم مقدم الطلب</span>
-              <span className="font-bold text-[#161616] block mt-1">{formData.fullName}</span>
+              <span className="type-caption text-[var(--color-text-secondary)] block">اسم مقدم الطلب</span>
+              <span className="font-bold text-[var(--color-text-primary)] block mt-1">{formData.fullName}</span>
             </div>
             <div>
-              <span className="text-xs text-[#4B5565] block">عدد المتقدمين والإجمالي</span>
-              <span className="font-bold text-[#2E2F7F] tabular-nums block mt-1">
+              <span className="type-caption text-[var(--color-text-secondary)] block">عدد المتقدمين والإجمالي</span>
+              <span className="font-bold text-[var(--color-primary)] tabular-nums block mt-1">
                 {formatApplicantsLabel(formData.applicantsCount)} ·{' '}
-                <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-en tabular-nums">
+                <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-nums tabular-nums">
                   {formatEgpAmount(outcome.calculatedTotalEgp ?? totalAmountEgp)}
                 </span>{' '}
                 {VISA_SERVICE_CONFIG.currencyLabelAr}
@@ -359,8 +367,8 @@ export function VisaApplicationForm() {
               variant="outline"
               size="lg"
               leadingIcon={MessageCircle}
-              leadingIconClassName="text-[#C9A13B]"
-              className="w-full sm:w-auto border-[#E8D6A4] text-[#2E2F7F] hover:bg-[#FBF7EC]"
+              leadingIconClassName="text-[var(--color-gold)]"
+              className="w-full sm:w-auto border-[var(--color-gold-border)] text-[var(--color-primary)] hover:bg-[var(--color-gold-soft)]"
             >
               <span>إرسال رقم المرجع عبر واتساب</span>
             </Button>
@@ -371,7 +379,7 @@ export function VisaApplicationForm() {
               size="lg"
               leadingIcon={RotateCcw}
               onClick={handleResetWizard}
-              className="w-full sm:w-auto text-[#4B5565]"
+              className="w-full sm:w-auto text-[var(--color-text-secondary)]"
             >
               <span>تقديم طلب آخر</span>
             </Button>
@@ -382,23 +390,23 @@ export function VisaApplicationForm() {
       {outcome.status === SubmissionOutcomeStatus.ERROR && (
         <section
           role="alert"
-          className="rounded-[14px] border border-[#DC3545]/35 bg-[#FDECEE] p-4 sm:p-5 flex items-start gap-3"
+          className="rounded-[var(--radius-lg)] border border-[var(--color-error-border)] bg-[var(--color-error-bg)] p-[var(--card-padding)] flex items-start gap-[var(--space-3)]"
         >
-          <AlertCircle className="w-5 h-5 text-[#DC3545] shrink-0 mt-0.5" aria-hidden="true" />
+          <AlertCircle className="w-5 h-5 text-[var(--color-error-text)] shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h2 className="m-0 font-cairo text-sm sm:text-base font-bold text-[#DC3545]">
+            <h2 className="m-0 type-h4 text-[var(--color-error-text)]">
               تعذر إرسال الطلب إلى الخادم
             </h2>
-            <p className="m-0 mt-1 font-cairo text-xs sm:text-sm text-[#161616] leading-relaxed">{outcome.message}</p>
+            <p className="m-0 mt-1 type-desc text-[var(--color-text-primary)]">{outcome.message}</p>
           </div>
         </section>
       )}
 
       {!isConfirmed && (
-        <form onSubmit={handleFormSubmit} noValidate className="space-y-4 sm:space-y-5">
+        <form onSubmit={handleFormSubmit} noValidate className="space-y-[var(--space-4)] sm:space-y-[var(--space-6)]">
           {/* 4-Step Progress Indicator */}
-          <nav aria-label="خطوات تقديم الطلب" className="bg-[#FFFFFF] rounded-[16px] border border-[#DFE5EC] p-2 sm:p-3.5 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.04)]">
-            <ol className="m-0 p-0 list-none grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+          <nav aria-label="خطوات تقديم الطلب" className="bg-[var(--color-surface-canvas)] rounded-[var(--radius-lg)] border border-[var(--color-border-hairline)] p-[8px] sm:p-[12px] shadow-[var(--shadow-card)]">
+            <ol className="m-0 p-0 list-none grid grid-cols-2 sm:grid-cols-4 gap-[8px] sm:gap-[12px]">
               {WIZARD_STEPS.map((step) => {
                 const isActive = step.number === currentStep;
                 const isCompleted = step.number < currentStep;
@@ -410,31 +418,31 @@ export function VisaApplicationForm() {
                       onClick={() => handleStepSelect(step.number)}
                       aria-current={isActive ? 'step' : undefined}
                       className={[
-                        'w-full h-full min-h-[46px] sm:min-h-[52px] px-2.5 sm:px-3 py-2 rounded-[10px] border text-right transition-colors cursor-pointer flex items-center justify-start gap-2 sm:gap-2.5 font-cairo',
+                        'w-full h-full min-h-[48px] px-[10px] sm:px-[12px] py-[8px] rounded-[var(--radius-md)] border text-right transition-colors cursor-pointer flex items-center justify-start gap-[8px] sm:gap-[12px] font-cairo',
                         isActive
-                          ? 'border-[#2E2F7F] bg-[#2E2F7F]/[0.06] text-[#2E2F7F]'
+                          ? 'border-[var(--color-primary)] bg-[var(--royal-50)] text-[var(--color-primary)]'
                           : isCompleted
-                          ? 'border-[#E8D6A4] bg-[#FFFFFF] text-[#2E2F7F] hover:bg-[#FBF7EC]'
-                          : 'border-[#DFE5EC] bg-[#FFFFFF] text-[#4B5565] hover:border-[#C9A13B]',
+                          ? 'border-[var(--color-gold-border)] bg-[var(--color-surface-canvas)] text-[var(--color-primary)] hover:bg-[var(--color-gold-soft)]'
+                          : 'border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-gold)]',
                       ].join(' ')}
                     >
                       <span
                         className={[
-                          'w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-extrabold font-en tabular-nums flex items-center justify-center shrink-0 leading-none',
+                          'w-6 h-6 sm:w-7 sm:h-7 rounded-full type-badge font-nums tabular-nums [unicode-bidi:isolate] flex items-center justify-center shrink-0',
                           isActive
-                            ? 'bg-[#2E2F7F] text-[#FFFFFF]'
+                            ? 'bg-[var(--color-primary)] text-[var(--color-text-inverse)]'
                             : isCompleted
-                            ? 'bg-[#FBF7EC] border border-[#C9A13B] text-[#947221]'
-                            : 'bg-[#F7F8FB] text-[#4B5565] border border-[#DFE5EC]',
+                            ? 'bg-[var(--color-gold-soft)] border border-[var(--color-gold)] text-[var(--color-gold-accessible)]'
+                            : 'bg-[var(--color-surface-subtle)] text-[var(--color-text-secondary)] border border-[var(--color-border-hairline)]',
                         ].join(' ')}
                       >
                         {isCompleted ? (
-                          <Check className="w-3.5 h-3.5 text-[#947221]" strokeWidth={2.5} aria-hidden="true" />
+                          <Check className="w-3.5 h-3.5 text-[var(--color-gold-accessible)]" strokeWidth={2.5} aria-hidden="true" />
                         ) : (
                           step.number
                         )}
                       </span>
-                      <span className="text-[12.5px] sm:text-[13px] font-bold leading-tight text-right truncate">
+                      <span className="type-badge text-right whitespace-normal">
                         <span className="sm:hidden">{step.shortTitle}</span>
                         <span className="hidden sm:inline whitespace-normal">{step.title}</span>
                       </span>
@@ -447,31 +455,33 @@ export function VisaApplicationForm() {
 
           {hasVisibleErrors && (
             <div
+              ref={errorAlertRef}
+              tabIndex={-1}
               role="alert"
               data-testid="form-validation-summary"
-              className="rounded-[12px] border border-[#DC3545]/35 bg-[#FDECEE] p-3.5 sm:p-4 flex items-start gap-2.5 sm:gap-3 font-cairo text-[13px] sm:text-sm text-[#DC3545]"
+              className="rounded-[var(--radius-md)] border border-[var(--color-error-border)] bg-[var(--color-error-bg)] p-[16px] flex items-start gap-[12px] type-error text-[var(--color-error-text)] focus:outline-2 focus:outline-[var(--color-error-text)]"
             >
-              <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#DC3545] shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="m-0 font-bold text-[#DC3545]">
+              <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--color-error-text)] shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="m-0 !font-bold text-[var(--color-error-text)]">
                 يرجى مراجعة الحقول المطلوبة واستكمال البيانات الموضحة باللون الأحمر
               </p>
             </div>
           )}
 
           {/* Active Step Card */}
-          <section className="bg-[#FFFFFF] rounded-[16px] border border-[#DFE5EC] p-[14px] sm:p-6 md:p-7 space-y-4 sm:space-y-5 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)]">
-            <div className="flex items-center justify-between gap-2 border-b border-[#DFE5EC] pb-3 sm:pb-3.5">
-              <h2 className="m-0 font-cairo text-[16.5px] sm:text-[20px] font-extrabold text-[#2E2F7F] whitespace-nowrap">
+          <section className="bg-[var(--color-surface-canvas)] rounded-[var(--radius-lg)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] space-y-[var(--form-gap)] shadow-[var(--shadow-card)]">
+            <div className="flex items-center justify-between gap-[8px] border-b border-[var(--color-border-hairline)] pb-[12px] sm:pb-[16px]">
+              <h2 className="m-0 type-h3-panel text-[var(--color-primary)] sm:whitespace-nowrap">
                 {activeStepConfig.title}
               </h2>
-              <span className="font-cairo text-[12px] sm:text-[13.5px] font-bold text-[#947221] tabular-nums shrink-0 whitespace-nowrap">
+              <span className="type-badge text-[var(--color-gold-accessible)] tabular-nums shrink-0 whitespace-nowrap">
                 الخطوة {currentStep} من 4
               </span>
             </div>
 
             {/* Step 1: Personal Information */}
             {currentStep === 1 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--form-gap)]">
                 <div className="md:col-span-2">
                   <TextField
                     name="fullName"
@@ -535,8 +545,8 @@ export function VisaApplicationForm() {
 
             {/* Step 2: Travel Data + Cost Summary (ONLY in Step 2) */}
             {currentStep === 2 && (
-              <div className="space-y-5 sm:space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-start">
+              <div className="space-y-[var(--form-group-gap)]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--form-gap)] items-start">
                   <TextField
                     name="expectedTravelDate"
                     label="تاريخ السفر المتوقع"
@@ -564,26 +574,26 @@ export function VisaApplicationForm() {
                 </div>
 
                 {/* Package Cost Summary - displayed exclusively inside Step 2 */}
-                <div className="rounded-[14px] bg-[#F7F8FB] border border-[#DFE5EC] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-0.5 font-cairo">
-                    <p className="m-0 text-sm sm:text-base font-bold text-[#2E2F7F]">ملخص التكلفة</p>
-                    <p className="m-0 text-xs sm:text-sm text-[#4B5565] tabular-nums">
-                      <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-en font-semibold text-[#161616] tabular-nums">
+                <div className="rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--space-3)]">
+                  <div className="space-y-0.5">
+                    <p className="m-0 type-h4 text-[var(--color-primary)]">ملخص التكلفة</p>
+                    <p className="m-0 type-desc text-[var(--color-text-secondary)] tabular-nums">
+                      <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-nums font-semibold text-[var(--color-text-primary)] tabular-nums">
                         {formatEgpAmount(VISA_SERVICE_CONFIG.pricePerPersonEgp)}
                       </span>{' '}
                       {VISA_SERVICE_CONFIG.currencyLabelAr} ×{' '}
                       {formatApplicantsLabel(formData.applicantsCount)}
                     </p>
                   </div>
-                  <div className="rounded-[12px] bg-[#FFFFFF] border border-[#E8D6A4] px-4 py-2.5 sm:text-left">
+                  <div className="rounded-[var(--radius-md)] bg-[var(--color-surface-canvas)] border border-[var(--color-gold-border)] px-4 py-2.5 sm:text-left">
                     <p
                       data-testid="calculated-total-price"
-                      className="m-0 font-cairo text-xl sm:text-2xl font-extrabold text-[#2E2F7F] tabular-nums leading-tight"
+                      className="m-0 type-h3-spotlight text-[var(--color-primary)] tabular-nums"
                     >
-                      <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-en tabular-nums">
+                      <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-nums tabular-nums">
                         {formatEgpAmount(totalAmountEgp)}
                       </span>{' '}
-                      <span className="text-sm sm:text-base font-bold text-[#947221]">
+                      <span className="type-label text-[var(--color-gold-accessible)]">
                         {VISA_SERVICE_CONFIG.currencyLabelAr}
                       </span>
                     </p>
@@ -594,7 +604,7 @@ export function VisaApplicationForm() {
 
             {/* Step 3: Required Documents */}
             {currentStep === 3 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--form-gap)] items-stretch">
                 <FileUploadField
                   name="passportDocument"
                   label="جواز السفر"
@@ -625,33 +635,33 @@ export function VisaApplicationForm() {
 
             {/* Step 4: Optional Bank Statement Status, Explanatory Notes, Consent & Submit */}
             {currentStep === 4 && (
-              <div className="space-y-5 sm:space-y-6">
+              <div className="space-y-[var(--form-group-gap)]">
                 {SHOW_BANK_STATEMENT && (
                   <fieldset data-testid="bank-statement-fieldset" className="border-0 p-0 m-0">
-                    <legend className="block font-cairo text-sm sm:text-base font-bold text-[#161616] mb-1.5">
+                    <legend className="block type-label text-[var(--color-text-primary)] mb-[var(--form-label-gap)]">
                       جاهزية كشف الحساب البنكي لموعد تساهيل (اختيار توضيحي فقط)
-                      <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>
+                      <span className="text-[var(--color-error-text)] mr-[4px]" aria-hidden="true">*</span>
                     </legend>
-                    <p className="m-0 font-cairo text-xs sm:text-sm text-[#4B5565] leading-relaxed mb-3.5">
+                    <p className="m-0 type-desc text-[var(--color-text-secondary)] mb-[12px]">
                       لا يُطلب رفع أي كشف حساب هنا — بدء الملف يتم بجواز السفر والصورة الشخصية فقط،
                       ويُقدَّم كشف الحساب (حد أدنى{' '}
-                      <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-en font-semibold text-[#161616]">
+                      <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-nums font-semibold text-[var(--color-text-primary)]">
                         50,000
                       </span>{' '}
                       ج.م) لاحقاً أثناء موعد البصمة
                     </p>
 
-                    <div className="space-y-2.5 sm:space-y-3">
+                    <div className="space-y-[12px]">
                       {BANK_STATEMENT_OPTIONS.map((option) => {
                         const isSelected = formData.bankStatementStatus === option.value;
                         return (
                           <label
                             key={option.value}
                             className={[
-                              'flex items-start gap-3 p-3.5 sm:p-4 rounded-[12px] border transition-colors cursor-pointer min-h-[56px]',
+                              'flex items-start gap-[12px] p-[16px] rounded-[var(--radius-md)] border transition-colors cursor-pointer min-h-[56px]',
                               isSelected
-                                ? 'border-[#2E2F7F] bg-[#2E2F7F]/[0.05]'
-                                : 'border-[#DFE5EC] hover:border-[#C9A13B] bg-[#FFFFFF]',
+                                ? 'border-[var(--color-primary)] bg-[var(--royal-50)]'
+                                : 'border-[var(--color-control-border)] hover:border-[var(--color-gold)] bg-[var(--color-surface-canvas)]',
                             ].join(' ')}
                           >
                             <input
@@ -665,13 +675,13 @@ export function VisaApplicationForm() {
                                   option.value as BankStatementStatus
                                 )
                               }
-                              className="mt-1 w-5 h-5 accent-[#2E2F7F] shrink-0 cursor-pointer"
+                              className="mt-1 w-5 h-5 accent-[var(--color-primary)] shrink-0 cursor-pointer"
                             />
-                            <div className="font-cairo">
-                              <span className="block text-sm sm:text-base font-bold text-[#161616]">
+                            <div>
+                              <span className="block type-label text-[var(--color-text-primary)]">
                                 {option.labelAr}
                               </span>
-                              <span className="block text-xs sm:text-sm text-[#4B5565] mt-0.5 leading-relaxed">
+                              <span className="block type-desc text-[var(--color-text-secondary)] mt-0.5">
                                 {option.descriptionAr}
                               </span>
                             </div>
@@ -683,7 +693,7 @@ export function VisaApplicationForm() {
                     {errors.bankStatementStatus && (
                       <p
                         role="alert"
-                        className="mt-2 flex items-center gap-1.5 font-cairo text-sm font-medium text-[#DC3545]"
+                        className="mt-2 flex items-center gap-1.5 type-error text-[var(--color-error-text)]"
                       >
                         <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{errors.bankStatementStatus}</span>
@@ -702,16 +712,63 @@ export function VisaApplicationForm() {
                   error={errors.explanatoryNotes}
                 />
 
-                <div className="pt-3 border-t border-[#DFE5EC] space-y-2.5">
+                {/* Pre-Submit Order Review Summary */}
+                <div className="rounded-[var(--radius-panel)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] p-[16px] space-y-[12px]">
+                  <div className="flex items-center justify-between gap-2 pb-[10px] border-b border-[var(--color-border-hairline)]">
+                    <h3 className="m-0 type-label text-[var(--color-primary)]">
+                      ملخص الطلب قبل الإرسال
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => handleStepSelect(1)}
+                      className="inline-flex items-center justify-center type-badge text-[var(--color-gold-accessible)] hover:text-[var(--color-primary)] underline cursor-pointer bg-transparent border-0 px-[8px] min-h-[44px] min-w-[44px] rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+                    >
+                      تعديل البيانات
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[16px] gap-y-[8px] type-desc">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[var(--color-text-secondary)]">مقدم الطلب:</span>
+                      <span className="font-bold text-[var(--color-text-primary)] truncate max-w-[65%]">
+                        {formData.fullName || '-'}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[var(--color-text-secondary)]">رقم الهاتف:</span>
+                      <span dir="ltr" className="font-nums font-bold text-[var(--color-text-primary)] [unicode-bidi:isolate]">
+                        {formData.phoneNumber || '-'}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[var(--color-text-secondary)]">تاريخ السفر:</span>
+                      <span dir="ltr" className="font-nums font-bold text-[var(--color-text-primary)] [unicode-bidi:isolate]">
+                        {formData.expectedTravelDate || '-'}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[var(--color-text-secondary)]">المتقدمين والإجمالي:</span>
+                      <span className="font-bold text-[var(--color-primary)] tabular-nums">
+                        {formatApplicantsLabel(formData.applicantsCount)} ·{' '}
+                        <span dir="ltr" className="font-nums inline-block [unicode-bidi:isolate]">
+                          {formatEgpAmount(totalAmountEgp)}
+                        </span>{' '}
+                        {VISA_SERVICE_CONFIG.currencyLabelAr}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-[16px] border-t border-[var(--color-border-hairline)] space-y-[12px]">
                   <div>
                     <label
                       className={[
-                        'flex items-start gap-3 p-3.5 sm:p-4 rounded-[12px] border transition-colors cursor-pointer select-none min-h-[56px]',
+                        'flex items-start gap-[8px] p-[16px] rounded-[var(--radius-md)] border transition-colors cursor-pointer select-none min-h-[56px]',
                         errors.dataUsageConsent
-                          ? 'border-[#DC3545] bg-[#FDECEE]/45'
+                          ? 'border-[var(--color-error-text)] bg-[var(--color-error-bg)]'
                           : formData.dataUsageConsent
-                          ? 'border-[#2E2F7F] bg-[#2E2F7F]/[0.05]'
-                          : 'border-[#DFE5EC] bg-[#F7F8FB] hover:border-[#C9A13B]',
+                          ? 'border-[var(--color-primary)] bg-[var(--royal-50)]'
+                          : 'border-[var(--color-control-border)] bg-[var(--color-surface-subtle)] hover:border-[var(--color-gold)]',
                       ].join(' ')}
                     >
                       <input
@@ -719,19 +776,19 @@ export function VisaApplicationForm() {
                         name="dataUsageConsent"
                         checked={formData.dataUsageConsent}
                         onChange={(e) => handleFieldChange('dataUsageConsent', e.target.checked)}
-                        className="mt-[3px] w-5 h-5 rounded accent-[#2E2F7F] shrink-0 cursor-pointer"
+                        className="mt-[4px] w-5 h-5 rounded accent-[var(--color-primary)] shrink-0 cursor-pointer"
                       />
-                      <span className="font-cairo text-xs sm:text-sm text-[#161616] leading-relaxed">
+                      <span className="type-desc text-[var(--color-text-primary)] leading-[1.65]">
                         <strong>الموافقة على استخدام البيانات:</strong> أقر بصحة البيانات والمستندات
                         المرفقة وأوافق على استخدامها لتجهيز طلب التأشيرة وحجز موعد تساهيل
-                        <span className="text-[#DC3545] mr-1" aria-hidden="true">*</span>
+                        <span className="text-[var(--color-error-text)] mr-[4px]" aria-hidden="true">*</span>
                       </span>
                     </label>
 
                     {errors.dataUsageConsent && (
                       <p
                         role="alert"
-                        className="mt-1.5 flex items-center gap-1.5 font-cairo text-sm font-medium text-[#DC3545]"
+                        className="mt-[var(--form-error-gap)] flex items-center gap-[8px] type-error text-[var(--color-error-text)]"
                       >
                         <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{errors.dataUsageConsent}</span>
@@ -739,7 +796,7 @@ export function VisaApplicationForm() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 font-cairo text-xs sm:text-sm text-[#4B5565]">
+                  <div className="flex items-center gap-[8px] type-caption text-[var(--color-text-secondary)]">
                     <NashkaIcon icon={ShieldCheck} size="sm" tone="primary" />
                     <span>يتم رفع المستندات وحفظ الطلب مباشرة على خادم المنصة</span>
                   </div>
@@ -748,7 +805,7 @@ export function VisaApplicationForm() {
             )}
 
             {/* Step Navigation Controls */}
-            <div className="pt-4 sm:pt-5 border-t border-[#DFE5EC] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="pt-[var(--form-submit-gap)] border-t border-[var(--color-border-hairline)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-[12px]">
               {currentStep > 1 ? (
                 <Button
                   type="button"

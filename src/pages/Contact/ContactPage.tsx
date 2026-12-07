@@ -1,4 +1,4 @@
-import React, { useId, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { CustomerLayout } from '../../components/layout/CustomerLayout';
 import { Button } from '../../components/ui/Button';
-import { TextAreaField, TextField } from '../../components/ui/FormControls';
+import { SelectField, TextAreaField, TextField } from '../../components/ui/FormControls';
 import { NashkaIcon } from '../../components/ui/NashkaIcon';
 import { CONTACT_CONFIG, VISA_SERVICE_CONFIG } from '../../constants/brand';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -43,7 +43,6 @@ export function ContactPage() {
     canonicalPath: '/contact',
   });
 
-  const topicSelectId = useId();
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [topic, setTopic] = useState('new_visa');
@@ -103,28 +102,28 @@ export function ContactPage() {
   return (
     <CustomerLayout>
       {/* Top Architectural Page Header */}
-      <section className="bg-[#FFFFFF] text-[#161616] py-4 sm:py-8 border-b border-[#DFE5EC]">
-        <div className="w-full max-w-[1140px] mx-auto px-[16px] md:px-[24px]">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+      <section className="bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)] py-[var(--hero-stage-pt)] border-b border-[var(--color-border-hairline)]">
+        <div className="nashka-container">
+          <div className="flex flex-wrap items-center justify-between gap-x-[16px] gap-y-[8px]">
             <div>
-              <p className="m-0 font-cairo text-xs sm:text-sm font-bold text-[#947221]">
+              <p className="m-0 type-eyebrow !font-bold text-[var(--color-gold-accessible)]">
                 خدمة عملاء نشكا للسياحة
               </p>
-              <h1 className="m-0 mt-1 font-cairo text-[22px] sm:text-[32px] lg:text-[36px] font-extrabold leading-tight text-[#2E2F7F]">
+              <h1 className="m-0 mt-[var(--hero-eyebrow-h1-gap)] type-page-h1 text-[var(--color-primary)]">
                 تواصل معنا
               </h1>
             </div>
 
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 font-cairo text-[13.5px] font-bold text-[#2E2F7F] hover:text-[#947221] min-h-[44px] px-2.5 -mx-2.5 rounded-[10px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
+              className="inline-flex items-center gap-[8px] type-btn-sm text-[var(--color-primary)] hover:text-[var(--color-gold-accessible)] min-h-[44px] px-[8px] -mx-[8px] rounded-[var(--radius-md)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring)]"
             >
               <NashkaIcon icon={ArrowRight} size="sm" tone="inherit" />
               <span>العودة إلى الصفحة الرئيسية</span>
             </Link>
           </div>
 
-          <p className="mt-1.5 sm:mt-2 font-cairo text-[13.5px] sm:text-[16px] font-medium text-[#4B5565] leading-relaxed max-w-2xl">
+          <p className="m-0 mt-[var(--title-description-gap)] type-body-lg text-[var(--color-text-secondary)] max-w-2xl">
             فريقنا متاح للرد على جميع استفساراتك حول التأشيرة السياحية السعودية، المستندات
             المطلوبة، ومواعيد البصمة عبر القنوات المباشرة التالية
           </p>
@@ -132,25 +131,25 @@ export function ContactPage() {
       </section>
 
       {/* Main Content Stage */}
-      <section className="py-5 sm:py-10 lg:py-12 bg-[#F7F8FB]">
-        <div className="w-full max-w-[1140px] mx-auto px-[16px] md:px-[24px] space-y-6 sm:space-y-8">
+      <section className="pt-[var(--section-related-gap)] pb-[var(--last-section-footer-gap)] bg-[var(--color-surface-subtle)]">
+        <div className="nashka-container space-y-[var(--section-subsection-gap)]">
           {/* 3 Direct Communication Channel Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-[var(--grid-gap)]">
             {/* WhatsApp Channel */}
-            <article className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] p-5 sm:p-6 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)] flex flex-col justify-between gap-4">
+            <article className="rounded-[var(--radius-lg)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] shadow-[var(--shadow-card)] flex flex-col justify-between gap-[var(--card-content-gap)]">
               <div>
-                <div className="w-11 h-11 rounded-[10px] bg-[#FBF7EC] border border-[#E8D6A4] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-[var(--radius-md)] bg-[var(--color-gold-soft)] border border-[var(--color-gold-border)] flex items-center justify-center">
                   <NashkaIcon icon={MessageCircle} size="md" tone="gold" />
                 </div>
-                <h2 className="mt-4 font-cairo text-lg font-bold text-[#2E2F7F]">
+                <h2 className="mt-[var(--card-icon-title-gap)] type-h3 text-[var(--color-primary)]">
                   واتساب المباشر
                 </h2>
-                <p className="mt-1 font-cairo text-sm text-[#4B5565] leading-relaxed">
+                <p className="mt-[var(--card-title-desc-gap)] type-desc text-[var(--color-text-secondary)]">
                   أسرع وسيلة للاستفسار الفوري وإرسال الأسئلة حول المستندات والمواعيد
                 </p>
                 <p
                   dir="ltr"
-                  className="mt-3 font-en text-base font-bold text-[#161616] tabular-nums [unicode-bidi:isolate] text-right"
+                  className="mt-[12px] type-numeral font-nums text-[var(--color-text-primary)] tabular-nums [unicode-bidi:isolate] text-right"
                 >
                   {CONTACT_CONFIG.whatsappIntlDisplay}
                 </p>
@@ -164,7 +163,7 @@ export function ContactPage() {
                 size="md"
                 fullWidth
                 leadingIcon={MessageCircle}
-                leadingIconClassName="text-[#C9A13B]"
+                leadingIconClassName="text-[var(--color-gold)]"
                 onClick={() =>
                   trackWhatsAppClick({
                     button_name: 'contact_page_whatsapp_card',
@@ -179,20 +178,20 @@ export function ContactPage() {
             </article>
 
             {/* Phone Channel */}
-            <article className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] p-5 sm:p-6 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)] flex flex-col justify-between gap-4">
+            <article className="rounded-[var(--radius-lg)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] shadow-[var(--shadow-card)] flex flex-col justify-between gap-[var(--card-content-gap)]">
               <div>
-                <div className="w-11 h-11 rounded-[10px] bg-[#F7F8FB] border border-[#DFE5EC] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-[var(--radius-md)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] flex items-center justify-center">
                   <NashkaIcon icon={Phone} size="md" tone="primary" />
                 </div>
-                <h2 className="mt-4 font-cairo text-lg font-bold text-[#2E2F7F]">
+                <h2 className="mt-[var(--card-icon-title-gap)] type-h3 text-[var(--color-primary)]">
                   الاتصال الهاتفي
                 </h2>
-                <p className="mt-1 font-cairo text-sm text-[#4B5565] leading-relaxed">
+                <p className="mt-[var(--card-title-desc-gap)] type-desc text-[var(--color-text-secondary)]">
                   تحدث مباشرة مع مستشار التأشيرات لتوضيح الإجراءات والرسوم المعتمدة
                 </p>
                 <p
                   dir="ltr"
-                  className="mt-3 font-en text-base font-bold text-[#161616] tabular-nums [unicode-bidi:isolate] text-right"
+                  className="mt-[12px] type-numeral font-nums text-[var(--color-text-primary)] tabular-nums [unicode-bidi:isolate] text-right"
                 >
                   {CONTACT_CONFIG.companyPhoneIntlDisplay}
                 </p>
@@ -204,7 +203,7 @@ export function ContactPage() {
                 size="md"
                 fullWidth
                 leadingIcon={Phone}
-                leadingIconClassName="text-[#C9A13B]"
+                leadingIconClassName="text-[var(--color-gold)]"
                 onClick={() =>
                   trackPhoneClick({
                     button_name: 'contact_page_phone_card',
@@ -219,20 +218,20 @@ export function ContactPage() {
             </article>
 
             {/* Email Channel */}
-            <article className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] p-5 sm:p-6 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)] flex flex-col justify-between gap-4">
+            <article className="rounded-[var(--radius-lg)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] shadow-[var(--shadow-card)] flex flex-col justify-between gap-[var(--card-content-gap)]">
               <div>
-                <div className="w-11 h-11 rounded-[10px] bg-[#F7F8FB] border border-[#DFE5EC] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-[var(--radius-md)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] flex items-center justify-center">
                   <NashkaIcon icon={Mail} size="md" tone="primary" />
                 </div>
-                <h2 className="mt-4 font-cairo text-lg font-bold text-[#2E2F7F]">
+                <h2 className="mt-[var(--card-icon-title-gap)] type-h3 text-[var(--color-primary)]">
                   البريد الإلكتروني الرسمي
                 </h2>
-                <p className="mt-1 font-cairo text-sm text-[#4B5565] leading-relaxed">
+                <p className="mt-[var(--card-title-desc-gap)] type-desc text-[var(--color-text-secondary)]">
                   لاستفسارات الشركات والمراسلات الرسمية ومتابعة الملاحظات المكتوبة
                 </p>
                 <p
                   dir="ltr"
-                  className="mt-3 font-en text-sm sm:text-[15px] font-bold text-[#161616] break-all [unicode-bidi:isolate] text-right"
+                  className="mt-[12px] type-desc font-english !font-bold text-[var(--color-text-primary)] break-all [unicode-bidi:isolate] text-right"
                 >
                   {CONTACT_CONFIG.email}
                 </p>
@@ -259,23 +258,23 @@ export function ContactPage() {
           </div>
 
           {/* Inquiry Form + Company Summary Split */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--grid-gap)] items-start">
             {/* Quick Direct Inquiry Form */}
             <form
               onSubmit={handleInquirySubmit}
               noValidate
-              className="lg:col-span-7 rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] p-5 sm:p-7 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)] space-y-4 sm:space-y-5"
+              className="lg:col-span-7 rounded-[var(--radius-lg)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] shadow-[var(--shadow-card)] space-y-[var(--form-gap)]"
             >
-              <div className="border-b border-[#DFE5EC] pb-4">
-                <h2 className="m-0 font-cairo text-xl font-bold text-[#2E2F7F]">
+              <div className="border-b border-[var(--color-border-hairline)] pb-[16px]">
+                <h2 className="m-0 type-h3-panel text-[var(--color-primary)]">
                   أرسل استفسارك مباشرة
                 </h2>
-                <p className="mt-1 font-cairo text-sm text-[#4B5565]">
+                <p className="mt-[var(--title-description-gap)] type-desc text-[var(--color-text-secondary)]">
                   اكتب بياناتك ورسالتك وسيتم تجهيزها وإرسالها فورًا لفريق نشكا عبر واتساب
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--form-gap)]">
                 <TextField
                   label="الاسم الكامل"
                   placeholder="أدخل اسمك الكامل"
@@ -298,26 +297,12 @@ export function ContactPage() {
                 />
               </div>
 
-              <div className="w-full">
-                <label
-                  htmlFor={topicSelectId}
-                  className="block font-cairo text-[14px] sm:text-[15px] font-bold text-[#161616] mb-1.5"
-                >
-                  موضوع الاستفسار
-                </label>
-                <select
-                  id={topicSelectId}
-                  value={topic}
-                  onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setTopic(e.target.value)}
-                  className="w-full h-[48px] px-4 py-0 rounded-[10px] border border-[#DFE5EC] hover:border-[#2E2F7F]/45 bg-[#FFFFFF] font-cairo text-[16px] md:text-[15px] text-[#161616] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#2E2F7F]/18 focus:border-[#2E2F7F]"
-                >
-                  {INQUIRY_TOPIC_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <SelectField
+                label="موضوع الاستفسار"
+                options={INQUIRY_TOPIC_OPTIONS}
+                value={topic}
+                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setTopic(e.target.value)}
+              />
 
               <TextAreaField
                 label="تفاصيل الاستفسار"
@@ -329,13 +314,13 @@ export function ContactPage() {
                 requiredMark
               />
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-[12px] pt-[var(--space-1)]">
                 <Button
                   type="submit"
                   variant="primary"
                   size="lg"
                   trailingIcon={Send}
-                  trailingIconClassName="text-[#C9A13B]"
+                  trailingIconClassName="text-[var(--color-gold)]"
                 >
                   <span>تجهيز الاستفسار عبر واتساب</span>
                 </Button>
@@ -344,15 +329,15 @@ export function ContactPage() {
               {submittedWhatsappUrl && (
                 <div
                   role="status"
-                  className="rounded-[12px] bg-[#E9F8F0] border border-[#16A36A]/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="rounded-[var(--radius-md)] bg-[var(--color-success-bg)] border border-[var(--color-success-border)] p-[16px] flex flex-col sm:flex-row sm:items-center justify-between gap-[12px]"
                 >
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-[#16A36A] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="flex items-start gap-[12px]">
+                    <CheckCircle2 className="w-5 h-5 text-[var(--color-success-text)] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-cairo text-sm font-bold text-[#161616]">
+                      <p className="type-label text-[var(--color-text-primary)]">
                         تم تجهيز رسالة استفسارك بنجاح
                       </p>
-                      <p className="font-cairo text-xs text-[#4B5565] mt-0.5">
+                      <p className="type-caption text-[var(--color-text-secondary)] mt-[4px]">
                         اضغط على زر فتح واتساب لإرسال رسالتك الجاهزة مباشرة لفريق نشكا
                       </p>
                     </div>
@@ -364,7 +349,7 @@ export function ContactPage() {
                     variant="whatsapp"
                     size="sm"
                     leadingIcon={MessageCircle}
-                    leadingIconClassName="text-[#C9A13B]"
+                    leadingIconClassName="text-[var(--color-gold)]"
                   >
                     <span>فتح واتساب</span>
                   </Button>
@@ -373,60 +358,62 @@ export function ContactPage() {
             </form>
 
             {/* Official Info & Helpful Self-Service Shortcuts */}
-            <aside className="lg:col-span-5 space-y-4">
-              <div className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] p-5 sm:p-6 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)] space-y-4">
-                <div className="flex items-center gap-3 border-b border-[#DFE5EC] pb-3.5">
-                  <div className="w-10 h-10 rounded-[10px] bg-[#F7F8FB] border border-[#DFE5EC] flex items-center justify-center shrink-0">
+            <aside className="lg:col-span-5 space-y-[var(--grid-gap-compact)]">
+              <div className="rounded-[var(--radius-lg)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] shadow-[var(--shadow-card)] space-y-[var(--card-content-gap)]">
+                <div className="flex items-center gap-[12px] border-b border-[var(--color-border-hairline)] pb-[12px]">
+                  <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] flex items-center justify-center shrink-0">
                     <NashkaIcon icon={Building2} size="sm" tone="primary" />
                   </div>
                   <div>
-                    <h2 className="m-0 font-cairo text-base font-bold text-[#2E2F7F]">
+                    <h2 className="m-0 type-h3 text-[var(--color-primary)]">
                       بيانات نشكا للسياحة الرسمية
                     </h2>
-                    <p className="font-cairo text-xs text-[#4B5565]">
+                    <p className="m-0 type-caption text-[var(--color-text-secondary)]">
                       {CONTACT_CONFIG.brandNameAr} ·{' '}
-                      <span className="font-en" dir="ltr">
+                      <span className="font-english inline-block [unicode-bidi:isolate]" dir="ltr">
                         {CONTACT_CONFIG.brandNameEn}
                       </span>
                     </p>
                   </div>
                 </div>
 
-                <ul className="space-y-2.5 font-cairo text-sm text-[#161616] m-0 p-0 list-none">
-                  <li className="flex items-center justify-between gap-2 py-1.5 border-b border-[#F7F8FB]">
-                    <span className="text-[#4B5565]">الخدمة الرئيسية</span>
-                    <span className="font-bold text-[#2E2F7F]">
+                <ul className="space-y-[var(--list-item-gap)] type-desc text-[var(--color-text-primary)] m-0 p-0 list-none">
+                  <li className="flex items-center justify-between gap-[8px] py-[8px] border-b border-[var(--color-surface-subtle)]">
+                    <span className="text-[var(--color-text-secondary)]">الخدمة الرئيسية</span>
+                    <span className="font-bold text-[var(--color-primary)]">
                       {VISA_SERVICE_CONFIG.serviceNameAr}
                     </span>
                   </li>
-                  <li className="flex items-center justify-between gap-2 py-1.5 border-b border-[#F7F8FB]">
-                    <span className="text-[#4B5565]">التكلفة المعتمدة للفرد</span>
-                    <span className="font-bold tabular-nums text-[#161616]">
-                      {formatEgpAmount(VISA_SERVICE_CONFIG.pricePerPersonEgp)}{' '}
+                  <li className="flex items-center justify-between gap-[8px] py-[8px] border-b border-[var(--color-surface-subtle)]">
+                    <span className="text-[var(--color-text-secondary)]">التكلفة المعتمدة للفرد</span>
+                    <span className="font-bold tabular-nums text-[var(--color-text-primary)]">
+                      <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-nums tabular-nums">
+                        {formatEgpAmount(VISA_SERVICE_CONFIG.pricePerPersonEgp)}
+                      </span>{' '}
                       {VISA_SERVICE_CONFIG.currencyLabelAr}
                     </span>
                   </li>
                   {CONTACT_CONFIG.commercialRegisterNo && (
-                    <li className="flex items-center justify-between gap-2 py-1.5 border-b border-[#F7F8FB]">
-                      <span className="text-[#4B5565]">السجل التجاري</span>
-                      <span className="font-en font-bold tabular-nums" dir="ltr">
+                    <li className="flex items-center justify-between gap-[8px] py-[8px] border-b border-[var(--color-surface-subtle)]">
+                      <span className="text-[var(--color-text-secondary)]">السجل التجاري</span>
+                      <span className="font-nums font-bold tabular-nums [unicode-bidi:isolate]" dir="ltr">
                         {CONTACT_CONFIG.commercialRegisterNo}
                       </span>
                     </li>
                   )}
                   {CONTACT_CONFIG.tourismLicenseNo && (
-                    <li className="flex items-center justify-between gap-2 py-1.5">
-                      <span className="text-[#4B5565]">الترخيص السياحي</span>
-                      <span className="font-en font-bold tabular-nums" dir="ltr">
+                    <li className="flex items-center justify-between gap-[8px] py-[8px]">
+                      <span className="text-[var(--color-text-secondary)]">الترخيص السياحي</span>
+                      <span className="font-nums font-bold tabular-nums [unicode-bidi:isolate]" dir="ltr">
                         {CONTACT_CONFIG.tourismLicenseNo}
                       </span>
                     </li>
                   )}
                 </ul>
 
-                <div className="rounded-[12px] bg-[#FBF7EC] border border-[#E8D6A4] p-3.5 flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#947221] shrink-0 mt-0.5" aria-hidden="true" />
-                  <p className="m-0 font-cairo text-xs text-[#4B5565] leading-relaxed">
+                <div className="rounded-[var(--radius-md)] bg-[var(--color-gold-soft)] border border-[var(--color-gold-border)] p-[16px] flex items-start gap-[12px]">
+                  <ShieldCheck className="w-4 h-4 text-[var(--color-gold-accessible)] shrink-0 mt-0.5" aria-hidden="true" />
+                  <p className="m-0 type-caption text-[var(--color-text-secondary)]">
                     مراجعة مستنداتك مبدئيًا مجانية بالكامل قبل بدء الإجراءات، مع متابعة مستمرة
                     لموعد تساهيل حتى استلام التأشيرة
                   </p>
@@ -434,11 +421,11 @@ export function ContactPage() {
               </div>
 
               {/* Quick Self-Service Links */}
-              <div className="rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] p-5 sm:p-6 shadow-[0_2px_10px_-6px_rgba(22,22,22,0.05)] space-y-3">
-                <h2 className="m-0 font-cairo text-base font-bold text-[#2E2F7F]">
+              <div className="rounded-[var(--radius-lg)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] shadow-[var(--shadow-card)] space-y-[var(--card-content-gap)]">
+                <h2 className="m-0 type-h3 text-[var(--color-primary)]">
                   خدمات سريعة قد تهمك
                 </h2>
-                <div className="grid grid-cols-1 gap-2.5">
+                <div className="grid grid-cols-1 gap-[12px]">
                   <Link
                     to="/apply"
                     onClick={() =>
@@ -450,32 +437,32 @@ export function ContactPage() {
                         target_path: '/apply',
                       })
                     }
-                    className="flex items-center justify-between gap-3 min-h-[46px] px-4 py-3 rounded-[10px] bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] font-cairo text-sm font-bold transition-colors"
+                    className="flex items-center justify-between gap-[12px] min-h-[48px] px-[16px] py-[12px] rounded-[var(--radius-md)] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)] type-btn transition-colors"
                   >
                     <span>ابدأ تقديم طلب التأشيرة الآن</span>
-                    <ArrowLeft className="w-4 h-4 text-[#C9A13B] shrink-0" aria-hidden="true" />
+                    <ArrowLeft className="w-4 h-4 text-[var(--color-gold)] shrink-0" aria-hidden="true" />
                   </Link>
 
                   <Link
                     to="/track"
-                    className="flex items-center justify-between gap-3 min-h-[46px] px-4 py-3 rounded-[10px] border border-[#DFE5EC] bg-[#F7F8FB] hover:border-[#C9A13B] text-[#2E2F7F] font-cairo text-sm font-bold transition-colors"
+                    className="flex items-center justify-between gap-[12px] min-h-[48px] px-[16px] py-[12px] rounded-[var(--radius-md)] border border-[var(--color-border-hairline)] bg-[var(--color-surface-subtle)] hover:border-[var(--color-gold)] text-[var(--color-primary)] type-btn transition-colors"
                   >
-                    <span className="inline-flex items-center gap-2">
-                      <FileSearch className="w-4 h-4 text-[#947221] shrink-0" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-[8px]">
+                      <FileSearch className="w-4 h-4 text-[var(--color-gold-accessible)] shrink-0" aria-hidden="true" />
                       <span>متابعة حالة طلب قائم</span>
                     </span>
-                    <ArrowLeft className="w-4 h-4 text-[#947221] shrink-0" aria-hidden="true" />
+                    <ArrowLeft className="w-4 h-4 text-[var(--color-gold-accessible)] shrink-0" aria-hidden="true" />
                   </Link>
 
                   <Link
                     to="/faq"
-                    className="flex items-center justify-between gap-3 min-h-[46px] px-4 py-3 rounded-[10px] border border-[#DFE5EC] bg-[#F7F8FB] hover:border-[#C9A13B] text-[#2E2F7F] font-cairo text-sm font-bold transition-colors"
+                    className="flex items-center justify-between gap-[12px] min-h-[48px] px-[16px] py-[12px] rounded-[var(--radius-md)] border border-[var(--color-border-hairline)] bg-[var(--color-surface-subtle)] hover:border-[var(--color-gold)] text-[var(--color-primary)] type-btn transition-colors"
                   >
-                    <span className="inline-flex items-center gap-2">
-                      <HelpCircle className="w-4 h-4 text-[#947221] shrink-0" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-[8px]">
+                      <HelpCircle className="w-4 h-4 text-[var(--color-gold-accessible)] shrink-0" aria-hidden="true" />
                       <span>تصفح الأسئلة الشائعة</span>
                     </span>
-                    <ArrowLeft className="w-4 h-4 text-[#947221] shrink-0" aria-hidden="true" />
+                    <ArrowLeft className="w-4 h-4 text-[var(--color-gold-accessible)] shrink-0" aria-hidden="true" />
                   </Link>
                 </div>
               </div>

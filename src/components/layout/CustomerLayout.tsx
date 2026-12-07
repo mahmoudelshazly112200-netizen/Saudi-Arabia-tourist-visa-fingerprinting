@@ -44,10 +44,10 @@ export function CustomerLayout({
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FB] text-[#161616] font-cairo" dir="rtl">
+    <div className="min-h-screen flex flex-col bg-[var(--color-surface-subtle)] text-[var(--color-text-primary)] font-cairo" dir="rtl">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-[10px] focus:bg-[#2E2F7F] focus:text-[#FFFFFF] focus:font-bold focus:text-sm focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[var(--z-toast)] focus:px-4 focus:py-2.5 focus:rounded-[var(--radius-control)] focus:bg-[var(--color-primary)] focus:text-[var(--color-white)] focus:font-bold focus:text-sm focus:shadow-lg"
       >
         تخطي إلى المحتوى الرئيسي
       </a>

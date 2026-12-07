@@ -57,7 +57,7 @@ export function NashkaLogo({
       <span
         dir="ltr"
         className={[
-          'inline-flex items-center justify-center rounded-xl overflow-hidden bg-[#171C91] shrink-0 select-none',
+          'inline-flex items-center justify-center rounded-xl overflow-hidden bg-[var(--color-primary-dark)] shrink-0 select-none',
           MARK_SIZE_CLASSES[size],
           className,
         ].join(' ')}

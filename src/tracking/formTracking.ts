@@ -102,7 +102,7 @@ export function useVisaFormTracking(params: {
       trackConfirmedConversion({
         referenceId: refId,
         applicantsCount: params.applicantsCount,
-        totalAmountEgp: params.outcome.calculatedTotalEgp ?? params.applicantsCount * 7900,
+        totalAmountEgp: params.outcome.calculatedTotalEgp ?? params.applicantsCount * 9500,
       });
     }
   }, [

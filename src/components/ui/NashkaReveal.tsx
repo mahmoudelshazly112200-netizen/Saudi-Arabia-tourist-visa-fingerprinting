@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { NASHKA_MOTION } from '../../styles/tokens';
 
 interface NashkaRevealProps {
   children: React.ReactNode;
@@ -9,9 +10,8 @@ interface NashkaRevealProps {
 
 /**
  * NashkaReveal
- * Lightweight compositor-only architectural entrance transition (opacity + transform only).
- * Starts at subtle non-blocking visibility (0.94) so copy & CTAs stay legible immediately,
- * uses IntersectionObserver cleanly, and respects prefers-reduced-motion via CSS & matchMedia.
+ * Lightweight compositor-only architectural entrance transition (opacity + transform only)
+ * driven by centralized Motion Tokens (NASHKA_MOTION).
  */
 export function NashkaReveal({
   children,
@@ -49,26 +49,27 @@ export function NashkaReveal({
     return () => observer.disconnect();
   }, []);
 
+  const sharedMotionStyle: React.CSSProperties = {
+    transitionProperty: 'opacity, transform',
+    transitionDuration: `${NASHKA_MOTION.durationSlowMs}ms`,
+    transitionDelay: `${Math.round(delay * 1000)}ms`,
+    transitionTimingFunction: NASHKA_MOTION.easeOut,
+  };
+
   return (
     <div
       ref={ref}
       style={
         revealed
           ? {
+              ...sharedMotionStyle,
               opacity: 1,
               transform: 'translate3d(0, 0, 0)',
-              transitionProperty: 'opacity, transform',
-              transitionDuration: '360ms',
-              transitionDelay: `${Math.round(delay * 1000)}ms`,
-              transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
             }
           : {
+              ...sharedMotionStyle,
               opacity: 0.94,
               transform: `translate3d(0, ${yOffset}px, 0)`,
-              transitionProperty: 'opacity, transform',
-              transitionDuration: '360ms',
-              transitionDelay: `${Math.round(delay * 1000)}ms`,
-              transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
             }
       }
       className={className}

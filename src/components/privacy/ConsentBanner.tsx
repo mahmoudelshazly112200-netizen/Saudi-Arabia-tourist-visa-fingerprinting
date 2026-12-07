@@ -45,13 +45,20 @@ export function ConsentBanner() {
 
   useEffect(() => {
     if (!modalOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setModalOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [modalOpen]);
 
   if (!TRACKING_CONFIG.TRACKING_ENABLED || !TRACKING_CONFIG.CONSENT_REQUIRED) {
@@ -84,18 +91,24 @@ export function ConsentBanner() {
         <aside
           aria-label="إعدادات الخصوصية والتتبع"
           data-testid="consent-banner"
-          className="fixed bottom-0 inset-x-0 md:bottom-3 md:inset-x-6 md:max-w-5xl md:mx-auto z-[55] rounded-none md:rounded-[14px] bg-[#FFFFFF]/98 backdrop-blur-md border-t border-x-0 md:border border-[#DFE5EC] shadow-[0_-8px_24px_-12px_rgba(27,28,84,0.18)] md:shadow-[0_14px_32px_-12px_rgba(27,28,84,0.18)] px-3 py-1.5 sm:px-4 sm:py-2 md:px-5 md:py-3 text-right font-cairo"
+          className="fixed bottom-0 inset-x-0 md:bottom-[8px] md:inset-x-[16px] lg:bottom-[12px] lg:inset-x-[24px] md:max-w-[1024px] md:mx-auto z-[var(--comp-consent-banner-z)] rounded-none md:rounded-[var(--comp-card-radius)] bg-[var(--comp-consent-banner-bg)] backdrop-blur-md border-t border-x-0 md:border border-[var(--color-border-hairline)] shadow-[0_-8px_24px_-12px_rgba(27,28,84,0.18)] md:shadow-[0_14px_32px_-12px_rgba(27,28,84,0.18)] px-[12px] py-[8px] sm:px-[16px] sm:py-[8px] md:px-[16px] md:py-[7px] lg:px-[24px] lg:py-[8px] text-right font-cairo"
         >
-          <div className="flex flex-row items-center justify-between gap-2 md:gap-4">
+          <div className="flex flex-row items-center justify-between gap-[8px] md:gap-[12px] lg:gap-[16px]">
             <div className="flex items-center gap-2 min-w-0 flex-1">
-              <div className="hidden md:flex shrink-0">
+              <div className="hidden lg:flex shrink-0">
                 <NashkaIconBox icon={Shield} size="sm" tone="gold" iconTone="primary" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] sm:text-xs md:text-[13px] font-semibold text-[#4B5565] leading-tight">
+                <p className="type-caption !font-semibold text-[var(--color-text-secondary)]">
                   <span className="md:hidden block truncate">قياس اختياري للخصوصية</span>
-                  <span className="hidden md:inline">
-                    <strong className="font-bold text-[#2E2F7F] ml-1.5">
+                  <span className="hidden md:inline lg:hidden">
+                    <strong className="font-bold text-[var(--color-primary)] ml-1">
+                      الخصوصية:
+                    </strong>
+                    أدوات قياس اختيارية لتحسين التجربة دون جمع بياناتك
+                  </span>
+                  <span className="hidden lg:inline">
+                    <strong className="font-bold text-[var(--color-primary)] ml-1.5">
                       الخصوصية وقياس الأداء:
                     </strong>
                     نستخدم أدوات قياس اختيارية لتحسين تجربتك دون جمع أي بيانات شخصية أو مستندات من نموذج الطلب
@@ -112,8 +125,8 @@ export function ConsentBanner() {
                 data-testid="consent-accept-all"
                 onClick={handleAcceptAll}
                 leadingIcon={Check}
-                leadingIconClassName="text-[#C9A13B] hidden sm:inline-block"
-                className="min-h-[44px] md:min-h-[38px] px-3 text-[12px] md:text-[13px]"
+                leadingIconClassName="text-[var(--color-gold)] hidden sm:inline-block"
+                className="min-h-[44px] px-3 type-caption !font-bold"
               >
                 <span className="sm:hidden">موافقة</span>
                 <span className="hidden sm:inline">موافقة على الكل</span>
@@ -125,7 +138,7 @@ export function ConsentBanner() {
                 size="sm"
                 data-testid="consent-reject-optional"
                 onClick={handleRejectOptional}
-                className="min-h-[44px] md:min-h-[38px] px-2.5 sm:px-3 bg-[#F7F8FB] text-[#161616] text-[12px] md:text-[13px]"
+                className="min-h-[44px] px-2.5 sm:px-3 bg-[var(--color-surface-subtle)] text-[var(--color-text-primary)] type-caption !font-bold"
               >
                 <span className="sm:hidden">رفض</span>
                 <span className="hidden sm:inline">رفض الاختيارية</span>
@@ -142,7 +155,7 @@ export function ConsentBanner() {
                   setModalOpen(true);
                 }}
                 aria-label="تخصيص تفضيلات الخصوصية"
-                className="min-h-[44px] min-w-[44px] md:min-h-[38px] px-2 sm:px-3 text-[#2E2F7F] text-[12px] md:text-[13px]"
+                className="min-h-[44px] min-w-[44px] px-2 sm:px-3 text-[var(--color-primary)] type-caption !font-bold"
               >
                 <SlidersHorizontal className="w-4 h-4 shrink-0 sm:hidden" aria-hidden="true" />
                 <span className="hidden sm:inline-flex items-center gap-1.5">
@@ -157,30 +170,30 @@ export function ConsentBanner() {
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 font-cairo"
+          className="fixed inset-0 z-[var(--comp-modal-z)] flex items-center justify-center p-4 font-cairo"
           role="dialog"
           aria-modal="true"
           aria-labelledby="nashka-consent-modal-title"
           data-testid="consent-preferences-modal"
         >
           <div
-            className="fixed inset-0 bg-[#1B1C54]/50 backdrop-blur-[2px]"
+            className="fixed inset-0 nashka-modal-backdrop nashka-fade-in"
             onClick={() => setModalOpen(false)}
             aria-hidden="true"
           />
 
-          <div className="relative z-10 w-full max-w-lg rounded-[16px] bg-[#FFFFFF] border border-[#DFE5EC] shadow-2xl p-5 sm:p-6 space-y-5 text-right max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-[#DFE5EC]">
-              <div className="flex items-center gap-2.5">
+          <div className="relative z-10 w-full max-w-lg nashka-modal-surface p-[var(--card-padding)] space-y-[var(--space-4)] text-right max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-[12px] pb-[12px] border-b border-[var(--comp-modal-border)]">
+              <div className="flex items-center gap-[var(--space-3)]">
                 <NashkaIconBox icon={Shield} size="sm" tone="gold" iconTone="primary" />
                 <div>
                   <h2
                     id="nashka-consent-modal-title"
-                    className="text-base sm:text-lg font-bold text-[#2E2F7F]"
+                    className="type-h3 text-[var(--color-primary)]"
                   >
                     إدارة تفضيلات الخصوصية والتتبع
                   </h2>
-                  <p className="text-xs text-[#4B5565]">
+                  <p className="type-caption text-[var(--color-text-secondary)] mt-[2px]">
                     تحكّم في أدوات التحليل والقياس الإعلاني الاختيارية في أي وقت
                   </p>
                 </div>
@@ -190,33 +203,33 @@ export function ConsentBanner() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="إغلاق نافذة التفضيلات"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[10px] border border-[#DFE5EC] text-[#4B5565] hover:text-[#161616] hover:bg-[#F7F8FB] flex items-center justify-center cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[var(--radius-control)] border border-[var(--color-border-hairline)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] flex items-center justify-center cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
               >
                 <NashkaIcon icon={X} size="sm" tone="muted" />
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-[var(--space-3)]">
               {/* Necessary Cookies */}
-              <div className="rounded-[12px] border border-[#DFE5EC] bg-[#F7F8FB] p-3.5 flex items-start justify-between gap-3">
+              <div className="rounded-[var(--radius-md)] border border-[var(--color-border-hairline)] bg-[var(--color-surface-subtle)] p-[var(--space-4)] flex items-start justify-between gap-[var(--space-3)]">
                 <div>
-                  <p className="text-sm font-bold text-[#161616]">الضرورية لتشغيل المنصة</p>
-                  <p className="mt-0.5 text-xs text-[#4B5565] leading-relaxed">
+                  <p className="type-label text-[var(--color-text-primary)]">الضرورية لتشغيل المنصة</p>
+                  <p className="mt-[var(--space-1)] type-caption text-[var(--color-text-secondary)]">
                     مطلوبة لاستقرار التصفح وحفظ تفضيلات الخصوصية وتأمين إرسال طلب التأشيرة
                   </p>
                 </div>
-                <span className="text-[12px] font-bold text-[#947221] shrink-0 whitespace-nowrap pt-0.5">
+                <span className="type-badge text-[var(--color-gold-accessible)] shrink-0 whitespace-nowrap pt-[2px]">
                   مفعّلة دائماً
                 </span>
               </div>
 
               {/* Analytics Category */}
-              <label className="rounded-[12px] border border-[#DFE5EC] bg-[#FFFFFF] hover:border-[#2E2F7F]/40 p-3.5 flex items-start justify-between gap-3 cursor-pointer transition-colors">
+              <label className="rounded-[var(--radius-md)] border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] hover:border-[var(--color-primary)]/40 p-[var(--space-4)] flex items-start justify-between gap-[var(--space-3)] cursor-pointer transition-colors">
                 <div>
-                  <span className="block text-sm font-bold text-[#161616]">
+                  <span className="block type-label text-[var(--color-text-primary)]">
                     تحليلات الأداء والزيارات (GA4)
                   </span>
-                  <span className="block mt-0.5 text-xs text-[#4B5565] leading-relaxed">
+                  <span className="block mt-[var(--space-1)] type-caption text-[var(--color-text-secondary)]">
                     تساعدنا في فهم أداء الصفحات وخطوات التقديم دون جمع أي بيانات شخصية
                   </span>
                 </div>
@@ -224,17 +237,17 @@ export function ConsentBanner() {
                   type="checkbox"
                   checked={draftAnalytics}
                   onChange={(e) => setDraftAnalytics(e.target.checked)}
-                  className="mt-1 w-5 h-5 accent-[#2E2F7F] shrink-0 cursor-pointer"
+                  className="mt-[4px] w-5 h-5 accent-[var(--color-primary)] shrink-0 cursor-pointer"
                 />
               </label>
 
               {/* Marketing / Attribution Category */}
-              <label className="rounded-[12px] border border-[#DFE5EC] bg-[#FFFFFF] hover:border-[#2E2F7F]/40 p-3.5 flex items-start justify-between gap-3 cursor-pointer transition-colors">
+              <label className="rounded-[var(--radius-md)] border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] hover:border-[var(--color-primary)]/40 p-[var(--space-4)] flex items-start justify-between gap-[var(--space-3)] cursor-pointer transition-colors">
                 <div>
-                  <span className="block text-sm font-bold text-[#161616]">
+                  <span className="block type-label text-[var(--color-text-primary)]">
                     قياس الحملات والتحويلات (Meta)
                   </span>
-                  <span className="block mt-0.5 text-xs text-[#4B5565] leading-relaxed">
+                  <span className="block mt-[var(--space-1)] type-caption text-[var(--color-text-secondary)]">
                     تتيح قياس فاعلية الإعلانات والتحويلات المؤكدة عبر أحداث مجمّعة وخالية من
                     البيانات الحساسة
                   </span>
@@ -243,28 +256,28 @@ export function ConsentBanner() {
                   type="checkbox"
                   checked={draftMarketing}
                   onChange={(e) => setDraftMarketing(e.target.checked)}
-                  className="mt-1 w-5 h-5 accent-[#2E2F7F] shrink-0 cursor-pointer"
+                  className="mt-[4px] w-5 h-5 accent-[var(--color-primary)] shrink-0 cursor-pointer"
                 />
               </label>
             </div>
 
             {consent.updatedAtIso && (
-              <p className="text-[11px] text-[#647084] tabular-nums">
+              <p className="type-caption text-[var(--color-text-secondary)] tabular-nums">
                 آخر تحديث لتفضيلاتك:{' '}
-                <span className="font-en" dir="ltr">
+                <span className="font-nums [unicode-bidi:isolate] inline-block font-semibold text-[var(--color-text-primary)]" dir="ltr">
                   {consent.updatedAtIso}
                 </span>
               </p>
             )}
 
-            <div className="pt-3.5 border-t border-[#DFE5EC] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div className="pt-[var(--space-4)] border-t border-[var(--color-border-hairline)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[var(--space-3)]">
               <div className="flex items-center gap-2">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={handleRejectOptional}
-                  className="flex-1 sm:flex-none bg-[#F7F8FB] text-[#161616]"
+                  className="flex-1 sm:flex-none bg-[var(--color-surface-subtle)] text-[var(--color-text-primary)]"
                 >
                   رفض الاختيارية
                 </Button>

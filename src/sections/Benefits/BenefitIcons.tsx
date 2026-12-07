@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 export type BenefitIconKey =
   | 'mobility'
@@ -6,7 +6,9 @@ export type BenefitIconKey =
   | 'no-medical'
   | 'no-sponsor'
   | 'no-mahram'
-  | 'all-ages';
+  | 'all-ages'
+  | 'family-relatives'
+  | 'medical-insurance';
 
 interface BenefitIconProps {
   className?: string;
@@ -48,14 +50,18 @@ function NashkaIconOrbit({ accentX = 63, accentY = 17 }: { accentX?: number; acc
  * 1. حرية التنقل — Detailed Saudi Arabia Map Silhouette + Golden Flight Arc + Precision Pin
  */
 export function MobilityRouteIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
+  const uid = useId().replace(/:/g, '');
+  const mapRoyalId = `nashkaMapRoyal-${uid}`;
+  const pinGoldId = `nashkaPinGold-${uid}`;
+
   return (
     <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id="nashkaMapRoyal" x1="16" y1="22" x2="62" y2="60" gradientUnits="userSpaceOnUse">
+        <linearGradient id={mapRoyalId} x1="16" y1="22" x2="62" y2="60" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#1E25A8" />
           <stop offset="100%" stopColor="#10145F" />
         </linearGradient>
-        <linearGradient id="nashkaPinGold" x1="34" y1="12" x2="48" y2="38" gradientUnits="userSpaceOnUse">
+        <linearGradient id={pinGoldId} x1="34" y1="12" x2="48" y2="38" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#F2C96B" />
           <stop offset="100%" stopColor="#C9A13B" />
         </linearGradient>
@@ -67,7 +73,7 @@ export function MobilityRouteIcon({ className = 'w-14 h-14' }: BenefitIconProps)
       <g className="origin-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
         <path
           d="M20.5 31L26 25L31.5 27.5L36.5 23L43 26.5L47 23L54 30L57 36L64 41L63 47.5L57 52.5L52 59L43.5 59.5L37.5 62.5L32 57.5L27.5 50L21 44.5L16.5 37L20.5 31Z"
-          fill="url(#nashkaMapRoyal)"
+          fill={`url(#${mapRoyalId})`}
           stroke="#FFFFFF"
           strokeWidth="1.5"
           strokeLinejoin="round"
@@ -100,7 +106,7 @@ export function MobilityRouteIcon({ className = 'w-14 h-14' }: BenefitIconProps)
       <g className="origin-[41px_38px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
         <path
           d="M41 14C34.9 14 30 18.9 30 25C30 32.4 38.8 40.7 40.1 41.9C40.6 42.4 41.4 42.4 41.9 41.9C43.2 40.7 52 32.4 52 25C52 18.9 47.1 14 41 14Z"
-          fill="url(#nashkaPinGold)"
+          fill={`url(#${pinGoldId})`}
           stroke="#FFFFFF"
           strokeWidth="1.8"
         />
@@ -115,10 +121,13 @@ export function MobilityRouteIcon({ className = 'w-14 h-14' }: BenefitIconProps)
  * 2. أداء العمرة — Architectural Isometric Kaaba + Hatim Marble Arc + Golden Kiswah Calligraphy
  */
 export function KaabaUmrahIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
+  const uid = useId().replace(/:/g, '');
+  const kaabaGoldId = `nashkaKaabaGold-${uid}`;
+
   return (
     <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id="nashkaKaabaGold" x1="18" y1="28" x2="62" y2="42" gradientUnits="userSpaceOnUse">
+        <linearGradient id={kaabaGoldId} x1="18" y1="28" x2="62" y2="42" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#F2C96B" />
           <stop offset="50%" stopColor="#C9A13B" />
           <stop offset="100%" stopColor="#E6B94D" />
@@ -154,7 +163,7 @@ export function KaabaUmrahIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
         <path d="M19 24.2L40 32.4V61.5L19 53.5V24.2Z" fill="#0D114A" />
 
         {/* Golden Kiswah Calligraphic Band */}
-        <path d="M19 29.8L40 38L61 29.8V35L40 43.2L19 35V29.8Z" fill="url(#nashkaKaabaGold)" />
+        <path d="M19 29.8L40 38L61 29.8V35L40 43.2L19 35V29.8Z" fill={`url(#${kaabaGoldId})`} />
         <path
           d="M23 31.6L36 36.6M44 36.6L57 31.6"
           stroke="#FFF7DE"
@@ -166,7 +175,7 @@ export function KaabaUmrahIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
         {/* Golden Multazam Door */}
         <path
           d="M46 45.2L52.2 42.8V56.8L46 59.2V45.2Z"
-          fill="url(#nashkaKaabaGold)"
+          fill={`url(#${kaabaGoldId})`}
           stroke="#FFF7DE"
           strokeWidth="0.9"
         />
@@ -185,10 +194,13 @@ export function KaabaUmrahIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
  * 3. بدون فحوصات — Precision Dual-Tone Stethoscope + Pulse Wave + Chamfered Gold Prohibition Slash
  */
 export function NoMedicalCheckIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
+  const uid = useId().replace(/:/g, '');
+  const slashGoldId = `nashkaSlashGold-${uid}`;
+
   return (
     <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id="nashkaSlashGold" x1="20" y1="60" x2="60" y2="20" gradientUnits="userSpaceOnUse">
+        <linearGradient id={slashGoldId} x1="20" y1="60" x2="60" y2="20" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#C9A13B" />
           <stop offset="100%" stopColor="#F2C96B" />
         </linearGradient>
@@ -229,7 +241,7 @@ export function NoMedicalCheckIcon({ className = 'w-14 h-14' }: BenefitIconProps
       {/* Crisp White-Haloed Gold Slash */}
       <g className="origin-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:rotate-3 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
         <path d="M19.5 60.5L60.5 19.5" stroke="#FFFFFF" strokeWidth="8.2" strokeLinecap="round" />
-        <path d="M19.5 60.5L60.5 19.5" stroke="url(#nashkaSlashGold)" strokeWidth="4.6" strokeLinecap="round" />
+        <path d="M19.5 60.5L60.5 19.5" stroke={`url(#${slashGoldId})`} strokeWidth="4.6" strokeLinecap="round" />
       </g>
     </svg>
   );
@@ -239,14 +251,18 @@ export function NoMedicalCheckIcon({ className = 'w-14 h-14' }: BenefitIconProps
  * 4. بدون كفيل — Sovereign Traveler Silhouette with Passport Crest + Clean Gold Prohibition Slash
  */
 export function NoSponsorIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
+  const uid = useId().replace(/:/g, '');
+  const personRoyalId = `nashkaPersonRoyal-${uid}`;
+  const slashGold2Id = `nashkaSlashGold2-${uid}`;
+
   return (
     <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id="nashkaPersonRoyal" x1="22" y1="18" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+        <linearGradient id={personRoyalId} x1="22" y1="18" x2="58" y2="62" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#232B9F" />
           <stop offset="100%" stopColor="#10145F" />
         </linearGradient>
-        <linearGradient id="nashkaSlashGold2" x1="20" y1="60" x2="60" y2="20" gradientUnits="userSpaceOnUse">
+        <linearGradient id={slashGold2Id} x1="20" y1="60" x2="60" y2="20" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#C9A13B" />
           <stop offset="100%" stopColor="#F2C96B" />
         </linearGradient>
@@ -260,13 +276,13 @@ export function NoSponsorIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
           cx="40"
           cy="26.5"
           r="9.2"
-          fill="url(#nashkaPersonRoyal)"
+          fill={`url(#${personRoyalId})`}
           stroke="#FFFFFF"
           strokeWidth="1.5"
         />
         <path
           d="M21.5 59.5C21.5 48.2 29.4 40.8 40 40.8C50.6 40.8 58.5 48.2 58.5 59.5C58.5 61.6 56.8 63.2 54.7 63.2H25.3C23.2 63.2 21.5 61.6 21.5 59.5Z"
-          fill="url(#nashkaPersonRoyal)"
+          fill={`url(#${personRoyalId})`}
           stroke="#FFFFFF"
           strokeWidth="1.5"
         />
@@ -283,7 +299,7 @@ export function NoSponsorIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
       {/* Crisp White-Haloed Gold Slash */}
       <g className="origin-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
         <path d="M19.5 60.5L60.5 19.5" stroke="#FFFFFF" strokeWidth="8.2" strokeLinecap="round" />
-        <path d="M19.5 60.5L60.5 19.5" stroke="url(#nashkaSlashGold2)" strokeWidth="4.6" strokeLinecap="round" />
+        <path d="M19.5 60.5L60.5 19.5" stroke={`url(#${slashGold2Id})`} strokeWidth="4.6" strokeLinecap="round" />
       </g>
     </svg>
   );
@@ -293,10 +309,13 @@ export function NoSponsorIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
  * 5. بدون محرم — Refined Hijab Traveler Portrait with Gold-Trimmed Drapery & Nashka Aura
  */
 export function NoMahramIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
+  const uid = useId().replace(/:/g, '');
+  const hijabRoyalId = `nashkaHijabRoyal-${uid}`;
+
   return (
     <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id="nashkaHijabRoyal" x1="22" y1="15" x2="58" y2="63" gradientUnits="userSpaceOnUse">
+        <linearGradient id={hijabRoyalId} x1="22" y1="15" x2="58" y2="63" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#1E25A8" />
           <stop offset="100%" stopColor="#0E1257" />
         </linearGradient>
@@ -320,7 +339,7 @@ export function NoMahramIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
         {/* Flowing Hijab Drapery */}
         <path
           d="M40 15.5C29.4 15.5 22.2 23.6 21.6 35.2L19.5 59.5C25.2 63.2 32.2 65 40 65C47.8 65 54.8 63.2 60.5 59.5L58.4 35.2C57.8 23.6 50.6 15.5 40 15.5Z"
-          fill="url(#nashkaHijabRoyal)"
+          fill={`url(#${hijabRoyalId})`}
           stroke="#FFFFFF"
           strokeWidth="1.5"
           strokeLinejoin="round"
@@ -365,10 +384,13 @@ export function NoMahramIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
  * 6. جميع الأعمار — Three-Generation Traveler Group with Nashka Gold Collar Crest & Horizon Arc
  */
 export function AllAgesIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
+  const uid = useId().replace(/:/g, '');
+  const leadRoyalId = `nashkaLeadRoyal-${uid}`;
+
   return (
     <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id="nashkaLeadRoyal" x1="28" y1="20" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+        <linearGradient id={leadRoyalId} x1="28" y1="20" x2="52" y2="62" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#1E25A8" />
           <stop offset="100%" stopColor="#10145F" />
         </linearGradient>
@@ -405,10 +427,10 @@ export function AllAgesIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
 
       {/* Center Lead Figure */}
       <g className="origin-bottom transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:transform-none">
-        <circle cx="40" cy="24.5" r="7.8" fill="url(#nashkaLeadRoyal)" stroke="#FFFFFF" strokeWidth="2.2" />
+        <circle cx="40" cy="24.5" r="7.8" fill={`url(#${leadRoyalId})`} stroke="#FFFFFF" strokeWidth="2.2" />
         <path
           d="M25.8 60.5C25.8 49.2 31.8 41.8 40 41.8C48.2 41.8 54.2 49.2 54.2 60.5H25.8Z"
-          fill="url(#nashkaLeadRoyal)"
+          fill={`url(#${leadRoyalId})`}
           stroke="#FFFFFF"
           strokeWidth="2.2"
           strokeLinejoin="round"
@@ -426,6 +448,120 @@ export function AllAgesIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
   );
 }
 
+/**
+ * 7. إضافة الأقارب — Two Connected First-Degree Family Figures + Gold Link Crest
+ */
+export function FamilyRelativesIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
+  const uid = useId().replace(/:/g, '');
+  const familyRoyalId = `nashkaFamilyRoyal-${uid}`;
+  const familyGoldId = `nashkaFamilyGold-${uid}`;
+
+  return (
+    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={familyRoyalId} x1="20" y1="20" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1E25A8" />
+          <stop offset="100%" stopColor="#10145F" />
+        </linearGradient>
+        <linearGradient id={familyGoldId} x1="32" y1="16" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#F2C96B" />
+          <stop offset="100%" stopColor="#C9A13B" />
+        </linearGradient>
+      </defs>
+
+      <NashkaIconOrbit accentX={63} accentY={20} />
+
+      {/* Ground Highlight */}
+      <ellipse cx="40" cy="62.5" rx="23" ry="3.4" fill="#DCE8F8" />
+
+      {/* Left Primary Applicant */}
+      <g className="origin-bottom transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+        <circle cx="29" cy="28.5" r="7.2" fill={`url(#${familyRoyalId})`} stroke="#FFFFFF" strokeWidth="1.8" />
+        <path
+          d="M16.5 59C16.5 49.4 21.8 43 29 43C36.2 43 41.5 49.4 41.5 59H16.5Z"
+          fill={`url(#${familyRoyalId})`}
+          stroke="#FFFFFF"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Right First-Degree Relative */}
+      <g className="origin-bottom transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+        <circle cx="51" cy="30.5" r="6.6" fill="#2A36BF" stroke="#FFFFFF" strokeWidth="1.8" />
+        <path
+          d="M39.5 59C39.5 50 44.3 44.2 51 44.2C57.7 44.2 62.5 50 62.5 59H39.5Z"
+          fill="#2A36BF"
+          stroke="#FFFFFF"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Gold Family Plus / Link Crest */}
+      <g className="origin-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+        <circle cx="40" cy="21" r="6.8" fill={`url(#${familyGoldId})`} stroke="#FFFFFF" strokeWidth="1.6" />
+        <path d="M40 18.2V23.8M37.2 21H42.8" stroke="#10145F" strokeWidth="2" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * 8. تأمين طبي — Sovereign Royal Blue Protection Shield + Gold Rim & Crisp Medical Cross
+ */
+export function MedicalInsuranceIcon({ className = 'w-14 h-14' }: BenefitIconProps) {
+  const uid = useId().replace(/:/g, '');
+  const shieldRoyalId = `nashkaShieldRoyal-${uid}`;
+  const shieldGoldId = `nashkaShieldGold-${uid}`;
+
+  return (
+    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={shieldRoyalId} x1="22" y1="16" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1E25A8" />
+          <stop offset="100%" stopColor="#10145F" />
+        </linearGradient>
+        <linearGradient id={shieldGoldId} x1="28" y1="22" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#F2C96B" />
+          <stop offset="100%" stopColor="#C9A13B" />
+        </linearGradient>
+      </defs>
+
+      <NashkaIconOrbit accentX={18} accentY={58} />
+
+      <g className="origin-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+        {/* Sovereign Shield Body */}
+        <path
+          d="M40 16L60 23.2V39.2C60 51.6 51.2 60.2 40 64C28.8 60.2 20 51.6 20 39.2V23.2L40 16Z"
+          fill={`url(#${shieldRoyalId})`}
+          stroke="#FFFFFF"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+
+        {/* Delicate Inner Gold Rim */}
+        <path
+          d="M40 20.2L55.6 25.8V39C55.6 48.8 48.6 55.8 40 59.1C31.4 55.8 24.4 48.8 24.4 39V25.8L40 20.2Z"
+          stroke="#F2C96B"
+          strokeWidth="1.4"
+          strokeOpacity="0.85"
+          strokeLinejoin="round"
+        />
+
+        {/* Crisp Gold-Framed Medical Cross */}
+        <path
+          d="M36.8 30.5H43.2V36.3H49V42.7H43.2V48.5H36.8V42.7H31V36.3H36.8V30.5Z"
+          fill={`url(#${shieldGoldId})`}
+          stroke="#FFFFFF"
+          strokeWidth="1.2"
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+  );
+}
+
 export const BENEFIT_ICON_MAP: Record<BenefitIconKey, React.FC<BenefitIconProps>> = {
   mobility: MobilityRouteIcon,
   umrah: KaabaUmrahIcon,
@@ -433,4 +569,6 @@ export const BENEFIT_ICON_MAP: Record<BenefitIconKey, React.FC<BenefitIconProps>
   'no-sponsor': NoSponsorIcon,
   'no-mahram': NoMahramIcon,
   'all-ages': AllAgesIcon,
+  'family-relatives': FamilyRelativesIcon,
+  'medical-insurance': MedicalInsuranceIcon,
 };

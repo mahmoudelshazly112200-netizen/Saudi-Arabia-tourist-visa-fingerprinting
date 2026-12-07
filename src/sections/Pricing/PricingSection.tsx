@@ -2,148 +2,167 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
-  Building2,
+  ClipboardList,
   Clock,
   FileCheck2,
   Fingerprint,
-  Info,
   Plane,
   ShieldCheck,
 } from 'lucide-react';
 import { VISA_SERVICE_CONFIG } from '../../constants/brand';
+import { PRICING_SECTION_CONTENT } from '../../constants/content';
 import { formatEgpAmount } from '../../utils/formatters';
 import { NashkaReveal } from '../../components/ui/NashkaReveal';
+import { NashkaSection } from '../../components/layout/NashkaSection';
+import { SectionHeading } from '../../components/ui/SectionHeading';
 import { trackCtaClick } from '../../tracking/trackingManager';
 
-const INCLUDED_SERVICES = [
-  { id: 'fingerprint', title: 'حجز موعد البصمة', Icon: Fingerprint },
-  { id: 'medical-insurance', title: 'التأمين الطبي', Icon: ShieldCheck },
-  { id: 'flight-booking', title: 'حجز طيران مبدئي', Icon: Plane },
-  { id: 'hotel-booking', title: 'حجز فندقي مبدئي', Icon: Building2 },
-  { id: 'document-review', title: 'مراجعة المستندات', Icon: FileCheck2 },
-  { id: 'application-followup', title: 'متابعة الطلب', Icon: Clock },
-] as const;
+const SERVICE_ICONS = {
+  fileCheck: FileCheck2,
+  clipboardList: ClipboardList,
+  fingerprint: Fingerprint,
+  plane: Plane,
+  shieldCheck: ShieldCheck,
+  clock: Clock,
+} as const;
 
 export function PricingSection() {
   const formattedPrice = formatEgpAmount(VISA_SERVICE_CONFIG.pricePerPersonEgp);
+  const formattedUmrahFee = formatEgpAmount(VISA_SERVICE_CONFIG.umrahBarcodeFeeEgp);
 
   return (
-    <section
+    <NashkaSection
       id="pricing"
-      dir="rtl"
-      aria-labelledby="pricing-heading"
-      className="relative w-full scroll-mt-20 overflow-hidden py-[36px] md:py-[64px] lg:py-[80px] bg-[#FFFFFF] border-b border-[#DFE5EC]"
+      ariaLabelledBy="pricing-heading"
+      variant="primary"
+      surface="subtle"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px]">
-        {/* Section Heading */}
-        <NashkaReveal className="text-center mb-[20px] md:mb-[32px] lg:mb-[48px]">
-          <h2
-            id="pricing-heading"
-            className="m-0 font-cairo font-extrabold text-[#2E2F7F] leading-[1.22] tracking-tight text-[24px] sm:text-[28px] md:text-[34px] lg:text-[40px]"
+      <SectionHeading
+        id="pricing-heading"
+        title={PRICING_SECTION_CONTENT.title}
+      />
+
+      {/* Harmonized Split: Dominant Price Anchor + Single-Surface Inclusions Ledger */}
+      <NashkaReveal
+        delay={0.04}
+        className="grid grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[420px_1fr] gap-[var(--grid-gap)] items-stretch"
+      >
+        {/* Price Card */}
+        <article className="[container-type:inline-size] rounded-[20px] bg-[var(--color-primary)] border border-[var(--color-primary-hover)] text-[var(--color-text-inverse)] p-[var(--card-padding)] lg:p-[32px] shadow-[var(--shadow-dark-stage)] flex flex-col items-center justify-center text-center gap-[var(--card-content-gap)]">
+          {/* Price + Currency Strictly Aligned on One Baseline */}
+          <div
+            aria-label={`${formattedPrice} ${PRICING_SECTION_CONTENT.currencyLabel}`}
+            className="inline-flex items-baseline justify-center gap-[6px] whitespace-nowrap"
           >
-            رسوم التأشيرة
-          </h2>
-        </NashkaReveal>
-
-        {/* Harmonized Split: Dominant Price Anchor + 6 Included Services */}
-        <NashkaReveal
-          delay={0.04}
-          className="grid grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[440px_1fr] gap-[16px] md:gap-[24px] lg:gap-[32px] items-stretch"
-        >
-          {/* Price Card */}
-          <article className="[container-type:inline-size] rounded-[20px] bg-[#2E2F7F] border border-[#232466] text-[#FFFFFF] p-[20px] sm:p-[24px] md:p-[32px] lg:p-[48px] shadow-[0_14px_32px_-14px_rgba(46,47,127,0.36)] flex flex-col items-center justify-center text-center gap-[16px] sm:gap-[20px] lg:gap-[32px]">
-            <h3 className="m-0 font-cairo font-bold leading-[1.3] text-[#FFFFFF]/95 whitespace-nowrap text-[17px] sm:text-[18px] md:text-[20px] lg:text-[22px]">
-              رسوم التأشيرة للفرد
-            </h3>
-
-            {/* Price + Currency Strictly Aligned on One Baseline */}
-            <div
-              aria-label={`${formattedPrice} جنيه`}
-              className="inline-flex items-baseline justify-center gap-[8px] md:gap-[12px] whitespace-nowrap"
+            <span
+              dir="ltr"
+              className="font-display-nums font-bold leading-[var(--line-height-numeral)] text-[var(--color-text-inverse)] tabular-nums text-[clamp(48px,20cqi,68px)] md:text-[72px] lg:text-[clamp(64px,22cqi,76px)] [unicode-bidi:isolate]"
             >
-              <span className="font-cairo font-extrabold leading-none text-[#FFFFFF] tabular-nums tracking-tight text-[clamp(56px,22cqi,72px)] md:text-[84px] lg:text-[clamp(76px,26cqi,96px)]">
-                {formattedPrice}
-              </span>
-              <span className="font-cairo font-bold leading-none text-[#C9A13B] text-[clamp(20px,7cqi,24px)] md:text-[26px] lg:text-[28px]">
-                جنيه
-              </span>
+              {formattedPrice}
+            </span>
+            <span className="font-cairo font-semibold leading-[var(--line-height-numeral)] text-[var(--color-gold)] text-[clamp(19px,6.8cqi,23px)] md:text-[24px] lg:text-[26px]">
+              {PRICING_SECTION_CONTENT.currencyLabel}
+            </span>
+          </div>
+
+          <p className="m-0 type-desc text-[var(--color-surface-soft-divider)] max-w-[36ch]">
+            {PRICING_SECTION_CONTENT.priceNote}
+          </p>
+
+          {/* Primary Conversion CTA */}
+          <Link
+            to="/apply"
+            onClick={() =>
+              trackCtaClick({
+                button_name: 'pricing_start_visa_application',
+                button_location: 'pricing_offer_cta',
+                section_name: 'pricing',
+                event_source: 'pricing_section',
+                target_path: '/apply',
+              })
+            }
+            className="group inline-flex items-center justify-center gap-[8px] w-full sm:w-auto lg:w-full min-w-[240px] min-h-[48px] px-[24px] py-[12px] rounded-[12px] bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] active:bg-[var(--comp-btn-gold-bg-active)] text-[var(--comp-btn-gold-text)] type-btn-lg transition-colors duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)]"
+          >
+            <span>{PRICING_SECTION_CONTENT.ctaLabel}</span>
+            <ArrowLeft
+              className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] transition-transform duration-200 group-hover:-translate-x-0.5 shrink-0"
+              strokeWidth={2.2}
+              aria-hidden="true"
+            />
+          </Link>
+        </article>
+
+        {/* Single-Surface Included Services Panel */}
+        <div className="w-full flex flex-col justify-between gap-[var(--card-content-gap)] rounded-[20px] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] lg:p-[28px] shadow-[var(--shadow-ledger)]">
+          <div>
+            <div className="mb-[20px] pb-[16px] border-b border-[var(--color-border-subtle)] text-right">
+              <h3 className="m-0 type-h3-panel text-[var(--color-primary)]">
+                {PRICING_SECTION_CONTENT.inclusionsTitle}
+              </h3>
             </div>
 
-            {/* Primary Conversion CTA */}
-            <Link
-              to="/apply"
-              onClick={() =>
-                trackCtaClick({
-                  button_name: 'pricing_start_visa_application',
-                  button_location: 'pricing_offer_cta',
-                  section_name: 'pricing',
-                  event_source: 'pricing_section',
-                  target_path: '/apply',
-                })
-              }
-              className="group inline-flex items-center justify-center gap-[8px] w-full sm:w-auto lg:w-full min-w-[240px] h-[52px] md:h-[56px] px-[32px] rounded-[12px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-[16px] md:text-[18px] font-extrabold leading-none transition-colors duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
+            {/* 6 Unboxed Ledger Rows in Hairline Grid */}
+            <div
+              data-testid="pricing-services-grid"
+              className="w-full grid grid-cols-1 sm:grid-cols-2 gap-x-[28px] gap-y-[16px]"
             >
-              <span>ابدأ طلب التأشيرة</span>
-              <ArrowLeft
-                className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] transition-transform duration-200 group-hover:-translate-x-0.5 shrink-0"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-            </Link>
-          </article>
+              {PRICING_SECTION_CONTENT.services.map(({ id, title, iconKey }, idx) => {
+                const Icon = SERVICE_ICONS[iconKey];
 
-          {/* Included Services Panel */}
-          <div className="my-auto w-full max-w-[480px] md:max-w-[540px] mx-auto flex flex-col items-center justify-center gap-[12px] md:gap-[16px]">
-            <div className="w-full flex flex-col items-center">
-              <h3 className="m-0 mb-[12px] md:mb-[16px] font-cairo font-bold leading-[1.3] text-[#2E2F7F] text-[17px] md:text-[18px] lg:text-[20px] text-center">
-                الخدمات المشمولة
-              </h3>
-
-              {/* 6 Equal Cards: 2x3 Mobile, 3x2 Tablet & Desktop */}
-              <div
-                data-testid="pricing-services-grid"
-                className="w-full grid grid-cols-2 md:grid-cols-3 auto-rows-fr gap-[8px] md:gap-[12px]"
-              >
-                {INCLUDED_SERVICES.map(({ id, title, Icon }) => (
+                return (
                   <article
                     key={id}
-                    className="group h-full rounded-[14px] bg-[#F7F8FB] hover:bg-[#FFFFFF] border border-[#DFE5EC] hover:border-[#C9A13B]/75 p-[12px] md:p-[16px] shadow-[0_2px_10px_-6px_rgba(46,47,127,0.04)] hover:shadow-[0_10px_22px_-12px_rgba(46,47,127,0.12)] transition-all duration-200 flex flex-col items-center justify-center text-center gap-[8px]"
+                    className="group pb-[16px] border-b border-[var(--color-border-subtle)] last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0 flex items-center gap-[12px] text-right"
                   >
                     <span
                       aria-hidden="true"
-                      className="inline-flex items-center justify-center w-[36px] h-[36px] md:w-[40px] md:h-[40px] rounded-[10px] bg-[#FFFFFF] border border-[#E8D6A4] text-[#947221] group-hover:bg-[#2E2F7F] group-hover:border-[#2E2F7F] group-hover:text-[#C9A13B] transition-colors duration-200 shrink-0"
+                      className="inline-flex items-center justify-center w-[40px] h-[40px] rounded-[10px] bg-[var(--color-gold-soft)] border border-[var(--color-gold-border)] text-[var(--color-gold-accessible)] group-hover:bg-[var(--color-primary)] group-hover:border-[var(--color-primary)] group-hover:text-[var(--color-gold)] transition-colors duration-200 shrink-0"
                     >
-                      <Icon
-                        className="w-[18px] h-[18px] md:w-[20px] md:h-[20px]"
-                        strokeWidth={1.9}
-                      />
+                      <Icon className="w-[19px] h-[19px]" strokeWidth={1.9} />
                     </span>
 
-                    <h4 className="m-0 w-full font-cairo font-bold leading-[1.35] text-[#161616] whitespace-nowrap text-[12px] sm:text-[12.5px] md:text-[13px]">
-                      {title}
-                    </h4>
+                    <div className="min-w-0 flex-1 flex items-center gap-[8px]">
+                      <span
+                        dir="ltr"
+                        className="type-badge font-nums text-[var(--color-gold-accessible)] tabular-nums shrink-0"
+                      >
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <h4 className="m-0 type-h4 text-[var(--color-primary)] min-w-0">
+                        {title}
+                      </h4>
+                    </div>
                   </article>
-                ))}
-              </div>
-            </div>
-
-            {/* Concise Provisional Reservation Note */}
-            <div
-              data-testid="pricing-provisional-disclosure"
-              className="w-full flex items-center justify-center text-center gap-[8px] rounded-[12px] bg-[#F7F8FB] border border-[#DFE5EC] px-[16px] py-[12px]"
-            >
-              <Info
-                aria-hidden="true"
-                className="w-[18px] h-[18px] text-[#947221] shrink-0"
-                strokeWidth={2}
-              />
-              <p className="m-0 font-cairo text-[12.5px] md:text-[13px] font-semibold text-[#2E2F7F] leading-[1.5]">
-                الحجوزات مبدئية لتجهيز الملف فقط.
-              </p>
+                );
+              })}
             </div>
           </div>
-        </NashkaReveal>
-      </div>
-    </section>
+
+          {/* Separate Umrah Barcode Fee Notice */}
+          <div className="pt-[var(--space-3)] border-t border-[var(--color-border-hairline)] flex items-center justify-between gap-[12px] text-right">
+            <div>
+              <span className="block type-caption text-[var(--color-text-secondary)]">
+                {PRICING_SECTION_CONTENT.separateFeeLabel}
+              </span>
+              <h4 className="m-0 type-h4 text-[var(--color-primary)]">
+                {PRICING_SECTION_CONTENT.umrahBarcodeTitle}
+              </h4>
+            </div>
+
+            <div className="inline-flex items-baseline gap-[4px] whitespace-nowrap">
+              <span
+                dir="ltr"
+                className="font-nums font-bold text-[var(--color-primary)] tabular-nums text-[18px] sm:text-[20px]"
+              >
+                {formattedUmrahFee}
+              </span>
+              <span className="font-cairo font-semibold text-[var(--color-gold-accessible)] text-[14px]">
+                {PRICING_SECTION_CONTENT.currencyLabel}
+              </span>
+            </div>
+          </div>
+        </div>
+      </NashkaReveal>
+    </NashkaSection>
   );
 }

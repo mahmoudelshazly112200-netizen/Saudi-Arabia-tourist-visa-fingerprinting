@@ -64,23 +64,23 @@ export function AdminLayout({
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F8FC] text-[#0B0B0D] flex flex-col lg:flex-row" dir="rtl">
+    <div className="min-h-screen bg-[var(--color-surface-subtle)] text-[var(--color-text-primary)] flex flex-col lg:flex-row" dir="rtl">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-68 xl:w-72 shrink-0 flex-col bg-[#0D105A] text-white border-l border-[#E8EDF4]/15">
+      <aside className="hidden lg:flex lg:w-68 xl:w-72 shrink-0 flex-col bg-[var(--color-midnight-navy)] text-[var(--color-white)] border-l border-[var(--color-border-hairline)]/15">
         <div className="px-5 py-4 flex flex-col gap-2 border-b border-white/10">
           <div className="flex items-center justify-between gap-2">
             <NashkaLogo variant="dark" size="sm" />
-            <span className="text-[11px] font-bold text-[#D6AD55] whitespace-nowrap">
+            <span className="text-[12px] font-bold text-[var(--color-gold)] whitespace-nowrap">
               بوابة الإدارة
             </span>
           </div>
           {adminEmail && (
             <div className="pt-1.5 border-t border-white/10">
-              <p className="text-[11px] font-semibold text-[#C5E5FF] truncate font-en" dir="ltr">
+              <p className="text-[12px] font-semibold text-[var(--color-secondary)] truncate font-nums" dir="ltr">
                 {adminEmail}
               </p>
               {adminRoleLabelAr && (
-                <p className="text-[11px] text-white/75 mt-0.5">{adminRoleLabelAr}</p>
+                <p className="text-[12px] text-[var(--color-secondary)] mt-0.5">{adminRoleLabelAr}</p>
               )}
             </div>
           )}
@@ -97,8 +97,8 @@ export function AdminLayout({
                 className={[
                   'w-full min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between text-sm font-semibold transition-colors cursor-pointer',
                   isActive
-                    ? 'bg-[#161A8D] text-white border border-[#D6AD55]/55'
-                    : 'text-[#C5E5FF]/85 hover:bg-white/10 hover:text-white',
+                    ? 'bg-[var(--color-primary)] text-[var(--color-white)] border border-[var(--color-gold)]/55'
+                    : 'text-[var(--color-secondary)]/85 hover:bg-white/10 hover:text-[var(--color-white)]',
                 ].join(' ')}
               >
                 <span className="flex items-center gap-2.5">
@@ -106,7 +106,7 @@ export function AdminLayout({
                   <span>{labelAr}</span>
                 </span>
                 {key === 'applications' && sessionCount > 0 && (
-                  <span className="text-xs font-bold tabular-nums text-[#D6AD55]">
+                  <span className="text-xs font-bold tabular-nums text-[var(--color-gold)]">
                     {sessionCount}
                   </span>
                 )}
@@ -120,7 +120,7 @@ export function AdminLayout({
             <button
               type="button"
               onClick={onSignOut}
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-[#DC3545] border border-white/20 hover:border-[#DC3545] text-xs font-bold text-white flex items-center justify-center gap-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6AD55]"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-[var(--color-error)] border border-white/20 hover:border-[var(--color-error)] text-xs font-bold text-[var(--color-white)] flex items-center justify-center gap-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)]"
             >
               <NashkaIcon icon={LogOut} size="sm" tone="inherit" />
               <span>تسجيل الخروج</span>
@@ -141,21 +141,21 @@ export function AdminLayout({
 
       {/* Main Content Workspace */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white border-b border-[#E8EDF4] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <header className="h-16 bg-[var(--color-surface-canvas)] border-b border-[var(--color-border-hairline)] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-[var(--z-sticky-nav)]">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen((prev) => !prev)}
               aria-label={sidebarOpen ? 'إغلاق قائمة الإدارة' : 'فتح قائمة الإدارة'}
               aria-expanded={sidebarOpen}
-              className="lg:hidden w-11 h-11 rounded-[var(--radius-btn)] border border-[#E8EDF4] text-[#161A8D] flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161A8D]"
+              className="lg:hidden w-11 h-11 rounded-[var(--radius-btn)] border border-[var(--color-border-hairline)] text-[var(--color-primary)] flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
             >
               <NashkaIcon icon={sidebarOpen ? X : Menu} size="md" tone="primary" />
             </button>
-            <nav aria-label="مسار التنقل" className="text-sm font-semibold text-[#5A657D] truncate">
-              <span className="text-[#161A8D] font-bold">لوحة الإدارة</span>
-              <span className="mx-2 text-[#5A657D]/60" aria-hidden="true">/</span>
-              <span className="text-[#0B0B0D]">
+            <nav aria-label="مسار التنقل" className="text-sm font-semibold text-[var(--color-text-secondary)] truncate">
+              <span className="text-[var(--color-primary)] font-bold">لوحة الإدارة</span>
+              <span className="mx-2 text-[var(--color-text-secondary)]/60" aria-hidden="true">/</span>
+              <span className="text-[var(--color-text-primary)]">
                 {ADMIN_NAV_ITEMS.find((item) => item.key === activeTab)?.labelAr}
               </span>
             </nav>
@@ -178,7 +178,7 @@ export function AdminLayout({
                 leadingIcon={LogOut}
                 onClick={onSignOut}
                 aria-label="تسجيل الخروج من الإدارة"
-                className="lg:hidden min-h-[44px] md:min-h-[40px] text-[#0B0B0D]"
+                className="lg:hidden min-h-[44px] md:min-h-[40px] text-[var(--color-text-primary)]"
               >
                 <span className="hidden sm:inline">خروج</span>
               </Button>
@@ -188,11 +188,11 @@ export function AdminLayout({
 
         {/* Mobile Drawer */}
         {sidebarOpen && (
-          <div className="lg:hidden bg-[#0D105A] text-white border-b border-white/10 px-4 py-4 space-y-1.5">
+          <div className="lg:hidden bg-[var(--color-midnight-navy)] text-[var(--color-white)] border-b border-white/10 px-4 py-4 space-y-1.5">
             <div className="pb-3 mb-2 border-b border-white/10 flex items-center justify-between gap-2">
               <NashkaLogo variant="dark" size="sm" />
               {adminEmail && (
-                <span className="text-xs text-[#C5E5FF] truncate font-en" dir="ltr">
+                <span className="text-xs text-[var(--color-secondary)] truncate font-nums" dir="ltr">
                   {adminEmail}
                 </span>
               )}
@@ -207,8 +207,8 @@ export function AdminLayout({
                   className={[
                     'w-full min-h-[46px] px-3.5 py-2.5 rounded-xl flex items-center justify-between text-sm font-semibold cursor-pointer',
                     isActive
-                      ? 'bg-[#161A8D] text-white border border-[#D6AD55]/55'
-                      : 'text-[#C5E5FF] hover:bg-white/10',
+                      ? 'bg-[var(--color-primary)] text-[var(--color-white)] border border-[var(--color-gold)]/55'
+                      : 'text-[var(--color-secondary)] hover:bg-white/10',
                   ].join(' ')}
                 >
                   <span className="flex items-center gap-2.5">
@@ -223,7 +223,7 @@ export function AdminLayout({
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="w-full flex items-center gap-2 min-h-[44px] px-3.5 text-sm text-[#FDECEE] hover:text-white cursor-pointer"
+                  className="w-full flex items-center gap-2 min-h-[44px] px-3.5 text-sm text-[var(--color-error-border)] hover:text-white cursor-pointer"
                 >
                   <NashkaIcon icon={LogOut} size="sm" tone="inherit" />
                   <span>تسجيل الخروج</span>
@@ -231,7 +231,7 @@ export function AdminLayout({
               )}
               <Link
                 to="/"
-                className="flex items-center gap-2 min-h-[44px] px-3.5 text-sm text-[#C5E5FF] hover:text-white"
+                className="flex items-center gap-2 min-h-[44px] px-3.5 text-sm text-[var(--color-secondary)] hover:text-white"
               >
                 <NashkaIcon icon={ArrowRight} size="sm" tone="inherit" />
                 <span>العودة لواجهة العملاء</span>

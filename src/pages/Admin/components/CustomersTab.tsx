@@ -56,7 +56,7 @@ export function CustomersTab({
       <div className="bg-white rounded-2xl border border-[#E8EDF4] overflow-hidden">
         <div className="p-4 sm:p-6 border-b border-[#E8EDF4] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h1 className="text-lg sm:text-xl font-extrabold text-[#0B0B0D]">
+            <h1 className="text-lg sm:text-xl font-bold text-[#0B0B0D]">
               سجل العملاء المسجلين
             </h1>
             <p className="text-xs sm:text-sm text-[#5A657D] mt-0.5">
@@ -125,7 +125,7 @@ export function CustomersTab({
                           {cust.hasSharedPhoneConflict && (
                             <span
                               title="رقم الهاتف مستخدم مع أكثر من اسم مسجل — يحتاج مراجعة"
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFF5E5] border border-[#E99A28]/45 text-[11px] font-bold text-[#854D0E]"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFF5E5] border border-[#E99A28]/45 text-[12px] font-bold text-[#854D0E]"
                             >
                               <AlertTriangle className="w-3 h-3 shrink-0" aria-hidden="true" />
                               <span>تطابق رقم هاتف — للمراجعة</span>
@@ -134,7 +134,7 @@ export function CustomersTab({
                         </div>
                       </td>
                       <td
-                        className="py-3.5 px-4 font-en tabular-nums text-right text-[#334155]"
+                        className="py-3.5 px-4 font-nums tabular-nums text-right text-[#334155]"
                         dir="ltr"
                       >
                         {cust.phoneNumber}
@@ -145,7 +145,7 @@ export function CustomersTab({
                         <button
                           type="button"
                           onClick={() => onOpenCustomerOrders(cust)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EFF4FF] hover:bg-[#161A8D] text-[#161A8D] hover:text-white border border-[#C5E5FF] text-xs font-extrabold tabular-nums transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EFF4FF] hover:bg-[#161A8D] text-[#161A8D] hover:text-white border border-[#C5E5FF] text-xs font-bold tabular-nums transition-colors cursor-pointer"
                         >
                           <span>{cust.applicationsCount} طلب</span>
                           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -165,9 +165,9 @@ export function CustomersTab({
                   <div key={cust.id} className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 space-y-1">
-                        <p className="text-base font-extrabold text-[#0B0B0D]">{cust.fullName}</p>
+                        <p className="text-base font-bold text-[#0B0B0D]">{cust.fullName}</p>
                         <p
-                          className="text-xs font-semibold text-[#334155] font-en tabular-nums text-right"
+                          className="text-xs font-semibold text-[#334155] font-nums tabular-nums text-right"
                           dir="ltr"
                         >
                           {cust.phoneNumber}
@@ -177,7 +177,7 @@ export function CustomersTab({
                       <button
                         type="button"
                         onClick={() => onOpenCustomerOrders(cust)}
-                        className="min-h-[44px] px-3 py-2 rounded-xl bg-[#161A8D] text-white text-xs font-extrabold tabular-nums inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                        className="min-h-[44px] px-3 py-2 rounded-xl bg-[#161A8D] text-white text-xs font-bold tabular-nums inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                       >
                         <span>{cust.applicationsCount} طلب</span>
                         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function CustomersTab({
                     </div>
 
                     {cust.hasSharedPhoneConflict && (
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFF5E5] border border-[#E99A28]/45 text-[11px] font-bold text-[#854D0E]">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFF5E5] border border-[#E99A28]/45 text-[12px] font-bold text-[#854D0E]">
                         <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>تطابق رقم هاتف — للمراجعة</span>
                       </div>
@@ -231,7 +231,7 @@ export function CustomersTab({
       {canManageCustomers && (
         <div className="bg-white rounded-2xl border border-[#E8EDF4] overflow-hidden">
           <div className="px-4 py-4 sm:px-6 border-b border-[#E8EDF4] flex items-center justify-between gap-2">
-            <h2 className="text-base sm:text-lg font-extrabold text-[#0B0B0D]">العملاء المحتملون</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#0B0B0D]">العملاء المحتملون</h2>
             <span className="text-xs font-bold text-[#5A657D] tabular-nums">
               {progressiveLeads.length} سجل
             </span>
@@ -260,7 +260,7 @@ export function CustomersTab({
                       <tr key={lead.id} className="hover:bg-[#F4F8FC]/60">
                         <td className="py-3 px-4 font-bold text-[#0B0B0D]">{lead.fullName}</td>
                         <td
-                          className="py-3 px-4 font-en tabular-nums text-right text-[#334155]"
+                          className="py-3 px-4 font-nums tabular-nums text-right text-[#334155]"
                           dir="ltr"
                         >
                           {lead.phoneNumber}
@@ -308,7 +308,7 @@ export function CustomersTab({
                     <div className="min-w-0 space-y-0.5">
                       <p className="text-sm font-bold text-[#0B0B0D] truncate">{lead.fullName}</p>
                       <p
-                        className="text-xs text-[#5A657D] font-en tabular-nums text-right"
+                        className="text-xs text-[#5A657D] font-nums tabular-nums text-right"
                         dir="ltr"
                       >
                         {lead.phoneNumber}

@@ -99,7 +99,7 @@ export function RolesTab({
         <div className="p-4 sm:p-6 border-b border-[#E8EDF4] flex items-start gap-3">
           <NashkaIconBox icon={Users} size="md" tone="soft" />
           <div>
-            <h1 className="text-lg sm:text-xl font-extrabold text-[#0B0B0D]">
+            <h1 className="text-lg sm:text-xl font-bold text-[#0B0B0D]">
               إدارة أعضاء فريق العمل
             </h1>
             <p className="text-xs sm:text-sm text-[#5A657D] mt-0.5">
@@ -147,7 +147,7 @@ export function RolesTab({
                   value={staffEmailInput}
                   onChange={(e) => onStaffEmailChange(e.target.value)}
                   placeholder="staff@gmail.com"
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8EDF4] bg-white text-sm text-[#0B0B0D] font-en text-right focus:outline-none focus:border-[#161A8D]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8EDF4] bg-white text-sm text-[#0B0B0D] font-nums text-right focus:outline-none focus:border-[#161A8D]"
                 />
               </div>
 
@@ -226,10 +226,10 @@ export function RolesTab({
               <tbody className="divide-y divide-[#E8EDF4]">
                 {/* Explicitly Protected Super Admin Row */}
                 <tr className="bg-[#F4F8FC]/60">
-                  <td className="py-3.5 px-4 font-extrabold text-[#161A8D]">
+                  <td className="py-3.5 px-4 font-bold text-[#161A8D]">
                     الحساب الرئيسي للنظام
                   </td>
-                  <td className="py-3.5 px-4 font-en text-[#0B0B0D] text-right" dir="ltr">
+                  <td className="py-3.5 px-4 font-nums text-[#0B0B0D] text-right" dir="ltr">
                     {BOOTSTRAPPED_SUPER_ADMIN_EMAIL}
                   </td>
                   <td className="py-3.5 px-4 font-bold text-[#0B0B0D]">
@@ -246,7 +246,7 @@ export function RolesTab({
                 {staffEntries.map((entry) => (
                   <tr key={entry.staffKey}>
                     <td className="py-3 px-4 font-bold text-[#0B0B0D]">{entry.displayName}</td>
-                    <td className="py-3 px-4 font-en text-[#334155] text-right" dir="ltr">
+                    <td className="py-3 px-4 font-nums text-[#334155] text-right" dir="ltr">
                       {entry.email}
                     </td>
                     <td className="py-3 px-4">
@@ -297,8 +297,8 @@ export function RolesTab({
             <div className="p-4 rounded-xl bg-[#F4F8FC] border border-[#C5E5FF] space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-extrabold text-[#161A8D]">الحساب الرئيسي للنظام</p>
-                  <p className="text-xs text-[#334155] font-en text-right mt-0.5" dir="ltr">
+                  <p className="text-sm font-bold text-[#161A8D]">الحساب الرئيسي للنظام</p>
+                  <p className="text-xs text-[#334155] font-nums text-right mt-0.5" dir="ltr">
                     {BOOTSTRAPPED_SUPER_ADMIN_EMAIL}
                   </p>
                 </div>
@@ -306,7 +306,7 @@ export function RolesTab({
                   {ADMIN_ROLE_LABELS_AR[AdminRole.SUPER_ADMIN]}
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#C5E5FF] text-[11px] font-bold text-[#161A8D]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#C5E5FF] text-[12px] font-bold text-[#161A8D]">
                 <Shield className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>محمي · لا يمكن إزالته أو خفض صلاحيته</span>
               </span>
@@ -319,7 +319,7 @@ export function RolesTab({
               >
                 <div>
                   <p className="text-sm font-bold text-[#0B0B0D]">{entry.displayName}</p>
-                  <p className="text-xs text-[#5A657D] font-en text-right mt-0.5" dir="ltr">
+                  <p className="text-xs text-[#5A657D] font-nums text-right mt-0.5" dir="ltr">
                     {entry.email}
                   </p>
                 </div>
@@ -365,7 +365,7 @@ export function RolesTab({
       {/* Section 2: Permissions Matrix */}
       <div className="bg-white rounded-2xl border border-[#E8EDF4] overflow-hidden">
         <div className="p-4 sm:p-6 border-b border-[#E8EDF4]">
-          <h2 className="text-lg sm:text-xl font-extrabold text-[#0B0B0D]">مصفوفة الصلاحيات</h2>
+          <h2 className="text-lg sm:text-xl font-bold text-[#0B0B0D]">مصفوفة الصلاحيات</h2>
           <p className="text-xs sm:text-sm text-[#5A657D] mt-0.5">
             توزيع الصلاحيات المعتمد لكل دور وظيفي داخل لوحة الإدارة والخادم
           </p>
@@ -415,7 +415,7 @@ export function RolesTab({
                   className="w-full min-h-[44px] flex items-center justify-between gap-3 text-right cursor-pointer"
                 >
                   <div>
-                    <p className="text-sm font-extrabold text-[#0B0B0D]">{item.titleAr}</p>
+                    <p className="text-sm font-bold text-[#0B0B0D]">{item.titleAr}</p>
                     <p className="text-xs text-[#5A657D] mt-0.5">{item.descriptionAr}</p>
                   </div>
                   {isExpanded ? (

@@ -254,9 +254,9 @@ export function ApplicationsTab({
         >
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs sm:text-sm font-bold text-[#5A657D]">إجمالي الطلبات</p>
-            <span className="text-[11px] font-bold text-[#161A8D]">عرض الكل</span>
+            <span className="text-[12px] font-bold text-[#161A8D]">عرض الكل</span>
           </div>
-          <p className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#161A8D] tabular-nums">
+          <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#161A8D] tabular-nums">
             {records.length}
           </p>
         </button>
@@ -280,9 +280,9 @@ export function ApplicationsTab({
             <p className="text-xs sm:text-sm font-bold text-[#5A657D]">
               الطلبات بانتظار المراجعة
             </p>
-            <span className="text-[11px] font-bold text-[#8B6918]">تصفية مباشرة</span>
+            <span className="text-[12px] font-bold text-[#8B6918]">تصفية مباشرة</span>
           </div>
-          <p className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0B0B0D] tabular-nums">
+          <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B0B0D] tabular-nums">
             {pendingReviewCount}
           </p>
         </button>
@@ -296,14 +296,14 @@ export function ApplicationsTab({
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  className="text-xs sm:text-sm font-extrabold text-[#8B6918] font-en tabular-nums"
+                  className="text-xs sm:text-sm font-bold text-[#8B6918] font-nums tabular-nums"
                   dir="ltr"
                 >
                   {selectedApplication.referenceId}
                 </span>
                 <ApplicationStatusBadge status={selectedApplication.status} />
               </div>
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#0B0B0D]">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0B0B0D]">
                 {selectedApplication.fullName}
               </h2>
             </div>
@@ -347,7 +347,7 @@ export function ApplicationsTab({
                 <div>
                   <span className="text-xs text-[#5A657D] block">رقم الهاتف / واتساب</span>
                   <span
-                    className="font-bold text-[#0B0B0D] font-en tabular-nums inline-block mt-0.5"
+                    className="font-bold text-[#0B0B0D] font-nums tabular-nums inline-block mt-0.5"
                     dir="ltr"
                   >
                     {selectedApplication.phoneNumber}
@@ -362,7 +362,7 @@ export function ApplicationsTab({
                 <div>
                   <span className="text-xs text-[#5A657D] block">تاريخ السفر المتوقع</span>
                   <span
-                    className="font-bold text-[#0B0B0D] font-en tabular-nums inline-block mt-0.5"
+                    className="font-bold text-[#0B0B0D] font-nums tabular-nums inline-block mt-0.5"
                     dir="ltr"
                   >
                     {selectedApplication.expectedTravelDate}
@@ -444,7 +444,7 @@ export function ApplicationsTab({
                     </Button>
                   </form>
                 ) : (
-                  <p className="text-xs font-semibold text-[#5A657D] pt-2 leading-relaxed">
+                  <p className="text-xs font-semibold text-[#5A657D] pt-2 leading-[1.65]">
                     {isClosedForNonSuperAdmin
                       ? 'تم إغلاق هذا الطلب؛ تقتصر إعادة فتح الطلبات المغلقة على المدير العام فقط'
                       : 'دورك الحالي للعرض فقط — تحديث حالة الطلب مخصص لمدير عمليات التأشيرات أو المدير العام'}
@@ -462,7 +462,7 @@ export function ApplicationsTab({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <NashkaIcon icon={MessageCircle} size="md" tone="primary" />
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#0B0B0D]">
+                    <h3 className="text-sm font-bold text-[#0B0B0D]">
                       إشعار تأكيد الطلب التلقائي عبر واتساب
                     </h3>
                     <p className="text-xs text-[#5A657D]">
@@ -473,12 +473,12 @@ export function ApplicationsTab({
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   {selectedApplication.whatsappConfirmation?.status === 'sent' ? (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#E9F8F0] border border-[#16A36A]/35 text-xs font-extrabold text-[#15803D] whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#E9F8F0] border border-[#16A36A]/35 text-xs font-bold text-[#15803D] whitespace-nowrap">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>تم الإرسال</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-xs font-extrabold text-[#991B1B] whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-xs font-bold text-[#991B1B] whitespace-nowrap">
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>تعذّر الإرسال</span>
                     </span>
@@ -505,7 +505,7 @@ export function ApplicationsTab({
                 <div className="md:col-span-5 space-y-1.5">
                   <p className="text-[#5A657D]">
                     الرقم المستهدف:{' '}
-                    <span className="font-en font-bold text-[#0B0B0D] tabular-nums" dir="ltr">
+                    <span className="font-nums font-bold text-[#0B0B0D] tabular-nums" dir="ltr">
                       {selectedApplication.whatsappConfirmation?.recipientPhone ||
                         normalizeWhatsappDigits(selectedApplication.phoneNumber) ||
                         selectedApplication.phoneNumber}
@@ -514,7 +514,7 @@ export function ApplicationsTab({
                   {selectedApplication.whatsappConfirmation?.lastAttemptAtIso && (
                     <p className="text-[#5A657D]">
                       آخر محاولة:{' '}
-                      <span className="font-en tabular-nums text-[#0B0B0D]" dir="ltr">
+                      <span className="font-nums tabular-nums text-[#0B0B0D]" dir="ltr">
                         {selectedApplication.whatsappConfirmation.lastAttemptAtIso
                           .slice(0, 19)
                           .replace('T', ' ')}
@@ -527,7 +527,7 @@ export function ApplicationsTab({
                       تم تأكيد الإرسال لمرة واحدة فقط لهذا الطلب، ولن يتكرر الإرسال تلقائيًا
                     </p>
                   ) : (
-                    <p className="text-[#991B1B] font-semibold leading-relaxed">
+                    <p className="text-[#991B1B] font-semibold leading-[1.65]">
                       {selectedApplication.whatsappConfirmation?.failureReason ||
                         'لم يكتمل الإرسال التلقائي لهذا الطلب، والطلب محفوظ بالكامل ويمكن إعادة المحاولة'}
                     </p>
@@ -535,10 +535,10 @@ export function ApplicationsTab({
                 </div>
 
                 <div className="md:col-span-7 bg-white rounded-lg border border-[#E8EDF4] p-3">
-                  <span className="text-[11px] font-bold text-[#5A657D] block mb-1">
+                  <span className="text-[12px] font-bold text-[#5A657D] block mb-1">
                     نص رسالة التأكيد المعتمدة (من بيانات الطلب المحفوظ):
                   </span>
-                  <p className="text-xs text-[#0B0B0D] leading-relaxed whitespace-pre-line">
+                  <p className="text-xs text-[#0B0B0D] leading-[1.65] whitespace-pre-line">
                     {selectedApplication.whatsappConfirmation?.messagePreview ||
                       [
                         `أهلًا ${selectedApplication.fullName}، تم تسجيل طلب التأشيرة السياحية السعودية مع نشكا للسياحة`,
@@ -555,7 +555,7 @@ export function ApplicationsTab({
             {/* Attached Documents Section inside Unified Detail Screen */}
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm sm:text-base font-extrabold text-[#0B0B0D]">
+                <h3 className="text-sm sm:text-base font-bold text-[#0B0B0D]">
                   المستندات المرفقة
                 </h3>
                 <span className="text-xs text-[#5A657D]">
@@ -577,14 +577,14 @@ export function ApplicationsTab({
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">
                             <NashkaIcon icon={FileText} size="md" tone="primary" />
-                            <p className="text-sm font-extrabold text-[#0B0B0D]">
+                            <p className="text-sm font-bold text-[#0B0B0D]">
                               {docItem.labelAr}
                             </p>
                           </div>
                           <DocumentStatusBadge status={docItem.verificationStatus} />
                         </div>
                         <p
-                          className="text-xs text-[#5A657D] font-en truncate text-right"
+                          className="text-xs text-[#5A657D] font-nums truncate text-right"
                           dir="ltr"
                         >
                           {docItem.fileName} ({formatFileSize(docItem.fileSizeBytes)})
@@ -724,19 +724,19 @@ export function ApplicationsTab({
             {/* Notes & Change History Log Below */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-[#E8EDF4]">
               <div className="rounded-xl border border-[#E8EDF4] bg-[#F8FAFD] p-4 space-y-1.5">
-                <h3 className="text-sm font-extrabold text-[#0B0B0D]">ملاحظات المتقدم</h3>
-                <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                <h3 className="text-sm font-bold text-[#0B0B0D]">ملاحظات المتقدم</h3>
+                <p className="text-xs sm:text-sm text-[#334155] leading-[1.65]">
                   {selectedApplication.explanatoryNotes || 'لا توجد ملاحظات مرفقة من المتقدم'}
                 </p>
               </div>
 
               <div className="rounded-xl border border-[#E8EDF4] bg-[#F8FAFD] p-4 space-y-3">
-                <h3 className="text-sm font-extrabold text-[#0B0B0D]">سجل التغييرات</h3>
+                <h3 className="text-sm font-bold text-[#0B0B0D]">سجل التغييرات</h3>
                 {!selectedApplication.statusHistory ||
                 selectedApplication.statusHistory.length === 0 ? (
                   <p className="text-xs text-[#5A657D]">
                     لم تُسجل تغييرات إدارية على هذا الطلب بعد (تاريخ التسجيل:{' '}
-                    <span className="font-en tabular-nums" dir="ltr">
+                    <span className="font-nums tabular-nums" dir="ltr">
                       {selectedApplication.createdAt.slice(0, 16).replace('T', ' ')}
                     </span>
                     ).
@@ -751,18 +751,18 @@ export function ApplicationsTab({
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="font-bold text-[#0B0B0D]">{entry.summaryAr}</span>
                           <span
-                            className="inline-flex items-center gap-1 text-[11px] text-[#5A657D] font-en tabular-nums"
+                            className="inline-flex items-center gap-1 text-[12px] text-[#5A657D] font-nums tabular-nums"
                             dir="ltr"
                           >
                             <Clock className="w-3 h-3" aria-hidden="true" />
                             {entry.timestampIso.slice(0, 16).replace('T', ' ')}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#5A657D]">
+                        <p className="text-[12px] text-[#5A657D]">
                           بواسطة: <span className="font-semibold text-[#161A8D]">{entry.actorRoleAr}</span>
                         </p>
                         {entry.note && (
-                          <p className="text-[11px] text-[#334155] bg-[#F4F8FC] rounded px-2 py-1">
+                          <p className="text-[12px] text-[#334155] bg-[#F4F8FC] rounded px-2 py-1">
                             {entry.note}
                           </p>
                         )}
@@ -780,7 +780,7 @@ export function ApplicationsTab({
           <div className="p-4 sm:p-6 border-b border-[#E8EDF4] space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <h1 className="text-lg sm:text-xl font-extrabold text-[#0B0B0D]">
+                <h1 className="text-lg sm:text-xl font-bold text-[#0B0B0D]">
                   سجل طلبات التأشيرة السياحية
                 </h1>
                 <p className="text-xs sm:text-sm text-[#5A657D] mt-0.5">
@@ -841,7 +841,7 @@ export function ApplicationsTab({
               <div className="rounded-xl bg-[#EFF4FF] border border-[#C5E5FF] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#161A8D]">
                 <span>
                   عرض طلبات العميل: {customerFilter.fullName}{' '}
-                  <span className="font-en tabular-nums mx-1" dir="ltr">
+                  <span className="font-nums tabular-nums mx-1" dir="ltr">
                     ({customerFilter.phoneNumber})
                   </span>
                 </span>
@@ -867,7 +867,7 @@ export function ApplicationsTab({
               <h2 className="text-base sm:text-lg font-bold text-[#0B0B0D]">
                 لا توجد طلبات مطابقة للعرض حالياً
               </h2>
-              <p className="mt-2 text-sm text-[#5A657D] leading-relaxed">
+              <p className="mt-2 text-sm text-[#5A657D] leading-[1.65]">
                 بمجرد إرسال طلب جديد من صفحة التقديم أو تعديل معايير البحث والتصفية ستظهر النتائج
                 هنا مباشرة
               </p>
@@ -893,7 +893,7 @@ export function ApplicationsTab({
                     {filteredApplications.map((app) => (
                       <tr key={app.id} className="hover:bg-[#F4F8FC]/80 transition-colors">
                         <td
-                          className="py-3.5 px-4 text-xs font-extrabold text-[#161A8D] font-en tabular-nums whitespace-nowrap text-right"
+                          className="py-3.5 px-4 text-xs font-bold text-[#161A8D] font-nums tabular-nums whitespace-nowrap text-right"
                           dir="ltr"
                         >
                           {app.referenceId}
@@ -902,13 +902,13 @@ export function ApplicationsTab({
                           {app.fullName}
                         </td>
                         <td
-                          className="py-3.5 px-4 font-en tabular-nums text-[#334155] whitespace-nowrap text-right"
+                          className="py-3.5 px-4 font-nums tabular-nums text-[#334155] whitespace-nowrap text-right"
                           dir="ltr"
                         >
                           {app.phoneNumber}
                         </td>
                         <td
-                          className="py-3.5 px-4 font-en tabular-nums text-[#334155] whitespace-nowrap text-right"
+                          className="py-3.5 px-4 font-nums tabular-nums text-[#334155] whitespace-nowrap text-right"
                           dir="ltr"
                         >
                           {app.expectedTravelDate}
@@ -961,11 +961,11 @@ export function ApplicationsTab({
                   <div key={app.id} className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-base font-extrabold text-[#0B0B0D] truncate">
+                        <p className="text-base font-bold text-[#0B0B0D] truncate">
                           {app.fullName}
                         </p>
                         <p
-                          className="text-xs font-extrabold text-[#161A8D] font-en tabular-nums mt-0.5 text-right"
+                          className="text-xs font-bold text-[#161A8D] font-nums tabular-nums mt-0.5 text-right"
                           dir="ltr"
                         >
                           {app.referenceId}

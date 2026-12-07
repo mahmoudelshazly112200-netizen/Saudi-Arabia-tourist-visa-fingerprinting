@@ -179,7 +179,7 @@ export function IntegrationsTab() {
           <div className="flex items-start gap-3">
             <NashkaIcon icon={Database} size="lg" tone="primary" className="mt-0.5 shrink-0" />
             <div>
-              <h1 className="text-lg sm:text-xl font-extrabold text-[#0B0B0D]">
+              <h1 className="text-lg sm:text-xl font-bold text-[#0B0B0D]">
                 بطاقات حالة الخدمات
               </h1>
               <p className="text-xs sm:text-sm text-[#5A657D] mt-0.5">
@@ -188,7 +188,7 @@ export function IntegrationsTab() {
               {lastCheckedIso && (
                 <p className="text-xs font-semibold text-[#161A8D] mt-1">
                   وقت آخر فحص:{' '}
-                  <span className="font-en tabular-nums" dir="ltr">
+                  <span className="font-nums tabular-nums" dir="ltr">
                     {lastCheckedIso.slice(0, 19).replace('T', ' ')} UTC
                   </span>
                 </p>
@@ -218,20 +218,20 @@ export function IntegrationsTab() {
               <div className="space-y-1.5">
                 {/* Inline Status Badge Next to Service Title (Desktop & Mobile) */}
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm sm:text-base font-extrabold text-[#0B0B0D]">
+                  <h2 className="text-sm sm:text-base font-bold text-[#0B0B0D]">
                     {service.titleAr}
                   </h2>
                   <ServiceStatusBadge status={service.status} />
                 </div>
 
-                <p className="text-xs font-semibold text-[#5A657D] font-en text-right" dir="ltr">
+                <p className="text-xs font-semibold text-[#5A657D] font-nums text-right" dir="ltr">
                   {service.technicalName}
                 </p>
               </div>
 
               <p
                 className={[
-                  'text-xs leading-relaxed pt-2 border-t border-[#E8EDF4]',
+                  'text-xs leading-[1.65] pt-2 border-t border-[#E8EDF4]',
                   service.status === 'attention_needed'
                     ? 'font-bold text-[#991B1B]'
                     : 'text-[#334155]',
@@ -249,7 +249,7 @@ export function IntegrationsTab() {
         <div className="flex items-start gap-2.5">
           <NashkaIcon icon={ShieldAlert} size="md" tone="muted" className="mt-0.5 shrink-0" />
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-[#0B0B0D]">
+            <h2 className="text-base sm:text-lg font-bold text-[#0B0B0D]">
               إشعارات البريد الإلكتروني وواتساب التلقائية
             </h2>
             <p className="text-xs sm:text-sm text-[#5A657D] mt-0.5">

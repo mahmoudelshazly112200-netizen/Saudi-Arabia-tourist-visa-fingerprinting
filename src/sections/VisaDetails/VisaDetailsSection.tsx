@@ -1,97 +1,92 @@
 import React from 'react';
-import { Calendar, Clock, LogIn, Timer } from 'lucide-react';
+import { Info } from 'lucide-react';
+import {
+  VISA_DETAIL_ITEMS,
+  VISA_DETAILS_HEADER,
+  VISA_DETAILS_PROTECTED_NOTE,
+} from '../../constants/content';
 import { NashkaReveal } from '../../components/ui/NashkaReveal';
-
-const VISA_SPEC_ITEMS = [
-  {
-    id: 'validity',
-    value: '90',
-    unit: 'يومًا',
-    title: 'صلاحية التأشيرة',
-    Icon: Calendar,
-  },
-  {
-    id: 'stay-duration',
-    value: '90',
-    unit: 'يومًا',
-    title: 'مدة الإقامة',
-    Icon: Clock,
-  },
-  {
-    id: 'entries',
-    value: '1',
-    unit: 'مرة',
-    title: 'عدد مرات الدخول',
-    Icon: LogIn,
-  },
-  {
-    id: 'processing-time',
-    value: '3',
-    unit: 'أيام عمل',
-    title: 'مدة الإصدار المتوقعة',
-    Icon: Timer,
-  },
-] as const;
+import { NashkaSection } from '../../components/layout/NashkaSection';
+import { SectionHeading } from '../../components/ui/SectionHeading';
 
 export function VisaDetailsSection() {
   return (
-    <section
+    <NashkaSection
       id="visa-details"
-      dir="rtl"
-      aria-labelledby="visa-details-heading"
-      className="relative w-full scroll-mt-20 overflow-hidden py-[36px] md:py-[64px] lg:py-[80px] bg-[#F7F8FB] border-b border-[#DFE5EC]"
+      ariaLabelledBy="visa-details-heading"
+      variant="afterHero"
+      surface="subtle"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px]">
-        {/* Section Heading */}
-        <NashkaReveal className="text-center mb-[20px] md:mb-[32px] lg:mb-[48px]">
-          <h2
-            id="visa-details-heading"
-            className="m-0 font-cairo font-extrabold text-[#2E2F7F] leading-[1.22] tracking-tight text-[24px] sm:text-[28px] md:text-[34px] lg:text-[40px]"
-          >
-            تفاصيل التأشيرة
-          </h2>
-        </NashkaReveal>
+      <SectionHeading
+        id="visa-details-heading"
+        title={VISA_DETAILS_HEADER.title}
+      />
 
-        {/* 4 Equal Balanced KPI Cards — Numbers & Durations as Primary Visual Focus */}
-        <NashkaReveal delay={0.04}>
+      {/* Architectural Specification Ledger (Single Unified Hairline Matrix) */}
+      <NashkaReveal delay={0.04}>
+        <div className="rounded-[20px] border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] overflow-hidden shadow-[var(--shadow-ledger)]">
+          <div
+            aria-hidden="true"
+            className="h-[3px] w-full"
+            style={{ background: 'var(--gradient-visa-ledger-bar)' }}
+          />
+
           <div
             dir="rtl"
             data-testid="visa-details-grid"
-            className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-[10px] sm:gap-[12px] md:gap-[16px] lg:gap-[24px]"
+            className="grid grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-px bg-[var(--color-border-hairline)]"
           >
-            {VISA_SPEC_ITEMS.map(({ id, value, unit, title, Icon }) => (
-              <article
-                key={id}
-                className="[container-type:inline-size] w-full h-full bg-[#FFFFFF] border border-[#DFE5EC] hover:border-[#C9A13B]/75 rounded-[16px] p-[14px] sm:p-[16px] md:p-[24px] lg:p-[32px] shadow-[0_2px_10px_-6px_rgba(46,47,127,0.05)] hover:shadow-[0_10px_24px_-14px_rgba(46,47,127,0.14)] transition-all duration-200 flex flex-col justify-between items-start gap-[12px] sm:gap-[16px] md:gap-[24px] text-right"
-              >
-                {/* Top-Right Architectural Icon Tile */}
-                <span
-                  aria-hidden="true"
-                  className="inline-flex items-center justify-center w-[38px] h-[38px] md:w-[44px] md:h-[44px] rounded-[10px] md:rounded-[12px] bg-[#FBF7EC] border border-[#E8D6A4] text-[#947221] shrink-0"
+            {VISA_DETAIL_ITEMS.map((item) => {
+              const hasNumeric = 'numericValue' in item;
+
+              return (
+                <article
+                  key={item.id}
+                  className="[container-type:inline-size] w-full h-full bg-[var(--color-surface-canvas)] hover:bg-[var(--color-gold-soft)]/45 p-[16px] sm:p-[20px] lg:p-[28px] transition-colors duration-200 flex flex-col justify-between gap-[12px] sm:gap-[16px] text-right"
                 >
-                  <Icon className="w-[19px] h-[19px] md:w-[22px] md:h-[22px]" strokeWidth={1.9} />
-                </span>
-
-                {/* Dominant Number + Unit Single-Baseline Lockup & Card Title */}
-                <div className="w-full">
-                  <div className="flex items-baseline gap-[6px] sm:gap-[8px] whitespace-nowrap">
-                    <span className="font-cairo font-extrabold leading-none text-[#2E2F7F] tabular-nums tracking-tight text-[clamp(34px,24cqi,46px)] md:text-[56px] lg:text-[clamp(52px,24cqi,68px)]">
-                      {value}
-                    </span>
-                    <span className="font-cairo font-bold leading-none text-[#2E2F7F] text-[clamp(13px,9.4cqi,16px)] md:text-[18px] lg:text-[20px]">
-                      {unit}
-                    </span>
-                  </div>
-
-                  <h3 className="m-0 mt-[8px] sm:mt-[12px] w-full font-cairo font-bold leading-[1.35] text-[#161616] whitespace-nowrap text-[clamp(12.5px,8.8cqi,14.5px)] md:text-[16px] lg:text-[17.5px]">
-                    {title}
+                  {/* Specification Label */}
+                  <h3 className="m-0 font-cairo font-semibold text-[var(--color-text-secondary)] leading-[var(--line-height-h4)] text-[clamp(12.5px,7.2cqi,14px)] sm:text-[length:var(--text-body-sm)] min-w-0">
+                    {item.label}
                   </h3>
-                </div>
-              </article>
-            ))}
+
+                  {/* Prominent Specification Datum */}
+                  <div className="pt-[8px] border-t border-[var(--color-border-subtle)]">
+                    {hasNumeric ? (
+                      <p className="m-0 flex items-baseline gap-[6px] leading-[var(--line-height-numeral)] whitespace-nowrap">
+                        <span
+                          dir="ltr"
+                          className="font-nums font-bold text-[var(--color-primary)] tabular-nums [unicode-bidi:isolate] text-[clamp(24px,16cqi,32px)] sm:text-[32px] md:text-[36px] lg:text-[40px] leading-[var(--line-height-numeral)]"
+                        >
+                          {item.numericValue}
+                        </span>
+                        <span className="font-cairo font-bold text-[var(--color-primary)] text-[clamp(13.5px,8.5cqi,16.5px)] sm:text-[17px] md:text-[19px] lg:text-[20px] leading-[var(--line-height-numeral)]">
+                          {item.unitText}
+                        </span>
+                      </p>
+                    ) : (
+                      <p className="m-0 font-cairo font-bold text-[var(--color-primary)] leading-[var(--line-height-h2)] text-[clamp(16.5px,10.5cqi,21px)] sm:text-[21px] md:text-[24px] lg:text-[25px]">
+                        {item.valueText}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </NashkaReveal>
-      </div>
-    </section>
+
+          {/* Protected Essential Clarifications Strip */}
+          <div className="border-t border-[var(--color-border-hairline)] bg-[var(--color-surface-subtle)]/70 px-[16px] sm:px-[24px] py-[12px] flex items-center justify-center gap-[8px] text-center">
+            <Info
+              aria-hidden="true"
+              className="w-[16px] h-[16px] text-[var(--color-gold-accessible)] shrink-0"
+              strokeWidth={2}
+            />
+            <p className="m-0 type-caption text-[var(--color-text-secondary)]">
+              {VISA_DETAILS_PROTECTED_NOTE}
+            </p>
+          </div>
+        </div>
+      </NashkaReveal>
+    </NashkaSection>
   );
 }

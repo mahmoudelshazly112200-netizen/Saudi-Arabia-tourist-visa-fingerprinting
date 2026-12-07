@@ -139,7 +139,7 @@ export function DocumentsReviewTab({
       <div className="bg-white rounded-2xl border border-[#E8EDF4] p-4 sm:p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h1 className="text-lg sm:text-xl font-extrabold text-[#0B0B0D]">
+            <h1 className="text-lg sm:text-xl font-bold text-[#0B0B0D]">
               قائمة المستندات بانتظار الفحص
             </h1>
             <p className="text-xs sm:text-sm text-[#5A657D] mt-0.5">
@@ -217,9 +217,9 @@ export function DocumentsReviewTab({
                 className="bg-white rounded-2xl border border-[#E8EDF4] p-4 sm:p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EDF4] pb-3">
-                  <span className="font-extrabold text-[#0B0B0D] text-base">{app.fullName}</span>
+                  <span className="font-bold text-[#0B0B0D] text-base">{app.fullName}</span>
                   <span
-                    className="text-xs font-extrabold text-[#8B6918] font-en tabular-nums"
+                    className="text-xs font-bold text-[#8B6918] font-nums tabular-nums"
                     dir="ltr"
                   >
                     {app.referenceId}
@@ -255,11 +255,11 @@ export function DocumentsReviewTab({
                               className="mt-0.5 shrink-0"
                             />
                             <div className="min-w-0 space-y-0.5">
-                              <p className="text-sm sm:text-base font-extrabold text-[#0B0B0D]">
+                              <p className="text-sm sm:text-base font-bold text-[#0B0B0D]">
                                 {docItem.labelAr}
                               </p>
                               <p
-                                className="text-[11px] text-[#5A657D] font-en truncate text-right"
+                                className="text-[12px] text-[#5A657D] font-nums truncate text-right"
                                 dir="ltr"
                               >
                                 {docItem.fileName} · {formatFileSize(docItem.fileSizeBytes)}

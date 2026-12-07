@@ -49,7 +49,9 @@ export type VisaBenefitIconKey =
   | 'no-medical'
   | 'no-sponsor'
   | 'no-mahram'
-  | 'all-ages';
+  | 'all-ages'
+  | 'family-relatives'
+  | 'medical-insurance';
 
 export interface VisaBenefitCardItem {
   id: string;

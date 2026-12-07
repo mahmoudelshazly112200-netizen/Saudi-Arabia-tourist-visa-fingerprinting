@@ -58,6 +58,7 @@ import {
   createTestimonial,
   deleteTestimonial,
   reorderTestimonials,
+  seedStarterTestimonials,
   subscribeToAdminTestimonials,
   subscribeToPublicTestimonials,
   toggleTestimonialVisibility,
@@ -542,6 +543,23 @@ function AdminWorkspaceContent() {
     }
   };
 
+  const handleSeedStarterTestimonials = async (): Promise<void> => {
+    if (!user || !isSuperAdmin || testimonials.length > 0) return;
+    setTestimonialFeedback(null);
+    try {
+      const count = await seedStarterTestimonials(user.uid);
+      setTestimonialFeedback({
+        type: 'ok',
+        text: `تم استيراد ${count} تقييمات تأسيسية إلى لوحة الإدارة بنجاح.`,
+      });
+    } catch {
+      setTestimonialFeedback({
+        type: 'err',
+        text: 'تعذر استيراد التقييمات التأسيسية إلى قاعدة البيانات السحابية.',
+      });
+    }
+  };
+
   const handleStatusUpdate = async (
     record: AdminApplicationRecord,
     nextStatus: ApplicationRecordStatus,
@@ -694,22 +712,22 @@ function AdminWorkspaceContent() {
     return (
       <div
         dir="rtl"
-        className="min-h-screen bg-[#0D105A] flex flex-col items-center justify-center px-4 py-12"
+        className="min-h-screen bg-[#1B1C54] flex flex-col items-center justify-center px-4 py-12 font-cairo"
       >
-        <div className="w-full max-w-md bg-white rounded-2xl border border-[#E8EDF4] p-4 sm:p-8 shadow-2xl space-y-5 sm:space-y-6 text-right">
+        <div className="w-full max-w-md bg-white rounded-2xl border border-[#DFE5EC] p-4 sm:p-8 shadow-2xl space-y-5 sm:space-y-6 text-right">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <NashkaLogo variant="light" size="sm" />
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-btn)] bg-[#F4F8FC] border border-[#E8EDF4] text-[#161A8D] text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-btn)] bg-[#F7F8FB] border border-[#DFE5EC] text-[#2E2F7F] text-[12px] font-bold whitespace-nowrap shrink-0">
               <NashkaIcon icon={Lock} size="sm" tone="primary" />
               <span>بوابة داخلية محمية</span>
             </span>
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#0B0B0D]">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#161616] leading-[1.35]">
               تسجيل دخول إدارة نشكا للسياحة
             </h1>
-            <p className="text-sm text-[#5A657D] leading-relaxed">
+            <p className="text-sm text-[#4B5565] leading-relaxed">
               هذه البوابة مخصصة حصرياً لإدارة طلبات التأشيرة السياحية ومراجعة المستندات عبر الحساب
               الإداري المعتمد لدى الشركة
             </p>
@@ -718,7 +736,7 @@ function AdminWorkspaceContent() {
           {authError && (
             <div
               role="alert"
-              className="rounded-xl border border-[#DC3545]/35 bg-[#FDECEE] p-3.5 flex items-start gap-2.5 text-xs sm:text-sm font-medium text-[#DC3545]"
+              className="rounded-xl border border-[#DC3545]/35 bg-[#FDECEE] p-3.5 flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-[#DC3545]"
             >
               <NashkaIcon icon={AlertCircle} size="sm" tone="destructive" className="mt-0.5" />
               <span>{authError}</span>
@@ -740,11 +758,11 @@ function AdminWorkspaceContent() {
             </span>
           </Button>
 
-          <div className="pt-4 border-t border-[#E8EDF4] flex items-center justify-between gap-3 text-xs text-[#5A657D]">
+          <div className="pt-4 border-t border-[#DFE5EC] flex items-center justify-between gap-3 text-xs text-[#4B5565]">
             <span>الوصول بالرابط المباشر فقط</span>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 font-bold text-[#161A8D] hover:underline min-h-[44px]"
+              className="inline-flex items-center gap-2 font-bold text-[#2E2F7F] hover:text-[#947221] transition-colors min-h-[44px]"
             >
               <NashkaIcon icon={ArrowRight} size="sm" tone="primary" />
               <span>العودة للصفحة الرئيسية</span>
@@ -760,7 +778,7 @@ function AdminWorkspaceContent() {
     return (
       <div
         dir="rtl"
-        className="min-h-screen bg-[#0D105A] flex flex-col items-center justify-center px-4 py-12"
+        className="min-h-screen bg-[#1B1C54] flex flex-col items-center justify-center px-4 py-12 font-cairo"
       >
         <div className="w-full max-w-md bg-white rounded-2xl border border-[#DC3545]/35 p-6 sm:p-8 shadow-2xl space-y-6 text-right">
           <div className="flex items-center justify-between gap-3">
@@ -772,17 +790,17 @@ function AdminWorkspaceContent() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl font-extrabold text-[#0B0B0D]">
+            <h1 className="text-xl font-bold text-[#161616] leading-[1.35]">
               غير مصرح لهذا الحساب بالوصول
             </h1>
-            <p className="text-sm text-[#5A657D] leading-relaxed">
+            <p className="text-sm text-[#4B5565] leading-relaxed">
               الحساب المسجل حالياً{' '}
-              <span className="font-en font-bold text-[#0B0B0D]" dir="ltr">
+              <span className="font-en font-bold text-[#161616]" dir="ltr">
                 ({user.email})
               </span>{' '}
               لا يمتلك صلاحية الدخول إلى لوحة إدارة طلبات نشكا للسياحة. يقتصر الوصول على البريد
               الإداري المعتمد{' '}
-              <span className="font-en font-bold text-[#161A8D]" dir="ltr">
+              <span className="font-en font-bold text-[#2E2F7F]" dir="ltr">
                 {BOOTSTRAPPED_SUPER_ADMIN_EMAIL}
               </span>{' '}
               أو حسابات الموظفين المصرح بها في دليل الفريق
@@ -902,6 +920,7 @@ function AdminWorkspaceContent() {
             onToggleVisibility={handleToggleTestimonialVisibility}
             onReorderTestimonials={handleReorderTestimonials}
             onDeleteTestimonial={handleDeleteTestimonial}
+            onSeedStarterTestimonials={handleSeedStarterTestimonials}
           />
         )}
 

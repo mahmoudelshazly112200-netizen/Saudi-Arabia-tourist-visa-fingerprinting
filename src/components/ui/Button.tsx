@@ -52,29 +52,29 @@ export type ButtonProps = ActionButtonProps | RouterLinkButtonProps | ExternalLi
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#2E2F7F] text-[#FFFFFF] hover:bg-[#232466] active:bg-[#1B1C54] border border-transparent focus-visible:outline-[#2E2F7F]',
+    'bg-[var(--comp-btn-primary-bg)] text-[var(--comp-btn-primary-text)] hover:bg-[var(--comp-btn-primary-bg-hover)] active:bg-[var(--comp-btn-primary-bg-active)] border border-transparent focus-visible:outline-[var(--color-primary)]',
   gold:
-    'bg-[#C9A13B] text-[#1B1C54] hover:bg-[#B8902E] active:bg-[#A68025] border border-transparent focus-visible:outline-[#2E2F7F]',
+    'bg-[var(--comp-btn-gold-bg)] text-[var(--comp-btn-gold-text)] hover:bg-[var(--comp-btn-gold-bg-hover)] active:bg-[var(--color-gold-active)] border border-transparent focus-visible:outline-[var(--color-primary)]',
   darkGlass:
-    'bg-white/[0.1] backdrop-blur-md text-[#FFFFFF] hover:bg-white/[0.18] active:bg-white/[0.24] border border-white/25 focus-visible:outline-[#C9A13B]',
+    'bg-white/[0.1] backdrop-blur-md text-[var(--color-white)] hover:bg-white/[0.18] active:bg-white/[0.24] border border-white/25 focus-visible:outline-[var(--color-gold)]',
   secondary:
-    'bg-[#EEF1FA] text-[#2E2F7F] hover:bg-[#DCE3F5] active:bg-[#CFD8F0] border border-[#DCE3F5] focus-visible:outline-[#2E2F7F]',
+    'bg-[var(--comp-btn-secondary-bg)] text-[var(--comp-btn-secondary-text)] hover:bg-[var(--comp-btn-secondary-bg-hover)] active:bg-[var(--royal-200)] border border-[var(--color-secondary)] focus-visible:outline-[var(--color-primary)]',
   ghost:
-    'bg-transparent text-[#161616] hover:text-[#2E2F7F] hover:bg-[#F7F8FB] active:bg-[#EEF1FA] border border-transparent focus-visible:outline-[#2E2F7F]',
+    'bg-transparent text-[var(--color-text-primary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-subtle)] active:bg-[var(--color-sky-surface)] border border-transparent focus-visible:outline-[var(--color-primary)]',
   whatsapp:
-    'bg-[#2E2F7F] text-[#FFFFFF] hover:bg-[#232466] active:bg-[#1B1C54] border border-[#C9A13B]/60 focus-visible:outline-[#C9A13B]',
+    'bg-[var(--comp-btn-primary-bg)] text-[var(--comp-btn-primary-text)] hover:bg-[var(--comp-btn-primary-bg-hover)] active:bg-[var(--comp-btn-primary-bg-active)] border border-[var(--color-gold)]/60 focus-visible:outline-[var(--color-gold)]',
   destructive:
-    'bg-[#FEF2F2] text-[#DC3545] hover:bg-[#DC3545] hover:text-[#FFFFFF] active:bg-[#B82534] active:text-[#FFFFFF] border border-[#DC3545]/30 focus-visible:outline-[#DC3545]',
+    'bg-[var(--comp-btn-destructive-bg)] text-[var(--comp-btn-destructive-text)] hover:bg-[var(--color-error-hover)] hover:text-[var(--color-white)] active:bg-[var(--color-error-hover)] active:text-[var(--color-white)] border border-[var(--color-error-border)] focus-visible:outline-[var(--color-error-text)]',
   white:
-    'bg-[#FFFFFF] text-[#2E2F7F] hover:bg-[#F7F8FB] active:bg-[#EEF1FA] border border-transparent font-bold focus-visible:outline-[#C9A13B]',
+    'bg-[var(--color-white)] text-[var(--color-primary)] hover:bg-[var(--color-surface-subtle)] active:bg-[var(--color-sky-surface)] border border-transparent font-bold focus-visible:outline-[var(--color-gold)]',
   outline:
-    'bg-[#FFFFFF] text-[#2E2F7F] border border-[#DFE5EC] hover:border-[#2E2F7F]/45 hover:bg-[#F7F8FB] active:bg-[#EEF1FA] focus-visible:outline-[#2E2F7F]',
+    'bg-[var(--comp-btn-outline-bg)] text-[var(--comp-btn-outline-text)] border border-[var(--color-control-border)] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-subtle)] active:bg-[var(--color-sky-surface)] focus-visible:outline-[var(--color-primary)]',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'min-h-[44px] md:min-h-[40px] px-3.5 md:px-4 py-2 text-[13px] md:text-[13.5px] font-bold rounded-[10px] gap-2',
-  md: 'min-h-[46px] px-5 py-2.5 text-[14px] md:text-[15px] font-bold rounded-[10px] gap-2',
-  lg: 'min-h-[52px] px-6 py-3 text-[15px] md:text-[16px] font-bold rounded-[10px] gap-2',
+  sm: 'min-h-[var(--btn-h-sm)] px-[var(--space-4)] py-[var(--space-2)] type-btn-sm rounded-[var(--comp-btn-radius)] gap-[var(--btn-gap)]',
+  md: 'min-h-[var(--btn-h-md)] px-[var(--space-6)] py-[var(--space-3)] type-btn rounded-[var(--comp-btn-radius)] gap-[var(--btn-gap)]',
+  lg: 'min-h-[var(--hero-btn-h)] px-[var(--space-6)] py-[var(--space-3)] type-btn-lg rounded-[var(--comp-btn-radius)] gap-[var(--btn-gap)]',
 };
 
 const buttonIconSizes: Record<ButtonSize, NashkaIconSize> = {
@@ -102,7 +102,7 @@ export function Button(props: ButtonProps) {
   const iconSize = buttonIconSizes[size];
 
   const baseClass = [
-    'inline-flex items-center justify-center font-bold transition-colors duration-150',
+    'inline-flex items-center justify-center font-bold transition-colors duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)]',
     'whitespace-nowrap shrink-0 cursor-pointer select-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2',
     'active:translate-y-[0.5px]',

@@ -13,7 +13,7 @@
   --color-nashka-black: #161616;
   --color-nashka-muted: #4B5565;
   --color-nashka-gold: #C9A13B;
-  --color-nashka-gold-dark: #947221;
+  --color-nashka-gold-dark: #88681C;
   --color-nashka-gold-soft: #FBF7EC;
   --color-nashka-white: #FFFFFF;
 
@@ -47,16 +47,19 @@
   --color-status-warning: #C98515;
   --color-status-warning-bg: #FFF8EB;
   --color-status-error: #DC3545;
+  --color-status-error-text: #B82534;
   --color-status-error-bg: #FEF2F2;
   --color-status-info: #2E2F7F;
   --color-status-info-bg: #F2F3FA;
 
-  /* Unified Typography: Cairo Everywhere + Poppins for LTR Codes */
+  /* Unified Typography: Cairo Arabic + Inter English/Numerals */
   --font-sans: 'Cairo', system-ui, -apple-system, sans-serif;
   --font-cairo: 'Cairo', system-ui, -apple-system, sans-serif;
   --font-heading: 'Cairo', system-ui, -apple-system, sans-serif;
-  --font-tajawal: 'Cairo', system-ui, -apple-system, sans-serif;
-  --font-poppins: 'Poppins', 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-body: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-inter: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-nums: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-display-nums: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -66,6 +69,11 @@
     width: 100%;
     font-family: var(--font-arabic);
     direction: rtl;
+    font-style: normal;
+    font-stretch: normal;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 0.75rem);
     scroll-padding-bottom: 5.5rem;
@@ -79,36 +87,293 @@
     color: var(--color-text-primary);
     font-family: var(--font-arabic);
     font-size: var(--text-body);
-    font-weight: 400;
+    font-weight: var(--fw-regular);
+    font-style: normal;
+    font-stretch: normal;
+    font-synthesis: none;
+    line-height: var(--lh-body);
+    letter-spacing: var(--letter-spacing-ar);
+    word-spacing: var(--word-spacing-ar);
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    font-style: normal;
+    font-stretch: normal;
+    font-synthesis: none;
+    letter-spacing: var(--letter-spacing-ar);
+    word-spacing: var(--word-spacing-ar);
     text-wrap: balance;
     word-break: normal;
     overflow-wrap: break-word;
   }
 
-  p, label, button, input, textarea, select {
+  p, label, button, input, textarea, select, legend {
     font-family: inherit;
+    font-style: normal;
+    font-stretch: normal;
+    font-synthesis: none;
+    letter-spacing: var(--letter-spacing-ar);
+    word-spacing: var(--word-spacing-ar);
     word-break: normal;
     overflow-wrap: break-word;
+  }
+
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"] {
+    font-family: var(--font-nums);
+    font-variant-numeric: lining-nums tabular-nums;
   }
 }
 
 .font-heading,
 .font-body {
-  font-family: var(--font-heading);
+  font-family: var(--font-arabic);
+  font-style: normal;
+  font-stretch: normal;
+  font-synthesis: none;
 }
 
 .font-en,
-.font-english {
+.font-english,
+.font-inter {
   font-family: var(--font-english);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-synthesis: none;
+}
+
+.font-nums {
+  font-family: var(--font-nums);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-synthesis: none;
+}
+
+.font-display-nums {
+  font-family: var(--font-display-nums);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-synthesis: none;
 }
 
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.lining-nums {
+  font-variant-numeric: lining-nums;
+}
+
+/* ==========================================================================
+   Central Semantic Typography Roles (Nashka Master Typography System — 19 Roles)
+   ========================================================================== */
+.type-display {
+  font-family: var(--font-display-nums);
+  font-size: var(--text-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-numeral);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.type-hero-h1 {
+  font-family: var(--font-heading);
+  font-size: var(--hero-h1-size);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-h1);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-page-h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-page-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-page-h1);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-section-h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-h3);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-h3-panel {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3-panel);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-h3);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-h3-spotlight {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3-spotlight);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-h3);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-h4 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-h4);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--fw-semibold);
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-body-lg {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  font-weight: var(--fw-regular);
+  line-height: var(--line-height-short);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--line-height-short);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--fw-regular);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-helper {
+  font-family: var(--font-body);
+  font-size: var(--text-helper);
+  font-weight: var(--fw-regular);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-label {
+  font-family: var(--font-heading);
+  font-size: var(--text-label);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-h4);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-btn {
+  font-family: var(--font-heading);
+  font-size: var(--text-btn-md);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-btn-sm {
+  font-family: var(--font-heading);
+  font-size: var(--text-btn-sm);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-btn-lg {
+  font-family: var(--font-heading);
+  font-size: var(--text-btn-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-badge {
+  font-family: var(--font-heading);
+  font-size: var(--text-badge);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-badge);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-numeral {
+  font-family: var(--font-nums);
+  font-size: var(--text-numeral);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-numeral);
+  font-variant-numeric: lining-nums tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.type-price {
+  font-family: var(--font-display-nums);
+  font-size: var(--text-price);
+  font-weight: var(--fw-bold);
+  line-height: var(--line-height-numeral);
+  font-variant-numeric: lining-nums tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.type-input {
+  font-family: var(--font-body);
+  font-size: var(--text-input);
+  font-weight: var(--fw-regular);
+  line-height: var(--line-height-h4);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-error {
+  font-family: var(--font-body);
+  font-size: var(--text-error);
+  font-weight: var(--fw-semibold);
+  line-height: var(--line-height-short);
+  color: var(--color-error-text);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-nav {
+  font-family: var(--font-heading);
+  font-size: var(--text-nav);
+  font-weight: var(--fw-semibold);
+  line-height: var(--line-height-button);
+  letter-spacing: var(--letter-spacing-ar);
+}
+
+.type-prose {
+  max-inline-size: var(--measure-prose);
+}
+
+.type-bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-nums);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* ==========================================================================
@@ -118,26 +383,98 @@
 .nashka-container--wide,
 .nashka-shell-container {
   width: 100%;
-  max-width: 1440px;
+  box-sizing: border-box;
+  max-width: calc(var(--container-max) + (var(--container-padding) * 2));
   margin-inline: auto;
-  padding-inline: var(--page-outer-px);
+  padding-inline: var(--container-padding);
 }
 
-.nashka-section {
-  padding-block: var(--section-py);
-  scroll-margin-top: calc(var(--header-h) + 0.5rem);
+.nashka-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
 }
 
-.nashka-section-header {
-  margin-bottom: var(--header-mb);
+.nashka-scroll-target {
+  scroll-margin-top: var(--section-scroll-margin);
+}
+
+.nashka-section,
+.nashka-section--primary {
+  padding-block: var(--section-band-py);
+  scroll-margin-top: var(--section-scroll-margin);
+}
+
+.nashka-section--related {
+  padding-block: var(--section-related-band-py);
+  scroll-margin-top: var(--section-scroll-margin);
+}
+
+.nashka-section--compact {
+  padding-block: var(--section-compact-band-py);
+  scroll-margin-top: var(--section-scroll-margin);
+}
+
+.nashka-section--after-hero {
+  padding-top: var(--hero-next-gap);
+  padding-bottom: var(--section-band-py);
+  scroll-margin-top: var(--section-scroll-margin);
+}
+
+.nashka-section--before-footer {
+  padding-top: var(--section-band-py);
+  padding-bottom: var(--last-section-footer-gap);
+  scroll-margin-top: var(--section-scroll-margin);
+}
+
+.nashka-section-header,
+.section-heading {
+  margin-bottom: var(--section-heading-gap);
+}
+
+.nashka-grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.nashka-card {
+  padding: var(--comp-card-padding);
+  background-color: var(--comp-card-bg);
+  border: var(--border-width-hairline) var(--border-style-solid) var(--comp-card-border);
+  border-radius: var(--comp-card-radius);
+  box-shadow: var(--comp-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-content-gap);
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+.nashka-modal-backdrop {
+  background-color: var(--comp-modal-backdrop);
+  backdrop-filter: blur(2px);
+}
+
+.nashka-modal-surface {
+  background-color: var(--comp-modal-bg);
+  border: var(--border-width-hairline) var(--border-style-solid) var(--comp-modal-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+}
+
+.nashka-drawer-surface {
+  background-color: var(--comp-drawer-bg);
+  border-inline-end: var(--border-width-hairline) var(--border-style-solid) var(--comp-drawer-border);
+  box-shadow: var(--shadow-elevated);
 }
 
 @media (max-width: 767px) {
-  h1, h2, h3, h4 {
+  h1, h2, h3, h4, h5, h6 {
     text-wrap: normal;
   }
 
-  .nashka-section-header {
+  .nashka-section-header,
+  .section-heading {
     width: 100%;
     max-width: none;
     padding-inline: 0;
@@ -157,9 +494,14 @@
 }
 
 .nashka-img-shimmer {
-  background: linear-gradient(110deg, #edf0f7 8%, #f8f9fc 22%, #edf0f7 36%);
+  background: linear-gradient(
+    110deg,
+    var(--color-border-subtle) 8%,
+    var(--color-cloud-white) 22%,
+    var(--color-border-subtle) 36%
+  );
   background-size: 200% 100%;
-  animation: nashkaImgShimmer 1.35s linear infinite;
+  animation: nashkaImgShimmer var(--motion-duration-shimmer) var(--motion-ease-linear) infinite;
 }
 
 @keyframes nashkaFadeIn {
@@ -194,21 +536,21 @@
 }
 
 .nashka-fade-in {
-  animation: nashkaFadeIn 180ms ease-out both;
+  animation: nashkaFadeIn var(--motion-duration-fast) ease-out both;
 }
 
 .nashka-drawer-slide {
-  animation: nashkaDrawerSlide 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: nashkaDrawerSlide var(--motion-duration-base) var(--motion-ease-out) both;
 }
 
 .nashka-panel-reveal {
-  animation: nashkaPanelReveal 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: nashkaPanelReveal var(--motion-duration-base) var(--motion-ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nashka-img-shimmer {
     animation: none;
-    background: #edf0f7;
+    background: var(--color-border-subtle);
   }
 
   *, *::before, *::after {

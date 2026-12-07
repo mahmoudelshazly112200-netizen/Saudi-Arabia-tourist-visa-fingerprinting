@@ -51,142 +51,103 @@ export const NAV_LINKS = [
   { label: 'تواصل معنا', href: '/contact' },
 ] as const;
 
-export const HERO_TRUST_POINTS = [
-  { id: 'clarity', iconKey: 'fileCheck', label: 'تدقيق شامل للملف' },
-  { id: 'simplicity', iconKey: 'checkCircle', label: 'تقديم منظم وواضح' },
-  { id: 'tracking', iconKey: 'clock', label: 'متابعة مستمرة للطلب' },
-  { id: 'support', iconKey: 'headset', label: 'دعم استشاري مباشر' },
-] as const;
-
 export { HERO_TRUST_RAIL } from './trustContent';
 
-export const WHY_NASHKA_HEADER = {
-  title: 'لماذا نشكا؟',
-  description: 'نهتم بتفاصيل رحلتك لراحتك واطمئنانك',
+export const VISA_BENEFITS_HEADER = {
+  title: 'مميزات التأشيرة',
 } as const;
-
-export const WHY_NASHKA_PROMISE = {
-  title: 'مرافقة موثوقة',
-  description: 'دقة ملفك ووضوح الإجراءات أولويتنا',
-  ctaLabel: 'ابدأ طلب التأشيرة',
-} as const;
-
-export const WHY_NASHKA_CARDS = [
-  {
-    id: 'document-review',
-    iconKey: 'fileCheck',
-    title: 'مراجعة المستندات',
-    description: 'تدقيق أوراقك وتوضيح الملاحظات مبكرًا',
-    detail: 'نفحص جواز السفر والصورة الشخصية بدقة قبل التقديم لتفادي أي تأخير',
-    featured: false,
-  },
-  {
-    id: 'file-preparation',
-    iconKey: 'clipboardList',
-    title: 'تجهيز الملف',
-    description: 'إعداد ملفك واستكمال متطلبات التأشيرة',
-    detail: 'تجهيز نموذج التقديم الإلكتروني والحجوزات المبدئية المطلوبة للملف',
-    featured: false,
-  },
-  {
-    id: 'appointment-booking',
-    iconKey: 'calendarCheck',
-    title: 'حجز الموعد',
-    description: 'تنسيق موعد تساهيل وإجراءات البصمة',
-    detail: 'ننسّق لك أقرب موعد مناسب لدى مركز تساهيل مع توضيح خطوات الحضور',
-    featured: true,
-  },
-  {
-    id: 'medical-insurance',
-    iconKey: 'shieldPlus',
-    title: 'التأمين الطبي',
-    description: 'توفير التأمين الطبي ضمن الخدمة',
-    detail: 'إصدار وثيقة التأمين الطبي المعتمدة للسفر وإرفاقها مباشرة ضمن ملفك',
-    featured: false,
-  },
-  {
-    id: 'continuous-followup',
-    iconKey: 'bellRing',
-    title: 'متابعة مستمرة',
-    description: 'متابعة طلبك حتى صدور التأشيرة',
-    detail: 'تحديثات واضحة لحالة الطلب خطوة بخطوة وحتى استلام التأشيرة',
-    featured: false,
-  },
-] as const;
 
 export const VISA_BENEFIT_CARDS: VisaBenefitCardItem[] = [
   {
-    id: 'free-movement',
+    id: 'all-ages',
     numberLabel: '01',
-    iconKey: 'mobility',
-    title: 'حرية التنقل',
-    description: 'التنقل بحرية في جميع مناطق المملكة',
+    iconKey: 'all-ages',
+    title: 'جميع الأعمار',
+    description: 'متاحة لجميع الأعمار دون استثناء',
   },
   {
-    id: 'perform-umrah',
+    id: 'family-relatives',
     numberLabel: '02',
-    iconKey: 'umrah',
-    title: 'أداء العمرة',
-    description: 'إمكانية أداء مناسك العمرة بسهولة',
+    iconKey: 'family-relatives',
+    title: 'إضافة الأقارب',
+    description: 'إضافة أقارب الدرجة الأولى للطلب',
   },
   {
-    id: 'no-medical-tests',
+    id: 'no-mahram',
     numberLabel: '03',
-    iconKey: 'no-medical',
-    title: 'بدون فحوصات',
-    description: 'لا يتطلب كشفًا أو فحصًا طبيًا',
+    iconKey: 'no-mahram',
+    title: 'بدون محرم',
+    description: 'لا يُشترط وجود محرم للسيدات',
   },
   {
     id: 'no-sponsor',
     numberLabel: '04',
     iconKey: 'no-sponsor',
     title: 'بدون كفيل',
-    description: 'لا يتطلب كفيلًا أو قريبًا بالسعودية',
+    description: 'لا تتطلب كفيلًا داخل المملكة',
   },
   {
-    id: 'no-mahram',
+    id: 'no-medical',
     numberLabel: '05',
-    iconKey: 'no-mahram',
-    title: 'بدون محرم',
-    description: 'لا يُشترط وجود محرم للسيدات',
+    iconKey: 'no-medical',
+    title: 'بدون كشف',
+    description: 'لا تتطلب كشفًا طبيًا مسبقًا',
   },
   {
-    id: 'all-ages',
+    id: 'medical-insurance',
     numberLabel: '06',
-    iconKey: 'all-ages',
-    title: 'جميع الأعمار',
-    description: 'متاحة لمختلف الفئات العمرية',
+    iconKey: 'medical-insurance',
+    title: 'تأمين طبي',
+    description: 'تشمل التأمين الطبي ضمن الخدمة',
   },
 ];
 
-export const VISA_SPEC_CARDS = [
+export const VISA_DETAILS_HEADER = {
+  title: 'تفاصيل التأشيرة',
+} as const;
+
+export const VISA_DETAILS_PROTECTED_NOTE =
+  'مدة الصلاحية من تاريخ الإصدار • مدة الإقامة من تاريخ الدخول • مدة الإصدار تقديرية وتخضع لمراجعة الجهات المختصة';
+
+export const VISA_DETAIL_ITEMS = [
+  {
+    id: 'visa-type',
+    number: '01',
+    label: 'نوع التأشيرة',
+    valueText: 'سياحية',
+  },
   {
     id: 'validity',
-    iconKey: 'calendar',
-    label: 'صلاحية التأشيرة',
-    value: '90 يومًا',
-    note: 'فترة صلاحية ممتدة لترتيب موعد سفرك بمرونة',
+    number: '02',
+    label: 'مدة الصلاحية',
+    numericValue: '90',
+    unitText: 'يومًا',
   },
   {
     id: 'stay-duration',
-    iconKey: 'clock',
+    number: '03',
     label: 'مدة الإقامة',
-    value: '90 يومًا',
-    note: 'مدة إقامة متاحة للتنقل وزيارة معالم المملكة',
+    numericValue: '90',
+    unitText: 'يومًا',
   },
   {
     id: 'entries',
-    iconKey: 'logIn',
+    number: '04',
     label: 'عدد مرات الدخول',
-    value: 'مرة واحدة',
-    note: 'دخول واحد خلال فترة الصلاحية المعتمدة للتأشيرة',
+    valueText: 'مرة واحدة',
   },
   {
     id: 'processing-time',
-    iconKey: 'timer',
-    label: 'مدة الإصدار المعتادة',
-    value: '3 أيام عمل',
-    note: 'معالجة سريعة بعد استكمال الملف وإجراء البصمة',
+    number: '05',
+    label: 'مدة الإصدار',
+    numericValue: '3',
+    unitText: 'أيام عمل',
+  },
+  {
+    id: 'biometric',
+    number: '06',
+    label: 'البصمة',
+    valueText: 'مطلوبة',
   },
 ] as const;
 
@@ -195,6 +156,49 @@ export const BIOMETRIC_NOTICE_TEXT = 'البصمة الحيوية: يتطلب ا
 export const BIOMETRIC_REQUIREMENT_CALLOUT = {
   title: 'البصمة الحيوية',
   description: 'يتطلب الحضور الشخصي لتسجيل البصمة',
+} as const;
+
+export const PRICING_SECTION_CONTENT = {
+  title: 'سعر التأشيرة',
+  currencyLabel: 'جنيه',
+  priceNote: 'للفرد — شامل كافة رسوم التأشيرة',
+  ctaLabel: 'قدّم طلبك الآن',
+  inclusionsTitle: 'السعر يشمل',
+  separateFeeLabel: 'رسوم منفصلة',
+  umrahBarcodeTitle: 'باركود العمرة',
+  umrahBarcodeNote: 'منفصل عن سعر التأشيرة',
+  services: [
+    {
+      id: 'file-prep',
+      title: 'تجهيز الملف',
+      iconKey: 'fileCheck',
+    },
+    {
+      id: 'enjaz-request',
+      title: 'طلب إنجاز',
+      iconKey: 'clipboardList',
+    },
+    {
+      id: 'fingerprint-appointment',
+      title: 'موعد البصمة',
+      iconKey: 'fingerprint',
+    },
+    {
+      id: 'bookings',
+      title: 'الحجوزات',
+      iconKey: 'plane',
+    },
+    {
+      id: 'medical-insurance',
+      title: 'التأمين الطبي',
+      iconKey: 'shieldCheck',
+    },
+    {
+      id: 'application-followup',
+      title: 'متابعة الطلب',
+      iconKey: 'clock',
+    },
+  ],
 } as const;
 
 /**
@@ -283,26 +287,35 @@ export const REQUIRED_DOCUMENTS_CARDS = [
 export const DOCUMENTS_EXPLANATORY_NOTE =
   'كشف الحساب البنكي يُطلب فقط أثناء إجراء البصمة، وليس ضمن مستندات بدء التقديم';
 
+export const APPLICATION_STEPS_HEADER = {
+  title: 'خطوات التقديم',
+} as const;
+
 export const APPLICATION_STEPS: StepItem[] = [
   {
     stepNumber: '01',
-    title: 'طلب إنجاز',
-    description: 'مراجعة المستندات وتقديم الطلب إلكترونيًا',
+    title: 'إرسال المستندات',
+    description: 'صورة جواز السفر وصورة شخصية',
   },
   {
     stepNumber: '02',
-    title: 'حجز البصمة',
-    description: 'تنسيق موعد البصمة لدى تساهيل',
+    title: 'مراجعة الملف',
+    description: 'نراجع المستندات ونتأكد من اكتمالها',
   },
   {
     stepNumber: '03',
-    title: 'التأمين الطبي',
-    description: 'إصدار وثيقة التأمين الطبي المعتمدة',
+    title: 'تجهيز الطلب',
+    description: 'نجهّز طلب إنجاز والحجوزات والتأمين',
   },
   {
     stepNumber: '04',
-    title: 'متابعة التأشيرة',
-    description: 'متابعة الطلب حتى صدور التأشيرة',
+    title: 'حجز موعد البصمة',
+    description: 'نحجز الموعد ونجهّز مستنداته',
+  },
+  {
+    stepNumber: '05',
+    title: 'صدور التأشيرة',
+    description: 'نتابع صدور التأشيرة واستلام الجواز',
   },
 ];
 
@@ -345,70 +358,70 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'cost_fees',
     question: 'كم سعر التأشيرة؟',
     answer:
-      'تبلغ التكلفة الإجمالية 7,900 جنيه للفرد الواحد، وتشمل:\n- حجز موعد البصمة عبر تساهيل\n- إصدار وثيقة التأمين الطبي المعتمدة\n- حجوزات مبدئية للطيران والإقامة الفندقية\n- مراجعة شاملة لجميع مستندات الطلب\n- المتابعة المستمرة حتى صدور التأشيرة\nلا تشمل التكلفة تذاكر السفر أو الإقامة الفعلية',
+      '9,500 جنيه للفرد، وتشمل تجهيز الملف وطلب إنجاز وموعد البصمة عبر تساهيل والحجوزات المبدئية والتأمين الطبي ومتابعة الطلب. لا تشمل تذاكر السفر أو الإقامة الفعلية أو باركود العمرة (4,500 جنيه منفصل).',
   },
   {
     id: 'faq-2',
     category: 'documents_biometrics',
     question: 'ما المستندات المطلوبة؟',
     answer:
-      '- صورة جواز سفر ساري لمدة 6 أشهر على الأقل\n- صورة شخصية حديثة بمقاس 4×6 سم',
+      'صورة جواز سفر ساري لمدة 6 أشهر على الأقل، وصورة شخصية حديثة مقاس 4×6 سم.',
   },
   {
     id: 'faq-3',
     category: 'documents_biometrics',
     question: 'متى يُطلب كشف الحساب؟',
     answer:
-      'لا، لا يُطلب كشف الحساب عند بدء التقديم، وإنما يُطلب أثناء إجراء البصمة في مركز تساهيل، برصيد يبدأ من 50,000 جنيه',
+      'غير مطلوب عند بدء التقديم، ويُقدَّم أثناء موعد البصمة في تساهيل لآخر 3 أشهر برصيد يبدأ من 50,000 جنيه.',
   },
   {
     id: 'faq-4',
     category: 'processing_rules',
     question: 'كم تستغرق التأشيرة؟',
     answer:
-      'تختلف مدة المعالجة وفقًا لإجراءات الجهات المختصة، ولا يمكن ضمان موعد محدد لصدور التأشيرة',
+      'متوسط مدة الإصدار 3 أيام عمل بشكل تقديري، وتخضع المدة الفعلية لإجراءات الجهات المختصة دون ضمان لموعد محدد.',
   },
   {
     id: 'faq-5',
     category: 'documents_biometrics',
     question: 'هل الحضور لتساهيل إلزامي؟',
     answer:
-      'نعم، يشترط الحضور الشخصي لمركز تساهيل لتسجيل البصمة الحيوية واستكمال الإجراءات المطلوبة',
+      'نعم، الحضور الشخصي إلزامي لمركز تساهيل لتسجيل البصمة الحيوية.',
   },
   {
     id: 'faq-6',
     category: 'processing_rules',
     question: 'هل قبول التأشيرة مضمون؟',
     answer:
-      'لا، قرار إصدار التأشيرة يخضع لتقييم الجهات المختصة بالمملكة، ولا يمكن ضمان الموافقة',
+      'لا، قرار إصدار التأشيرة يخضع حصريًا لتقييم الجهات المختصة بالمملكة.',
   },
   {
     id: 'faq-7',
     category: 'processing_rules',
     question: 'هل يمكن أداء العمرة؟',
     answer:
-      'نعم، تسمح التأشيرة السياحية بأداء مناسك العمرة، وفقًا للضوابط والتعليمات المعمول بها',
+      'نعم، تسمح التأشيرة السياحية بأداء العمرة وفق الضوابط المعمول بها، مع رسوم منفصلة لباركود العمرة (4,500 جنيه).',
   },
   {
     id: 'faq-8',
     category: 'cost_fees',
     question: 'هل توجد رسوم إضافية؟',
     answer:
-      'التكلفة الموضحة تشمل الخدمات المذكورة، ولا تشمل تذاكر السفر أو الإقامة الفعلية أو أي رسوم إضافية قد تفرضها الجهات المختصة',
+      'السعر المعلن يشمل خدمات التأشيرة المذكورة، ولا يشمل تذاكر السفر أو الإقامة الفعلية أو باركود العمرة (4,500 جنيه) أو أي رسوم حكومية إضافية.',
   },
   {
     id: 'faq-9',
     category: 'application_tracking',
     question: 'كيف أبدأ التقديم؟',
     answer:
-      'يمكنك بدء الطلب بالتواصل معنا وإرسال صورة جواز السفر والصورة الشخصية لمراجعة المستندات واستكمال الإجراءات',
+      'اضغط على «قدّم طلبك الآن» وارفع صورة جواز السفر والصورة الشخصية لمراجعة ملفك وبدء الإجراءات.',
   },
   {
     id: 'faq-10',
     category: 'processing_rules',
     question: 'ماذا لو تعذّر إصدار التأشيرة؟',
     answer:
-      'تخضع الرسوم وسياسة الاسترداد لطبيعة الخدمات المنفذة والرسوم المدفوعة للجهات ومقدمي الخدمات، ويتم توضيح الشروط قبل بدء الإجراءات',
+      'تخضع سياسة الاسترداد للخدمات المنفذة والرسوم المدفوعة للجهات ومقدمي الخدمات، وتُوضَّح الشروط قبل البدء.',
   },
 ];
 

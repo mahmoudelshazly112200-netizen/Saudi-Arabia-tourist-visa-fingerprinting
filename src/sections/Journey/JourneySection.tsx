@@ -2,6 +2,8 @@ import React from 'react';
 import { GENERATED_IMAGES } from '../../constants/content';
 import { ResilientImage } from '../../components/ui/ResilientImage';
 import { NashkaReveal } from '../../components/ui/NashkaReveal';
+import { NashkaSection } from '../../components/layout/NashkaSection';
+import { SectionHeading } from '../../components/ui/SectionHeading';
 
 const TRAVEL_DESTINATIONS = [
   {
@@ -43,34 +45,25 @@ const TRAVEL_DESTINATIONS = [
 
 export function JourneySection() {
   return (
-    <section
+    <NashkaSection
       id="journey"
-      dir="rtl"
-      aria-labelledby="journey-heading"
-      className="relative w-full scroll-mt-20 overflow-hidden py-[36px] md:py-[64px] lg:py-[80px] bg-[#F7F8FB] border-b border-[#DFE5EC]"
+      ariaLabelledBy="journey-heading"
+      variant="primary"
+      surface="canvas"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px]">
-        {/* Section Heading */}
-        <NashkaReveal className="text-center mb-[20px] md:mb-[32px] lg:mb-[48px]">
-          <h2
-            id="journey-heading"
-            className="m-0 font-cairo font-extrabold text-[#2E2F7F] leading-[1.22] tracking-tight text-[24px] sm:text-[28px] md:text-[34px] lg:text-[40px]"
-          >
-            اكتشف المملكة
-          </h2>
-        </NashkaReveal>
+      <SectionHeading id="journey-heading" title="اكتشف المملكة" />
 
         {/* Asymmetric Bento Grid */}
         <NashkaReveal delay={0.04}>
           <div
             data-testid="journey-bento-grid"
-            className="grid grid-cols-2 lg:grid-cols-12 lg:grid-rows-[240px_240px] xl:grid-rows-[272px_272px] gap-[10px] sm:gap-[12px] md:gap-[16px] lg:gap-[24px]"
+            className="grid grid-cols-2 lg:grid-cols-12 lg:grid-rows-[240px_240px] xl:grid-rows-[272px_272px] gap-[var(--grid-gap-compact)]"
           >
             {TRAVEL_DESTINATIONS.map((dest) => (
               <figure
                 key={dest.id}
                 className={[
-                  '[container-type:inline-size] group relative m-0 overflow-hidden bg-[#1B1C54] rounded-[16px] border border-[#DFE5EC] shadow-[0_6px_18px_-12px_rgba(22,22,22,0.18)]',
+                  '[container-type:inline-size] group relative m-0 overflow-hidden bg-[var(--color-surface-dark)] rounded-[16px] border border-[var(--color-border-hairline)] shadow-[var(--shadow-card)]',
                   dest.isLead
                     ? 'col-span-2 aspect-[16/10] lg:aspect-auto lg:h-full lg:col-span-6 lg:row-span-2'
                     : 'col-span-1 aspect-square lg:aspect-auto lg:h-full lg:col-span-3 lg:row-span-1',
@@ -81,24 +74,26 @@ export function JourneySection() {
                   alt={dest.city}
                   fallbackLabel={dest.city}
                   loading="lazy"
-                  containerClassName="absolute inset-0 w-full h-full overflow-hidden bg-[#1B1C54]"
+                  containerClassName="absolute inset-0 w-full h-full overflow-hidden bg-[var(--color-surface-dark)]"
                   className={`w-full h-full object-cover ${dest.focalClass} motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.03]`}
                 />
 
-                {/* Subtle Bottom-Only Dark Gradient Scrim */}
+                {/* Deep Nashka Midnight Navy Bottom Gradient Scrim for High-Contrast Labels */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#161616]/82 via-[#161616]/28 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%]"
+                  style={{ background: 'var(--gradient-journey-scrim)' }}
                 />
 
                 {/* Bottom-Right White City Title */}
-                <figcaption className="relative z-10 flex items-end justify-start w-full h-full p-[12px] sm:p-[16px] md:p-[24px]">
+                <figcaption className="relative z-10 flex items-end justify-start w-full h-full p-[var(--card-padding)]">
                   <span
+                    style={{ textShadow: 'var(--shadow-journey-text)' }}
                     className={[
-                      'block font-cairo font-bold text-[#FFFFFF] leading-[1.3] whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]',
+                      'block font-cairo font-bold text-[var(--color-text-inverse)] leading-[1.35] whitespace-nowrap',
                       dest.isLead
-                        ? 'text-[clamp(22px,8cqi,26px)] md:text-[32px] lg:text-[36px]'
-                        : 'text-[clamp(13.5px,10.5cqi,16px)] md:text-[22px] lg:text-[clamp(18px,10.2cqi,24px)]',
+                        ? 'text-[clamp(22px,8cqi,26px)] md:text-[30px] lg:text-[34px]'
+                        : 'text-[clamp(13.5px,10.5cqi,16px)] md:text-[20px] lg:text-[clamp(18px,10.2cqi,22px)]',
                     ].join(' ')}
                   >
                     {dest.city}
@@ -108,7 +103,6 @@ export function JourneySection() {
             ))}
           </div>
         </NashkaReveal>
-      </div>
-    </section>
+    </NashkaSection>
   );
 }

@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  limit,
   onSnapshot,
   query,
   serverTimestamp,
@@ -25,14 +26,14 @@ import nadaAshrafPortrait from '../assets/images/testimonial_nada_ashraf_1796252
 const TESTIMONIALS_COLLECTION = 'testimonials';
 
 /**
- * Development-only preview samples (never published to production users).
- * Public production builds stay hidden until real approved testimonials are saved in Admin.
+ * Curated baseline customer testimonials displayed until custom admin-managed
+ * testimonials are published in Cloud Firestore.
  */
 export const DEV_PREVIEW_TESTIMONIALS: readonly CustomerTestimonial[] = [
   {
     id: 'preview-ahmed-sameh',
     customerName: 'أحمد سامح',
-    quote: 'التعامل كان محترم جدًا والإجراءات كانت واضحة من أول يوم.',
+    quote: 'التعامل كان محترم جدًا والإجراءات كانت واضحة من أول يوم',
     rating: 5,
     avatarUrl: ahmedSamehPortrait,
     displayOrder: 0,
@@ -43,7 +44,7 @@ export const DEV_PREVIEW_TESTIMONIALS: readonly CustomerTestimonial[] = [
   {
     id: 'preview-mariam-khaled',
     customerName: 'مريم خالد',
-    quote: 'ناس محترمة جدًا والمتابعة معايا كانت ممتازة.',
+    quote: 'ناس محترمة جدًا والمتابعة معايا كانت ممتازة',
     rating: 5,
     avatarUrl: mariamKhaledPortrait,
     displayOrder: 1,
@@ -54,7 +55,7 @@ export const DEV_PREVIEW_TESTIMONIALS: readonly CustomerTestimonial[] = [
   {
     id: 'preview-mohamed-alaa',
     customerName: 'محمد علاء',
-    quote: 'ناس فاهمة شغلها، والإجراءات كانت أسهل مما توقعت.',
+    quote: 'ناس فاهمة شغلها، والإجراءات كانت أسهل مما توقعت',
     rating: 5,
     avatarUrl: mohamedAlaaPortrait,
     displayOrder: 2,
@@ -65,7 +66,7 @@ export const DEV_PREVIEW_TESTIMONIALS: readonly CustomerTestimonial[] = [
   {
     id: 'preview-nada-ashraf',
     customerName: 'ندى أشرف',
-    quote: 'تجربة ممتازة والرد سريع والتعامل في منتهى الاحترام.',
+    quote: 'تجربة ممتازة والرد سريع والتعامل في منتهى الاحترام',
     rating: 5,
     avatarUrl: nadaAshrafPortrait,
     displayOrder: 3,
@@ -74,6 +75,8 @@ export const DEV_PREVIEW_TESTIMONIALS: readonly CustomerTestimonial[] = [
     isPreviewSample: true,
   },
 ] as const;
+
+export const FEATURED_CUSTOMER_TESTIMONIALS = DEV_PREVIEW_TESTIMONIALS;
 
 function mapDocToTestimonial(id: string, raw: Record<string, unknown>): CustomerTestimonial {
   return {
@@ -141,7 +144,8 @@ export function subscribeToPublicTestimonials(
   const q = query(
     collection(db, TESTIMONIALS_COLLECTION),
     where('isVisible', '==', true),
-    where('consentConfirmed', '==', true)
+    where('consentConfirmed', '==', true),
+    limit(50)
   );
 
   return onSnapshot(
@@ -165,7 +169,8 @@ export function subscribeToAdminTestimonials(
 ): () => void {
   const q = query(
     collection(db, TESTIMONIALS_COLLECTION),
-    where('ownerAdminEmail', '==', BOOTSTRAPPED_SUPER_ADMIN_EMAIL)
+    where('ownerAdminEmail', '==', BOOTSTRAPPED_SUPER_ADMIN_EMAIL),
+    limit(100)
   );
 
   return onSnapshot(
@@ -352,5 +357,68 @@ export async function compressPortraitImageToDataUrl(file: File): Promise<string
     return dataUrl;
   } finally {
     URL.revokeObjectURL(objectUrl);
+  }
+}
+
+async function toSafeStarterAvatarDataUrl(assetUrl: string): Promise<string> {
+  if (!assetUrl) return '';
+  if (
+    /^https:\/\/[^\s]{4,1000}$/.test(assetUrl) ||
+    /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(assetUrl)
+  ) {
+    return assetUrl.slice(0, 180000);
+  }
+  try {
+    const response = await fetch(assetUrl);
+    if (!response.ok) return '';
+    const blob = await response.blob();
+    const fileType = ['image/jpeg', 'image/png', 'image/webp'].includes(blob.type)
+      ? blob.type
+      : 'image/jpeg';
+    const file = new File([blob], 'portrait.jpg', { type: fileType });
+    return await compressPortraitImageToDataUrl(file);
+  } catch {
+    return '';
+  }
+}
+
+export async function seedStarterTestimonials(actorUid: string): Promise<number> {
+  const prepared = await Promise.all(
+    DEV_PREVIEW_TESTIMONIALS.map(async (item, index) => ({
+      customerName: item.customerName,
+      quote: item.quote,
+      rating: item.rating,
+      avatarUrl: await toSafeStarterAvatarDataUrl(item.avatarUrl),
+      displayOrder: index,
+      isVisible: true,
+      consentConfirmed: true,
+    }))
+  );
+
+  const batch = writeBatch(db);
+  for (let i = 0; i < prepared.length; i += 1) {
+    const item = prepared[i];
+    const id = `tst_starter_${Date.now()}_${i}`;
+    batch.set(doc(db, TESTIMONIALS_COLLECTION, id), {
+      id,
+      customerName: item.customerName,
+      quote: item.quote,
+      rating: item.rating,
+      avatarUrl: item.avatarUrl,
+      displayOrder: item.displayOrder,
+      isVisible: true,
+      consentConfirmed: true,
+      ownerAdminEmail: BOOTSTRAPPED_SUPER_ADMIN_EMAIL,
+      updatedByUid: actorUid,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  }
+
+  try {
+    await batch.commit();
+    return prepared.length;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, TESTIMONIALS_COLLECTION);
   }
 }

@@ -172,10 +172,10 @@ export function Navbar({
   };
 
   const desktopCtaClass = [
-    'inline-flex items-center justify-center h-[44px] px-[24px] rounded-[12px] font-cairo font-bold text-[14px] lg:text-[15px] leading-none transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2',
+    'inline-flex items-center justify-center min-h-[var(--btn-h-sm)] h-[var(--btn-h-sm)] px-[24px] py-[8px] rounded-[var(--comp-btn-radius)] type-btn !font-semibold transition-colors duration-[var(--motion-duration-base)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2',
     isDarkNavbar
-      ? 'bg-[#C9A13B] hover:bg-[#B8902E] text-[#2E2F7F] focus-visible:outline-[#FFFFFF]'
-      : 'bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] focus-visible:outline-[#2E2F7F]',
+      ? 'bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] text-[var(--comp-btn-gold-text)] focus-visible:outline-[var(--color-white)]'
+      : 'bg-[var(--comp-btn-primary-bg)] hover:bg-[var(--comp-btn-primary-bg-hover)] text-[var(--comp-btn-primary-text)] focus-visible:outline-[var(--color-primary)]',
   ].join(' ');
 
   return (
@@ -184,21 +184,21 @@ export function Navbar({
         dir="rtl"
         className={[
           hasDarkHero ? 'fixed top-0 inset-x-0' : 'sticky top-0',
-          'z-50 w-full h-[var(--header-h)] font-cairo transition-[background-color,border-color,box-shadow] duration-200',
+          'z-[var(--comp-header-z)] w-full min-h-[var(--comp-header-height)] font-cairo transition-[background-color,border-color,box-shadow] duration-[var(--motion-duration-base)]',
           isHeroOverlay
-            ? 'bg-transparent text-[#FFFFFF] border-b border-transparent'
+            ? 'bg-transparent text-[var(--color-white)] border-b border-transparent'
             : [
-                'bg-[#FFFFFF]/95 backdrop-blur-md text-[#161616] border-b border-[#DFE5EC]',
-                isScrolled ? 'shadow-[0_4px_18px_-12px_rgba(46,47,127,0.16)]' : '',
+                'bg-[var(--comp-header-bg)] backdrop-blur-md text-[var(--comp-header-text)] border-b border-[var(--comp-header-border)]',
+                isScrolled ? 'shadow-[var(--shadow-header-scrolled)]' : '',
               ].join(' '),
         ].join(' ')}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-[14px] sm:px-[16px] md:px-[24px] lg:px-[32px] h-full flex items-center justify-between gap-[10px] md:gap-[24px] lg:gap-[32px]">
+        <div className="nashka-container min-h-[var(--comp-header-height)] py-[6px] flex items-center justify-between gap-[8px] sm:gap-[12px] md:gap-[24px] lg:gap-[32px]">
           {/* Zone 1 (Right in RTL): Official Brand Wordmark */}
           <Link
             to="/"
             aria-label="نشكا للسياحة — الصفحة الرئيسية"
-            className="inline-flex items-center min-h-[44px] shrink-0 rounded-[8px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A13B]"
+            className="inline-flex items-center min-h-[var(--btn-h-sm)] shrink-0 rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--comp-header-underline)]"
           >
             <NashkaLogo
               variant={isDarkNavbar ? 'dark' : 'light'}
@@ -209,7 +209,7 @@ export function Navbar({
           {/* Zone 2 (Center on Tablet & Desktop): Clean Single-Line Navigation */}
           <nav
             aria-label="التنقل الرئيسي"
-            className="hidden md:flex items-center justify-center gap-[16px] lg:gap-[24px] xl:gap-[32px] h-full"
+            className="hidden md:flex items-center justify-center gap-[16px] lg:gap-[24px] h-full"
           >
             {navLinks.map((item) => {
               const isHashLink = item.href.includes('#');
@@ -219,20 +219,20 @@ export function Navbar({
                 : location.pathname === item.href;
 
               const linkClass = [
-                'group relative h-full inline-flex items-center font-cairo text-[14px] lg:text-[15.5px] leading-none transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[4px]',
-                isActive ? 'font-bold' : 'font-semibold',
+                'group relative h-full min-w-[44px] justify-center inline-flex items-center type-nav transition-colors duration-[var(--motion-duration-base)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[4px]',
+                isActive ? '!font-bold' : 'font-semibold',
                 isDarkNavbar
                   ? [
-                      'focus-visible:outline-[#C9A13B]',
+                      'focus-visible:outline-[var(--comp-header-underline)]',
                       isActive
-                        ? 'text-[#C9A13B]'
-                        : 'text-[#FFFFFF]/90 hover:text-[#FFFFFF]',
+                        ? 'text-[var(--color-gold)]'
+                        : 'text-[var(--color-white)] hover:text-[var(--gold-300)]',
                     ].join(' ')
                   : [
-                      'focus-visible:outline-[#2E2F7F]',
+                      'focus-visible:outline-[var(--comp-header-link-active)]',
                       isActive
-                        ? 'text-[#2E2F7F]'
-                        : 'text-[#2D3648] hover:text-[#2E2F7F]',
+                        ? 'text-[var(--comp-header-link-active)]'
+                        : 'text-[var(--comp-header-text)] hover:text-[var(--comp-header-link-active)]',
                     ].join(' '),
               ].join(' ');
 
@@ -242,7 +242,7 @@ export function Navbar({
                   <span
                     aria-hidden="true"
                     className={[
-                      'absolute inset-x-0 bottom-0 h-[2px] bg-[#C9A13B] origin-center transition-transform duration-200',
+                      'absolute inset-x-0 bottom-0 h-[2px] bg-[var(--comp-header-underline)] origin-center transition-transform duration-[var(--motion-duration-base)]',
                       isActive
                         ? 'scale-x-100'
                         : 'scale-x-0 group-hover:scale-x-100',
@@ -317,16 +317,16 @@ export function Navbar({
           </div>
 
           {/* Mobile (< 768px) Quick Action + Menu Toggle */}
-          <div className="md:hidden flex items-center gap-2 shrink-0">
+          <div className="md:hidden flex items-center gap-[8px] sm:gap-[12px] min-w-0 shrink">
             {onHeaderCtaClick ? (
               <button
                 type="button"
                 onClick={onHeaderCtaClick}
                 className={[
-                  'inline-flex items-center justify-center min-h-[44px] h-[44px] px-3 rounded-[10px] font-cairo font-bold text-[12.5px] leading-none whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2',
+                  'inline-flex items-center justify-center min-h-[var(--btn-h-sm)] px-[12px] py-[6px] rounded-[var(--comp-btn-radius)] type-btn-sm text-center min-w-0 cursor-pointer transition-colors duration-[var(--motion-duration-base)] focus-visible:outline-2 focus-visible:outline-offset-2',
                   isDarkNavbar
-                    ? 'bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] focus-visible:outline-[#FFFFFF]'
-                    : 'bg-[#EEF1FA] hover:bg-[#DCE3F5] text-[#2E2F7F] border border-[#DCE3F5] focus-visible:outline-[#2E2F7F]',
+                    ? 'bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] text-[var(--comp-btn-gold-text)] focus-visible:outline-[var(--color-white)]'
+                    : 'bg-[var(--comp-btn-secondary-bg)] hover:bg-[var(--comp-btn-secondary-bg-hover)] text-[var(--comp-btn-secondary-text)] border border-[var(--color-secondary)] focus-visible:outline-[var(--color-primary)]',
                 ].join(' ')}
               >
                 <span className="max-[359px]:hidden">{headerCtaLabel}</span>
@@ -338,10 +338,10 @@ export function Navbar({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={[
-                  'inline-flex items-center justify-center min-h-[44px] h-[44px] px-3 rounded-[10px] font-cairo font-bold text-[12.5px] leading-none whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2',
+                  'inline-flex items-center justify-center min-h-[var(--btn-h-sm)] px-[12px] py-[6px] rounded-[var(--comp-btn-radius)] type-btn-sm text-center min-w-0 transition-colors duration-[var(--motion-duration-base)] focus-visible:outline-2 focus-visible:outline-offset-2',
                   isDarkNavbar
-                    ? 'bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] focus-visible:outline-[#FFFFFF]'
-                    : 'bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] focus-visible:outline-[#2E2F7F]',
+                    ? 'bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] text-[var(--comp-btn-gold-text)] focus-visible:outline-[var(--color-white)]'
+                    : 'bg-[var(--comp-btn-primary-bg)] hover:bg-[var(--comp-btn-primary-bg-hover)] text-[var(--comp-btn-primary-text)] focus-visible:outline-[var(--color-primary)]',
                 ].join(' ')}
               >
                 {headerCtaLabel}
@@ -359,10 +359,10 @@ export function Navbar({
                   })
                 }
                 className={[
-                  'inline-flex items-center justify-center min-h-[44px] h-[44px] px-3.5 rounded-[10px] font-cairo font-bold text-[12.5px] leading-none whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2',
+                  'inline-flex items-center justify-center min-h-[var(--btn-h-sm)] px-[14px] sm:px-[16px] py-[6px] rounded-[var(--comp-btn-radius)] type-btn-sm text-center min-w-0 transition-colors duration-[var(--motion-duration-base)] focus-visible:outline-2 focus-visible:outline-offset-2',
                   isDarkNavbar
-                    ? 'bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] focus-visible:outline-[#FFFFFF]'
-                    : 'bg-[#EEF1FA] hover:bg-[#DCE3F5] text-[#2E2F7F] border border-[#DCE3F5] focus-visible:outline-[#2E2F7F]',
+                    ? 'bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] text-[var(--comp-btn-gold-text)] focus-visible:outline-[var(--color-white)]'
+                    : 'bg-[var(--comp-btn-secondary-bg)] hover:bg-[var(--comp-btn-secondary-bg-hover)] text-[var(--comp-btn-secondary-text)] border border-[var(--color-secondary)] focus-visible:outline-[var(--color-primary)]',
                 ].join(' ')}
               >
                 {isTrackRoute ? 'قدّم الآن' : headerCtaLabel}
@@ -376,10 +376,10 @@ export function Navbar({
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? 'إغلاق القائمة الجانبية' : 'فتح القائمة الجانبية'}
               className={[
-                'w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-[10px] flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2',
+                'w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-[var(--radius-control)] flex items-center justify-center transition-colors duration-[var(--motion-duration-base)] cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2',
                 isDarkNavbar
-                  ? 'border border-white/25 bg-white/10 text-[#FFFFFF] hover:bg-white/15 focus-visible:outline-[#C9A13B]'
-                  : 'border border-[#DFE5EC] bg-[#FFFFFF] text-[#2E2F7F] hover:bg-[#F5F7FB] focus-visible:outline-[#2E2F7F]',
+                  ? 'border border-white/25 bg-white/10 text-[var(--color-white)] hover:bg-white/15 focus-visible:outline-[var(--color-gold)]'
+                  : 'border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] text-[var(--color-primary)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-[var(--color-primary)]',
               ].join(' ')}
             >
               {mobileMenuOpen ? (
@@ -396,13 +396,13 @@ export function Navbar({
       {mobileMenuOpen && (
         <div
           dir="rtl"
-          className="md:hidden fixed inset-0 z-[70] font-cairo"
+          className="md:hidden fixed inset-0 z-[var(--comp-drawer-z)] font-cairo"
           role="dialog"
           aria-modal="true"
           aria-label="قائمة التنقل"
         >
           <div
-            className="nashka-fade-in fixed inset-0 bg-[#1B1C54]/35 backdrop-blur-[2px]"
+            className="nashka-fade-in fixed inset-0 z-[var(--z-drawer-backdrop)] bg-[var(--color-primary-dark)]/35 backdrop-blur-[2px]"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
@@ -410,24 +410,24 @@ export function Navbar({
           <nav
             id="mobile-navigation-drawer"
             aria-label="قائمة الجوال الجانبية"
-            className="nashka-drawer-slide fixed inset-y-0 right-0 z-[75] w-[min(84vw,320px)] bg-[#FFFFFF] border-l border-[#DFE5EC] shadow-xl flex flex-col justify-between p-5 overflow-y-auto"
+            className="nashka-drawer-slide nashka-drawer-surface fixed inset-y-0 right-0 z-[var(--comp-drawer-z)] w-[min(84vw,320px)] flex flex-col justify-between p-[var(--space-5)] overflow-y-auto"
           >
             <div>
               {/* Drawer Header */}
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#DFE5EC]">
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[var(--color-border-hairline)]">
                 <NashkaLogo variant="light" imgClassName="w-[116px] h-auto" />
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="إغلاق القائمة"
-                  className="w-[40px] h-[40px] min-w-[44px] min-h-[44px] rounded-[10px] border border-[#DFE5EC] text-[#2E2F7F] hover:bg-[#F5F7FB] flex items-center justify-center cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]"
+                  className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-[var(--radius-control)] border border-[var(--color-border-hairline)] text-[var(--color-primary)] hover:bg-[var(--color-surface-subtle)] flex items-center justify-center cursor-pointer transition-colors duration-[var(--motion-duration-base)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
                 >
                   <X className="w-[20px] h-[20px]" strokeWidth={2} aria-hidden="true" />
                 </button>
               </div>
 
               {/* Primary Navigation Links */}
-              <ul className="m-0 mt-3 p-0 list-none flex flex-col gap-1">
+              <ul className="m-0 mt-[12px] p-0 list-none flex flex-col gap-[8px]">
                 {navLinks.map((item) => {
                   const isHashLink = item.href.includes('#');
                   const targetId = isHashLink ? item.href.split('#')[1] : '';
@@ -436,10 +436,10 @@ export function Navbar({
                     : location.pathname === item.href;
 
                   const mobileLinkClass = [
-                    'flex items-center min-h-[46px] px-3 rounded-[10px] text-[15px] leading-[1.4] transition-colors duration-200',
+                    'flex items-center min-h-[46px] px-3 rounded-[var(--radius-control)] type-nav transition-colors duration-[var(--motion-duration-base)]',
                     isActive
-                      ? 'font-bold text-[#2E2F7F] bg-[#F5F7FB]'
-                      : 'font-semibold text-[#161616] hover:text-[#2E2F7F] hover:bg-[#F5F7FB]',
+                      ? '!font-bold text-[var(--color-primary)] bg-[var(--color-surface-subtle)]'
+                      : 'text-[var(--color-text-primary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-subtle)]',
                   ].join(' ');
 
                   if (!isHashLink) {
@@ -473,13 +473,13 @@ export function Navbar({
               </ul>
 
               {/* Secondary Visa Pages */}
-              <div className="mt-3 pt-3 border-t border-[#DFE5EC]">
-                <ul className="m-0 p-0 list-none flex flex-col gap-1">
+              <div className="mt-[12px] pt-[12px] border-t border-[var(--color-border-hairline)]">
+                <ul className="m-0 p-0 list-none flex flex-col gap-[8px]">
                   <li>
                     <Link
                       to="/saudi-electronic-tourist-visa"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center min-h-[44px] px-3 rounded-[10px] text-[14px] font-semibold text-[#4B5563] hover:text-[#2E2F7F] hover:bg-[#F5F7FB] transition-colors duration-200"
+                      className="flex items-center min-h-[44px] px-3 rounded-[var(--radius-control)] type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors duration-[var(--motion-duration-base)]"
                     >
                       التأشيرة الإلكترونية
                     </Link>
@@ -488,7 +488,7 @@ export function Navbar({
                     <Link
                       to="/umrah-visa"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center min-h-[44px] px-3 rounded-[10px] text-[14px] font-semibold text-[#4B5563] hover:text-[#2E2F7F] hover:bg-[#F5F7FB] transition-colors duration-200"
+                      className="flex items-center min-h-[44px] px-3 rounded-[var(--radius-control)] type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors duration-[var(--motion-duration-base)]"
                     >
                       تأشيرة العمرة
                     </Link>
@@ -498,7 +498,7 @@ export function Navbar({
             </div>
 
             {/* Bottom Actions */}
-            <div className="pt-4 mt-4 border-t border-[#DFE5EC] space-y-2.5">
+            <div className="pt-[16px] mt-[16px] border-t border-[var(--color-border-hairline)] space-y-[12px]">
               {!location.pathname.startsWith('/apply') && !onHeaderCtaClick && !headerCtaHref && (
                 <Link
                   to="/apply"
@@ -512,7 +512,7 @@ export function Navbar({
                     });
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full min-h-[46px] rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo font-extrabold text-[15px] inline-flex items-center justify-center transition-colors duration-200"
+                  className="w-full min-h-[46px] rounded-[var(--radius-control)] bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] text-[var(--comp-btn-gold-text)] type-btn inline-flex items-center justify-center transition-colors duration-[var(--motion-duration-base)]"
                 >
                   قدّم طلبك الآن
                 </Link>
@@ -525,7 +525,7 @@ export function Navbar({
                     setMobileMenuOpen(false);
                     onHeaderCtaClick();
                   }}
-                  className="w-full min-h-[46px] rounded-[10px] bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] font-cairo font-bold text-[15px] inline-flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                  className="w-full min-h-[46px] rounded-[var(--radius-control)] bg-[var(--comp-btn-primary-bg)] hover:bg-[var(--comp-btn-primary-bg-hover)] text-[var(--comp-btn-primary-text)] type-btn !font-semibold inline-flex items-center justify-center transition-colors duration-[var(--motion-duration-base)] cursor-pointer"
                 >
                   {headerCtaLabel}
                 </button>
@@ -535,7 +535,7 @@ export function Navbar({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full min-h-[46px] rounded-[10px] bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] font-cairo font-bold text-[15px] inline-flex items-center justify-center transition-colors duration-200"
+                  className="w-full min-h-[46px] rounded-[var(--radius-control)] bg-[var(--comp-btn-primary-bg)] hover:bg-[var(--comp-btn-primary-bg-hover)] text-[var(--comp-btn-primary-text)] type-btn !font-semibold inline-flex items-center justify-center transition-colors duration-[var(--motion-duration-base)]"
                 >
                   {headerCtaLabel}
                 </a>
@@ -552,7 +552,7 @@ export function Navbar({
                     });
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full min-h-[46px] rounded-[10px] bg-[#2E2F7F] hover:bg-[#232466] text-[#FFFFFF] font-cairo font-bold text-[15px] inline-flex items-center justify-center transition-colors duration-200"
+                  className="w-full min-h-[46px] rounded-[var(--radius-control)] bg-[var(--comp-btn-primary-bg)] hover:bg-[var(--comp-btn-primary-bg-hover)] text-[var(--comp-btn-primary-text)] type-btn !font-semibold inline-flex items-center justify-center transition-colors duration-[var(--motion-duration-base)]"
                 >
                   {headerCtaLabel}
                 </Link>
@@ -570,9 +570,9 @@ export function Navbar({
                     event_source: 'mobile_drawer',
                   })
                 }
-                className="w-full min-h-[44px] rounded-[10px] border border-[#DFE5EC] hover:border-[#2E2F7F]/40 bg-[#FFFFFF] hover:bg-[#F5F7FB] text-[#2E2F7F] font-cairo font-bold text-[14px] inline-flex items-center justify-center gap-2 transition-colors duration-200"
+                className="w-full min-h-[var(--btn-h-sm)] rounded-[var(--radius-control)] border border-[var(--comp-btn-outline-border)] hover:border-[var(--color-primary)]/40 bg-[var(--comp-btn-outline-bg)] hover:bg-[var(--color-surface-subtle)] text-[var(--comp-btn-outline-text)] type-btn-sm !font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-[var(--motion-duration-base)]"
               >
-                <MessageCircle className="w-[17px] h-[17px] text-[#C9A13B] shrink-0" aria-hidden="true" />
+                <MessageCircle className="w-[17px] h-[17px] text-[var(--color-gold)] shrink-0" aria-hidden="true" />
                 <span>واتساب</span>
               </a>
             </div>

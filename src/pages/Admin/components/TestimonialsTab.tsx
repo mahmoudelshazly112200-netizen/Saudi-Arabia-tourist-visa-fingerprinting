@@ -41,6 +41,7 @@ interface TestimonialsTabProps {
     second: CustomerTestimonial
   ) => Promise<void>;
   onDeleteTestimonial: (id: string) => Promise<void>;
+  onSeedStarterTestimonials?: () => Promise<void>;
 }
 
 const DEFAULT_FORM_STATE: TestimonialFormInput = {
@@ -69,11 +70,13 @@ export function TestimonialsTab({
   onToggleVisibility,
   onReorderTestimonials,
   onDeleteTestimonial,
+  onSeedStarterTestimonials,
 }: TestimonialsTabProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formState, setFormState] = useState<TestimonialFormInput>(DEFAULT_FORM_STATE);
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSeedingStarter, setIsSeedingStarter] = useState(false);
   const [isProcessingPhoto, setIsProcessingPhoto] = useState(false);
   const [busyRowId, setBusyRowId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -200,11 +203,11 @@ export function TestimonialsTab({
           <div className="flex items-start gap-3">
             <NashkaIconBox icon={MessageSquareQuote} size="md" tone="soft" />
             <div>
-              <h1 className="text-lg sm:text-xl font-extrabold text-[#0B0B0D]">
+              <h1 className="text-lg sm:text-xl font-bold text-[#0B0B0D]">
                 إدارة آراء العملاء
               </h1>
               <p className="text-xs sm:text-sm text-[#5A657D] mt-0.5">
-                إضافة وتعديل وترتيب التقييمات الحقيقية للعملاء والتحكم في إظهارها على الصفحة الرئيسية
+                إضافة وتعديل وترتيب تقييمات العملاء والتحكم في إظهارها على الصفحة الرئيسية
               </p>
             </div>
           </div>
@@ -220,8 +223,9 @@ export function TestimonialsTab({
           <div className="rounded-xl bg-[#F4F8FC] border border-[#E8EDF4] p-3.5 flex items-start gap-2.5 text-xs sm:text-sm text-[#334155]">
             <NashkaIcon icon={ShieldCheck} size="sm" tone="primary" className="mt-0.5 shrink-0" />
             <p className="leading-relaxed">
-              لا تظهر أي نماذج تجريبية للزوار في النسخة المنشورة؛ يظل قسم «آراء عملائنا» مخفيًا
-              تلقائيًا حتى يتم حفظ ونشر تقييم حقيقي واحد على الأقل بموافقة العميل.
+              تُعرض التقييمات التأسيسية تلقائيًا في قسم «آراء عملائنا» بالصفحة الرئيسية عند عدم وجود
+              تقييمات منشورة في قاعدة البيانات، وبمجرد حفظ ونشر أي تقييم هنا يظهر مباشرة بدلًا منها
+              وفق الترتيب الذي تحدده.
             </p>
           </div>
 
@@ -250,7 +254,7 @@ export function TestimonialsTab({
               className="bg-[#F8FAFD] border border-[#E8EDF4] rounded-2xl p-4 sm:p-5 space-y-4"
             >
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm sm:text-base font-extrabold text-[#161A8D]">
+                <h2 className="text-sm sm:text-base font-bold text-[#161A8D]">
                   {editingId ? 'تعديل تقييم عميل' : 'إضافة تقييم عميل جديد'}
                 </h2>
                 {editingId && (
@@ -534,7 +538,7 @@ export function TestimonialsTab({
       {/* Testimonials List */}
       <div className="bg-white rounded-2xl border border-[#E8EDF4] overflow-hidden">
         <div className="p-4 sm:p-6 border-b border-[#E8EDF4]">
-          <h2 className="text-base sm:text-lg font-extrabold text-[#0B0B0D]">
+          <h2 className="text-base sm:text-lg font-bold text-[#0B0B0D]">
             التقييمات المسجلة ({testimonials.length})
           </h2>
         </div>
@@ -544,13 +548,35 @@ export function TestimonialsTab({
             جاري تحميل تقييمات العملاء...
           </div>
         ) : testimonials.length === 0 ? (
-          <div className="p-8 text-center space-y-1.5">
+          <div className="p-8 text-center space-y-3">
             <p className="text-sm font-bold text-[#0B0B0D]">
-              لا توجد تقييمات حقيقية محفوظة بعد
+              لا توجد تقييمات محفوظة في قاعدة البيانات بعد
             </p>
-            <p className="text-xs sm:text-sm text-[#5A657D]">
-              أضف أول تقييم حقيقي لعميل من النموذج أعلاه ليظهر القسم للزوار في الموقع المنشور.
+            <p className="text-xs sm:text-sm text-[#5A657D] max-w-lg mx-auto leading-relaxed">
+              يمكنك إضافة تقييم جديد من النموذج أعلاه، أو استيراد التقييمات التأسيسية الأربعة لتعديلها
+              وإدارتها مباشرة من هنا.
             </p>
+            {canManageTestimonials && onSeedStarterTestimonials && (
+              <div className="pt-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="md"
+                  leadingIcon={Plus}
+                  isLoading={isSeedingStarter}
+                  onClick={() => {
+                    if (isSeedingStarter) return;
+                    setIsSeedingStarter(true);
+                    void onSeedStarterTestimonials().finally(() => {
+                      setIsSeedingStarter(false);
+                    });
+                  }}
+                  className="min-h-[44px]"
+                >
+                  <span>استيراد التقييمات التأسيسية الأربعة للتعديل</span>
+                </Button>
+              </div>
+            )}
           </div>
         ) : (
           <div className="divide-y divide-[#E8EDF4]">
@@ -584,7 +610,7 @@ export function TestimonialsTab({
                         </h3>
                         <span
                           className={[
-                            'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold',
+                            'inline-flex items-center px-2 py-0.5 rounded text-xs font-bold',
                             isPublished
                               ? 'bg-[#E9F8F0] text-[#15803D] border border-[#16A36A]/25'
                               : 'bg-[#F4F8FC] text-[#5A657D] border border-[#DFE5EC]',
@@ -593,7 +619,7 @@ export function TestimonialsTab({
                           {isPublished ? 'ظاهر بالموقع' : 'مخفي'}
                         </span>
                         {!item.consentConfirmed && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]">
                             بانتظار تأكيد الموافقة
                           </span>
                         )}

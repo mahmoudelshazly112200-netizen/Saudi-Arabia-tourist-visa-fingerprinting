@@ -89,63 +89,62 @@ export function ElectronicTouristVisaPage() {
         <section
           id="evisa-hero"
           aria-label="تأشيرة السعودية الإلكترونية"
-          className="relative w-full md:min-h-[760px] min-[1440px]:min-h-[800px] overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#1B1C54] via-[#232466] to-[#2E2F7F] text-[#FFFFFF] font-cairo border-b border-[#C9A13B]/35"
+          className="relative w-full flex flex-col justify-between bg-gradient-to-br from-[var(--color-primary-dark)] via-[var(--color-primary-hover)] to-[var(--color-primary)] text-[var(--color-text-inverse)] font-cairo border-b border-[var(--color-gold)]/35"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0"
             style={{
-              background:
-                'radial-gradient(ellipse 64% 66% at 18% 45%, rgba(201, 161, 59, 0.14) 0%, rgba(46, 47, 127, 0.28) 42%, rgba(7, 11, 58, 0) 74%)',
+              background: 'var(--gradient-dark-hero-ambient)',
             }}
           />
 
-          <div className="relative z-10 nashka-shell-container pt-[calc(var(--header-h)+14px)] pb-6 md:pt-[calc(var(--header-h)+32px)] md:pb-12 min-[1920px]:pt-[calc(var(--header-h)+40px)] min-[1920px]:pb-14 flex-1 flex items-center">
-            <div className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-5 sm:gap-7 md:gap-9 lg:gap-10 min-[1440px]:gap-12 min-[1920px]:gap-14">
+          <div className="relative z-10 nashka-container pt-[calc(var(--header-h)+var(--hero-stage-pt))] pb-[var(--hero-stage-pb)] flex-1 flex items-center">
+            <div className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-[var(--hero-split-gap)]">
               {/* Right Column: Copy & Primary Gold CTA */}
               <div className="w-full flex flex-col items-start text-right min-w-0">
-                <div className="flex items-center gap-2.5 text-xs sm:text-[13px] min-[1440px]:text-sm font-heading font-bold text-[#F2C96B]">
-                  <span className="w-7 h-[1.5px] bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                <div className="flex items-center gap-[var(--space-2)] type-eyebrow !font-bold text-[var(--color-gold-star)]">
+                  <span className="w-[28px] h-[2px] bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                   <span>نشكا للسياحة</span>
-                  <span aria-hidden="true" className="text-[#C9A13B]">·</span>
+                  <span aria-hidden="true" className="text-[var(--color-gold)]">·</span>
                   <span>المسار الإلكتروني المعتمد</span>
                 </div>
 
-                <h1 className="font-heading mt-2.5 sm:mt-3 text-[length:var(--hero-h1-size)] font-extrabold leading-[1.15] tracking-tight text-white [text-wrap:balance]">
+                <h1 className="mt-[var(--hero-eyebrow-h1-gap)] type-hero-h1 text-[var(--color-text-inverse)] [text-wrap:balance]">
                   تأشيرة السعودية الإلكترونية
                 </h1>
 
-                <p className="font-heading mt-2 md:mt-3 text-[length:var(--hero-lead-size)] font-bold leading-[1.38] text-[#F2C96B]">
-                  إجراءات إلكترونية معتمدة <span className="text-white">لسفر ميسّر من مصر</span>
+                <p className="font-cairo mt-[var(--hero-h1-lead-gap)] text-[length:var(--hero-lead-size)] font-semibold leading-[1.40] text-[var(--color-gold-star)]">
+                  إجراءات إلكترونية معتمدة <span className="text-[var(--color-text-inverse)]">لسفر ميسّر من مصر</span>
                 </p>
 
-                <p className="font-body mt-2.5 md:mt-3.5 w-full text-[length:var(--hero-desc-size)] leading-[1.68] max-w-[44ch] text-[#EBF2FF] font-medium">
+                <p className="font-cairo mt-[var(--hero-lead-desc-gap)] w-full text-[length:var(--hero-desc-size)] leading-[1.50] max-w-[44ch] text-[var(--color-text-inverse-muted)] font-normal">
                   سافر إلى السعودية بإجراءات إلكترونية مبسطة وصلاحية تصل إلى سنة واحدة متعددة الدخول
                 </p>
 
-                <div className="mt-5 md:mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3">
+                <div className="mt-[var(--hero-gap)] w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-[var(--space-3)]">
                   <button
                     type="button"
                     data-testid="evisa-hero-eligibility-cta"
                     onClick={handleOpenEligibilityModal}
-                    className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-w-[232px] lg:min-w-[252px] h-[50px] md:h-[52px] px-7 font-cairo text-[15.5px] md:text-[17px] font-extrabold bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] rounded-[10px] shadow-[0_14px_30px_-12px_rgba(201,161,59,0.52)] motion-safe:hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A13B] whitespace-nowrap select-none cursor-pointer"
+                    className="group inline-flex items-center justify-center gap-[8px] w-full sm:w-auto min-w-[232px] lg:min-w-[252px] min-h-[48px] px-[24px] py-[12px] type-btn-lg bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] active:bg-[var(--comp-btn-gold-bg-active)] text-[var(--comp-btn-gold-text)] rounded-[12px] shadow-[var(--shadow-gold-emblem)] motion-safe:hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring-dark)] whitespace-nowrap select-none cursor-pointer"
                   >
                     <span>ابدأ مراجعة أهليتك</span>
-                    <ArrowRtlLineIcon className="w-[18px] h-[18px] text-[#1B1C54] shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-1" />
+                    <ArrowRtlLineIcon className="w-[18px] h-[18px] text-[var(--comp-btn-gold-text)] shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-1" />
                   </button>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-[13px] min-[1440px]:text-sm text-[#DCE9FF]">
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                <div className="mt-[var(--cta-gap)] flex flex-wrap items-center gap-x-[var(--hero-trust-row-gap)] gap-y-[var(--space-2)] type-caption text-[var(--color-text-inverse-muted)]">
+                  <span className="inline-flex items-center gap-[var(--hero-trust-icon-gap)] whitespace-nowrap">
+                    <span className="w-[6px] h-[6px] rounded-full bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                     <span>تقديم إلكتروني بالكامل</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-[var(--hero-trust-icon-gap)] whitespace-nowrap">
+                    <span className="w-[6px] h-[6px] rounded-full bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                     <span>بدون بصمة قبل السفر</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-[var(--hero-trust-icon-gap)] whitespace-nowrap">
+                    <span className="w-[6px] h-[6px] rounded-full bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                     <span>شامل التأمين الطبي</span>
                   </span>
                 </div>
@@ -153,7 +152,7 @@ export function ElectronicTouristVisaPage() {
 
               {/* Left Column: Framed Kingdom Tower Showcase (Below Copy on Mobile/Tablet, Left on Desktop) */}
               <div className="w-full max-w-[var(--hero-img-w)] lg:w-[var(--hero-img-w)] mx-auto lg:mx-0 min-w-0 shrink-0">
-                <div className="relative overflow-hidden rounded-[22px] sm:rounded-[26px] border border-[#C9A13B]/55 bg-[#0A0F4A] shadow-[0_26px_58px_-20px_rgba(4,6,30,0.85)]">
+                <div className="relative overflow-hidden rounded-[20px] border border-[var(--color-gold)]/55 bg-[var(--color-primary-dark)] shadow-[var(--shadow-modal)]">
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     {!heroImgFailed ? (
                       <img
@@ -166,25 +165,28 @@ export function ElectronicTouristVisaPage() {
                         className="w-full h-full object-cover object-[28%_42%]"
                       />
                     ) : (
-                      <div className="w-full h-full bg-[#10145F] flex items-center justify-center text-[#F2C96B] font-heading font-bold">
+                      <div className="w-full h-full bg-[var(--color-primary-dark)] flex items-center justify-center text-[var(--color-gold-star)] font-cairo font-bold">
                         الرياض · برج المملكة
                       </div>
                     )}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070B3A]/88 via-[#070B3A]/35 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[image:var(--gradient-journey-scrim)]"
                     />
-                    <div className="absolute inset-x-0 bottom-0 z-10 px-4 sm:px-6 pb-4 pt-6 flex items-end justify-between gap-3">
+                    <div className="absolute inset-x-0 bottom-0 z-10 px-[var(--card-padding)] pb-[var(--space-4)] pt-[var(--space-6)] flex items-end justify-between gap-[var(--space-3)] [text-shadow:var(--shadow-journey-text)]">
                       <div>
-                        <p className="font-heading text-lg sm:text-xl font-extrabold text-white">
+                        <p className="m-0 type-h3-panel text-[var(--color-text-inverse)]">
                           الرياض · برج المملكة
                         </p>
-                        <p className="font-body text-xs sm:text-[13.5px] text-[#DCE9FF]">
+                        <p className="m-0 type-desc text-[var(--color-text-inverse-muted)]">
                           متاحة عبر 4 مسارات مؤهلة بتأكيد إلكتروني فوري للملف
                         </p>
                       </div>
-                      <span className="font-heading text-xs sm:text-sm font-bold text-[#F2C96B] tabular-nums shrink-0">
-                        {formatEgpAmount(EVISA_SERVICE_PRICE_EGP)} ج.م
+                      <span className="type-badge text-[var(--color-gold-star)] tabular-nums shrink-0">
+                        <span dir="ltr" className="inline-block [unicode-bidi:isolate] font-nums">
+                          {formatEgpAmount(EVISA_SERVICE_PRICE_EGP)}
+                        </span>{' '}
+                        ج.م
                       </span>
                     </div>
                   </div>
@@ -194,8 +196,8 @@ export function ElectronicTouristVisaPage() {
           </div>
 
           {/* Full-Width Bottom Royal Architectural Fact Rail */}
-          <div className="relative z-10 border-t border-white/15 bg-[#070B3A]/55 backdrop-blur-sm">
-            <div className="nashka-shell-container">
+          <div className="relative z-10 border-t border-white/15 bg-[var(--color-midnight-navy)]/70 backdrop-blur-sm">
+            <div className="nashka-container">
               <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/12 border-x border-white/12">
                 {[
                   { num: '01', value: 'سنة واحدة', label: 'صلاحية ممتدة من تاريخ الإصدار' },
@@ -209,17 +211,20 @@ export function ElectronicTouristVisaPage() {
                 ].map((spec) => (
                   <div
                     key={spec.num}
-                    className="bg-[#0B104E]/80 px-3.5 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between gap-1"
+                    className="bg-[var(--color-primary-dark)]/90 px-[var(--card-padding)] py-[var(--space-3)] md:py-[var(--space-4)] flex flex-col justify-between gap-[var(--space-1)]"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="font-heading text-[14.5px] sm:text-[17px] font-extrabold text-[#F2C96B] tabular-nums">
+                    <div className="flex items-center justify-between gap-[var(--space-2)]">
+                      <dt className="type-h4 text-[var(--color-gold-star)] tabular-nums">
                         {spec.value}
                       </dt>
-                      <span className="font-heading text-[11px] font-bold text-white/60 tabular-nums shrink-0">
+                      <span
+                        dir="ltr"
+                        className="type-badge font-nums text-[var(--royal-200)] tabular-nums [unicode-bidi:isolate] shrink-0"
+                      >
                         {spec.num}
                       </span>
                     </div>
-                    <dd className="font-body text-[11.5px] sm:text-[12.5px] text-[#DCE9FF]/85 leading-relaxed">
+                    <dd className="m-0 type-caption text-[var(--color-text-inverse-muted)]">
                       {spec.label}
                     </dd>
                   </div>
@@ -232,8 +237,8 @@ export function ElectronicTouristVisaPage() {
         {/* ====================================================================
             SECTION 1 — نظرة عامة على التأشيرة (4 Square 1:1 Cards)
            ==================================================================== */}
-        <section id="evisa-overview" className="nashka-section bg-white border-b border-[#E6ECF4]">
-          <div className="nashka-shell-container">
+        <section id="evisa-overview" className="nashka-section--after-hero bg-[var(--color-surface-canvas)] border-b border-[var(--color-border-hairline)]">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="نظرة عامة على التأشيرة"
@@ -246,7 +251,7 @@ export function ElectronicTouristVisaPage() {
             <NashkaReveal delay={0.05}>
               <div
                 data-testid="evisa-overview-grid"
-                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6"
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[var(--grid-gap-compact)]"
               >
                 {EVISA_OVERVIEW_CARDS.map((card, idx) => {
                   const IconComponent = OVERVIEW_ICONS[card.iconKey];
@@ -254,40 +259,43 @@ export function ElectronicTouristVisaPage() {
                   return (
                     <article
                       key={card.id}
-                      className="group relative sm:aspect-square rounded-[22px] bg-[#FAFDFE] hover:bg-white border border-[#D8E6F8] hover:border-[#C9A13B] p-5 xl:p-6 flex flex-col justify-between text-right shadow-[0_6px_18px_-12px_rgba(46,47,127,0.1)] transition-all duration-200 overflow-hidden"
+                      className="group relative sm:aspect-square rounded-[20px] bg-[var(--color-surface-subtle)] hover:bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] hover:border-[var(--color-gold)] p-[var(--card-padding)] flex flex-col justify-between text-right shadow-[var(--shadow-card)] transition-all duration-200 overflow-hidden"
                     >
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-l from-transparent via-[#C9A13B] to-transparent opacity-45 group-hover:opacity-100 transition-opacity"
+                        className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-l from-transparent via-[var(--color-gold)] to-transparent opacity-45 group-hover:opacity-100 transition-opacity"
                       />
 
-                      <div className="flex items-center justify-between gap-2 w-full">
+                      <div className="flex items-center justify-between gap-[var(--space-2)] w-full">
                         <span
-                          className="w-10 h-10 rounded-xl bg-[#F4F8FC] border border-[#DCE8F8] text-[#2E2F7F] flex items-center justify-center shrink-0"
+                          className="w-[40px] h-[40px] rounded-[12px] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] text-[var(--color-primary)] flex items-center justify-center shrink-0"
                           aria-hidden="true"
                         >
-                          <IconComponent className="w-5 h-5" strokeWidth={1.9} />
+                          <IconComponent className="w-[20px] h-[20px]" strokeWidth={1.9} />
                         </span>
-                        <span className="font-heading text-xs font-extrabold text-[#876216] tabular-nums">
+                        <span
+                          dir="ltr"
+                          className="type-badge font-nums text-[var(--color-gold-accessible)] tabular-nums [unicode-bidi:isolate]"
+                        >
                           {numLabel}
                         </span>
                       </div>
 
-                      <div className="my-auto pt-2.5 space-y-1.5">
-                        <p className="font-heading text-[21px] sm:text-[23px] xl:text-[25px] font-extrabold text-[#2E2F7F] leading-[1.2] tabular-nums">
+                      <div className="my-auto pt-[var(--space-3)] space-y-[var(--card-title-desc-gap)]">
+                        <p className="m-0 type-h3-spotlight text-[var(--color-primary)] tabular-nums">
                           {card.value}
                         </p>
-                        <h3 className="font-heading text-[15px] sm:text-base font-bold text-[#17213B]">
+                        <h3 className="m-0 type-h4 text-[var(--color-text-primary)]">
                           {card.label}
                         </h3>
-                        <p className="font-body text-[12.5px] sm:text-[13px] text-[#525E73] leading-[1.55]">
+                        <p className="m-0 type-desc text-[var(--color-text-secondary)]">
                           {card.note}
                         </p>
                       </div>
 
                       <div
                         aria-hidden="true"
-                        className="mt-2.5 h-[2.5px] w-8 rounded-full bg-[#C9A13B]/65 group-hover:w-14 group-hover:bg-[#C9A13B] transition-all"
+                        className="mt-[var(--space-3)] h-[2px] w-[32px] rounded-full bg-[var(--color-gold)]/65 group-hover:w-[56px] group-hover:bg-[var(--color-gold)] transition-all"
                       />
                     </article>
                   );
@@ -299,9 +307,9 @@ export function ElectronicTouristVisaPage() {
 
         <section
           id="eligibility"
-          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="اختر حالتك قبل التقديم"
@@ -316,7 +324,7 @@ export function ElectronicTouristVisaPage() {
                 role="tablist"
                 aria-label="مسارات الأهلية للتأشيرة الإلكترونية"
                 data-testid="evisa-eligibility-grid"
-                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-5 xl:gap-6"
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[var(--grid-gap)]"
               >
                 {ELIGIBILITY_TRACKS.map((track) => {
                   const isSelected = selectedTrackId === track.id;
@@ -329,53 +337,54 @@ export function ElectronicTouristVisaPage() {
                       aria-controls="evisa-eligibility-details-panel"
                       onClick={() => setSelectedTrackId(track.id)}
                       className={[
-                        'group relative sm:aspect-square rounded-[22px] border p-5 xl:p-6 flex flex-col justify-between text-right transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A13B]',
+                        'group relative sm:aspect-square rounded-[20px] border p-[var(--card-padding)] flex flex-col justify-between text-right transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring)]',
                         isSelected
-                          ? 'bg-[#2E2F7F] text-white border-[#C9A13B] shadow-[0_14px_28px_-14px_rgba(46,47,127,0.45)]'
-                          : 'bg-white hover:bg-[#FAFDFE] text-[#17213B] border-[#D8E6F8] hover:border-[#C9A13B] shadow-[0_6px_18px_-12px_rgba(46,47,127,0.08)]',
+                          ? 'bg-[var(--color-primary)] text-[var(--color-text-inverse)] border-[var(--color-gold)] shadow-[var(--shadow-btn-primary)]'
+                          : 'bg-[var(--color-surface-canvas)] hover:bg-[var(--color-surface-subtle)] text-[var(--color-text-primary)] border-[var(--color-border-hairline)] hover:border-[var(--color-gold)] shadow-[var(--shadow-card)]',
                       ].join(' ')}
                     >
                       <span
                         aria-hidden="true"
                         className={[
-                          'pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-l from-transparent via-[#C9A13B] to-transparent transition-opacity',
+                          'pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-l from-transparent via-[var(--color-gold)] to-transparent transition-opacity',
                           isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-75',
                         ].join(' ')}
                       />
 
-                      <div className="flex items-center justify-between gap-2 w-full">
+                      <div className="flex items-center justify-between gap-[var(--space-2)] w-full">
                         <span
+                          dir="ltr"
                           className={[
-                            'w-9 h-9 rounded-lg flex items-center justify-center font-heading text-xs font-extrabold tabular-nums border',
+                            'w-[36px] h-[36px] rounded-[8px] flex items-center justify-center type-badge font-nums tabular-nums [unicode-bidi:isolate] border',
                             isSelected
-                              ? 'bg-[#C9A13B] border-[#C9A13B] text-[#070B3A]'
-                              : 'bg-[#FCF9F0] border-[#C9A13B]/50 text-[#876216]',
+                              ? 'bg-[var(--color-gold)] border-[var(--color-gold)] text-[var(--color-primary-dark)]'
+                              : 'bg-[var(--color-gold-soft)] border-[var(--color-gold)]/50 text-[var(--color-gold-accessible)]',
                           ].join(' ')}
                         >
                           {track.numberLabel}
                         </span>
                         <UserCheck
                           className={[
-                            'w-5 h-5 shrink-0',
-                            isSelected ? 'text-[#F2C96B]' : 'text-[#2E2F7F]/70',
+                            'w-[20px] h-[20px] shrink-0',
+                            isSelected ? 'text-[var(--color-gold-star)]' : 'text-[var(--color-primary)]/70',
                           ].join(' ')}
                           aria-hidden="true"
                         />
                       </div>
 
-                      <div className="my-auto pt-3 space-y-1.5">
+                      <div className="my-auto pt-[var(--space-3)] space-y-[var(--card-title-desc-gap)]">
                         <h3
                           className={[
-                            'font-heading text-[18px] sm:text-[20px] font-extrabold leading-[1.3]',
-                            isSelected ? 'text-white' : 'text-[#2E2F7F]',
+                            'm-0 type-h3-panel',
+                            isSelected ? 'text-[var(--color-text-inverse)]' : 'text-[var(--color-primary)]',
                           ].join(' ')}
                         >
                           {track.title}
                         </h3>
                         <p
                           className={[
-                            'font-body text-[12.5px] sm:text-[13.5px] leading-[1.55]',
-                            isSelected ? 'text-[#DCE9FF]' : 'text-[#525E73]',
+                            'm-0 type-desc',
+                            isSelected ? 'text-[var(--color-text-inverse-muted)]' : 'text-[var(--color-text-secondary)]',
                           ].join(' ')}
                         >
                           {track.shortHint}
@@ -384,8 +393,8 @@ export function ElectronicTouristVisaPage() {
 
                       <span
                         className={[
-                          'mt-3 font-heading text-xs font-bold inline-flex items-center gap-1.5',
-                          isSelected ? 'text-[#F2C96B]' : 'text-[#2E2F7F]',
+                          'mt-[var(--space-3)] type-badge inline-flex items-center gap-[var(--space-2)]',
+                          isSelected ? 'text-[var(--color-gold-star)]' : 'text-[var(--color-primary)]',
                         ].join(' ')}
                       >
                         <span>{isSelected ? 'المسار المختار' : 'عرض الشروط'}</span>
@@ -398,22 +407,22 @@ export function ElectronicTouristVisaPage() {
             </NashkaReveal>
 
             {/* Expanded Full Conditions Panel Below Grid + Eligibility Action */}
-            <NashkaReveal delay={0.08} className="mt-6 sm:mt-8">
+            <NashkaReveal delay={0.08} className="mt-[var(--section-subsection-gap)]">
               <div
                 id="evisa-eligibility-details-panel"
                 role="tabpanel"
                 data-testid="evisa-track-details"
-                className="rounded-[22px] bg-white border border-[#C9A13B]/65 p-5 sm:p-7 lg:p-8 shadow-[0_12px_28px_-16px_rgba(46,47,127,0.14)] space-y-5"
+                className="rounded-[20px] bg-[var(--color-surface-canvas)] border border-[var(--color-gold)]/65 p-[var(--card-padding)] lg:p-[var(--space-8)] shadow-[var(--shadow-card-hover)] space-y-[var(--space-5)]"
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E8EDF4]">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-[var(--space-4)] pb-[var(--space-4)] border-b border-[var(--color-border-hairline)]">
                   <div>
-                    <p className="font-heading text-xs font-bold text-[#876216] mb-1">
+                    <p className="m-0 type-eyebrow !font-bold text-[var(--color-gold-accessible)] mb-[var(--space-1)]">
                       شروط المسار المختار ({selectedTrack.numberLabel})
                     </p>
-                    <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#2E2F7F]">
+                    <h3 className="m-0 type-h3-spotlight text-[var(--color-primary)]">
                       {selectedTrack.title}
                     </h3>
-                    <p className="font-body mt-1.5 text-sm sm:text-[15.5px] text-[#475569] leading-[1.68] max-w-3xl">
+                    <p className="m-0 mt-[var(--card-title-desc-gap)] type-body type-prose text-[var(--color-text-secondary)]">
                       {selectedTrack.summary}
                     </p>
                   </div>
@@ -421,23 +430,26 @@ export function ElectronicTouristVisaPage() {
                   <button
                     type="button"
                     onClick={handleOpenEligibilityModal}
-                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-sm font-extrabold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-[8px] min-h-[48px] px-[24px] py-[12px] rounded-[12px] bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] active:bg-[var(--comp-btn-gold-bg-active)] text-[var(--comp-btn-gold-text)] type-btn transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring)]"
                   >
                     <span>ابدأ مراجعة أهليتك</span>
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
 
-                <ul className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+                <ul className="m-0 p-0 list-none grid grid-cols-1 md:grid-cols-3 gap-[var(--grid-gap-compact)]">
                   {selectedTrack.conditions.map((condition, idx) => (
                     <li
                       key={condition}
-                      className="rounded-xl bg-[#F4F8FC] border border-[#DCE8F8] p-4 flex items-start gap-2.5"
+                      className="rounded-[12px] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] p-[var(--space-4)] flex items-start gap-[var(--space-3)]"
                     >
-                      <span className="font-heading text-xs font-extrabold text-[#876216] bg-white border border-[#C9A13B]/45 w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                      <span
+                        dir="ltr"
+                        className="type-badge font-nums text-[var(--color-gold-accessible)] bg-[var(--color-surface-canvas)] border border-[var(--color-gold)]/45 w-[24px] h-[24px] rounded-[8px] flex items-center justify-center shrink-0 mt-[2px] tabular-nums [unicode-bidi:isolate]"
+                      >
                         {idx + 1}
                       </span>
-                      <span className="font-body text-[13.5px] sm:text-sm text-[#17213B] leading-[1.6]">
+                      <span className="type-desc text-[var(--color-text-primary)]">
                         {condition}
                       </span>
                     </li>
@@ -450,9 +462,9 @@ export function ElectronicTouristVisaPage() {
 
         <section
           id="evisa-documents"
-          className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-canvas)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="مستندات واضحة قبل الرفع"
@@ -464,29 +476,32 @@ export function ElectronicTouristVisaPage() {
 
             {/* 3 Primary Document Cards */}
             <NashkaReveal delay={0.05}>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-[var(--grid-gap)] items-stretch">
                 {EVISA_CORE_DOCUMENTS.map((doc) => (
                   <article
                     key={doc.id}
-                    className="rounded-[22px] border border-[#D8E6F8] bg-white p-5 sm:p-6 flex flex-col justify-between shadow-[0_6px_18px_-12px_rgba(46,47,127,0.08)]"
+                    className="rounded-[20px] border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] p-[var(--card-padding)] flex flex-col justify-between shadow-[var(--shadow-card)]"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="w-10 h-10 rounded-xl bg-[#F4F8FC] border border-[#DCE8F8] text-[#2E2F7F] flex items-center justify-center">
-                        <FileCheck2 className="w-5 h-5" />
+                    <div className="flex items-center justify-between gap-[var(--space-2)] mb-[var(--space-4)]">
+                      <span className="w-[40px] h-[40px] rounded-[12px] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] text-[var(--color-primary)] flex items-center justify-center">
+                        <FileCheck2 className="w-[20px] h-[20px]" />
                       </span>
-                      <span className="font-heading text-xs font-extrabold text-[#876216] bg-[#FCF9F0] border border-[#C9A13B]/50 px-2.5 py-1 rounded-lg tabular-nums">
+                      <span
+                        dir="ltr"
+                        className="type-badge font-nums text-[var(--color-gold-accessible)] bg-[var(--color-gold-soft)] border border-[var(--color-gold)]/50 px-[12px] py-[4px] rounded-[8px] tabular-nums [unicode-bidi:isolate]"
+                      >
                         {doc.numberLabel}
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#2E2F7F]">
+                      <h3 className="m-0 type-h3-panel text-[var(--color-primary)]">
                         {doc.title}
                       </h3>
-                      <p className="font-body mt-2 text-sm text-[#525E73] leading-[1.65]">
+                      <p className="m-0 mt-[var(--card-title-desc-gap)] type-body text-[var(--color-text-secondary)]">
                         {doc.description}
                       </p>
                     </div>
-                    <p className="mt-4 pt-3 border-t border-[#E8EDF4] font-heading text-xs font-bold text-[#2E2F7F]">
+                    <p className="m-0 mt-[var(--space-4)] pt-[var(--space-3)] border-t border-[var(--color-border-hairline)] type-badge text-[var(--color-primary)]">
                       مستند أساسي لجميع المسارات
                     </p>
                   </article>
@@ -495,40 +510,43 @@ export function ElectronicTouristVisaPage() {
                 {/* Dynamic 3rd Card Linked to Active Eligibility Track */}
                 <article
                   data-testid="evisa-dynamic-supporting-doc"
-                  className="rounded-[22px] border border-[#C9A13B] bg-[#FCF9F0]/75 p-5 sm:p-6 flex flex-col justify-between shadow-[0_8px_22px_-12px_rgba(201,161,59,0.2)]"
+                  className="rounded-[20px] border border-[var(--color-gold)] bg-[var(--color-gold-soft)]/80 p-[var(--card-padding)] flex flex-col justify-between shadow-[var(--shadow-card-hover)]"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="w-10 h-10 rounded-xl bg-[#2E2F7F] text-[#F2C96B] flex items-center justify-center">
-                      <ShieldCheck className="w-5 h-5" />
+                  <div className="flex items-center justify-between gap-[var(--space-2)] mb-[var(--space-4)]">
+                    <span className="w-[40px] h-[40px] rounded-[12px] bg-[var(--color-primary)] text-[var(--color-gold-star)] flex items-center justify-center">
+                      <ShieldCheck className="w-[20px] h-[20px]" />
                     </span>
-                    <span className="font-heading text-xs font-extrabold text-[#070B3A] bg-[#C9A13B] px-2.5 py-1 rounded-lg tabular-nums">
+                    <span
+                      dir="ltr"
+                      className="type-badge font-nums text-[var(--color-primary-dark)] bg-[var(--color-gold)] px-[12px] py-[4px] rounded-[8px] tabular-nums [unicode-bidi:isolate]"
+                    >
                       03
                     </span>
                   </div>
 
                   <div>
-                    <p className="font-heading text-xs font-bold text-[#876216] mb-1">
+                    <p className="m-0 type-eyebrow !font-bold text-[var(--color-gold-accessible)] mb-[var(--space-1)]">
                       مستند المسار: {selectedTrack.title}
                     </p>
-                    <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#2E2F7F]">
+                    <h3 className="m-0 type-h3-panel text-[var(--color-primary)]">
                       {selectedTrack.supportingDocumentTitle}
                     </h3>
-                    <p className="font-body mt-2 text-sm text-[#475569] leading-[1.65]">
+                    <p className="m-0 mt-[var(--card-title-desc-gap)] type-body text-[var(--color-text-secondary)]">
                       {selectedTrack.supportingDocumentDetail}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#C9A13B]/35 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                  <div className="mt-[var(--space-4)] pt-[var(--space-3)] border-t border-[var(--color-gold)]/35 grid grid-cols-2 sm:flex sm:flex-wrap gap-[var(--space-2)]">
                     {ELIGIBILITY_TRACKS.map((track) => (
                       <button
                         key={track.id}
                         type="button"
                         onClick={() => setSelectedTrackId(track.id)}
                         className={[
-                          'min-h-[44px] md:min-h-[36px] px-2.5 py-2 rounded-[10px] text-[11.5px] sm:text-xs font-bold leading-snug text-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]',
+                          'min-h-[44px] px-[12px] py-[8px] rounded-[12px] type-badge text-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring)]',
                           selectedTrackId === track.id
-                            ? 'bg-[#2E2F7F] text-white'
-                            : 'bg-white border border-[#DCE8F8] text-[#17213B] hover:border-[#C9A13B]',
+                            ? 'bg-[var(--color-primary)] text-[var(--color-text-inverse)]'
+                            : 'bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] text-[var(--color-text-primary)] hover:border-[var(--color-gold)]',
                         ].join(' ')}
                       >
                         {track.title}
@@ -540,24 +558,24 @@ export function ElectronicTouristVisaPage() {
             </NashkaReveal>
 
             {/* Distinct Separated Travel & Contact Review Data Block */}
-            <NashkaReveal delay={0.08} className="mt-6 sm:mt-8">
-              <div className="rounded-2xl bg-[#F4F8FC] border border-[#D8E6F8] p-5 sm:p-6">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <h3 className="font-heading text-base sm:text-lg font-extrabold text-[#2E2F7F]">
+            <NashkaReveal delay={0.08} className="mt-[var(--section-subsection-gap)]">
+              <div className="rounded-[16px] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] p-[var(--card-padding)]">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-[var(--space-4)]">
+                  <div className="space-y-[var(--space-1)]">
+                    <h3 className="m-0 type-h3 text-[var(--color-primary)]">
                       بيانات التواصل والسفر (ضمن مراجعة الملف)
                     </h3>
-                    <p className="font-body text-xs sm:text-sm text-[#525E73]">
+                    <p className="m-0 type-desc text-[var(--color-text-secondary)]">
                       تُراجع هذه البيانات للتنسيق وإرسال التأشيرة دون معاملتها كمستندات مرفوعة:
                     </p>
                   </div>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:max-w-2xl">
+                  <ul className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 gap-[var(--space-2)] md:gap-[var(--space-3)] lg:max-w-2xl">
                     {EVISA_TRAVEL_CONTACT_FIELDS.map((field) => (
                       <li
                         key={field}
-                        className="flex items-center gap-2 bg-white border border-[#DCE8F8] rounded-xl px-3.5 py-2 text-xs sm:text-[13px] font-bold text-[#17213B]"
+                        className="flex items-center gap-[var(--space-2)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] rounded-[12px] px-[12px] md:px-[16px] py-[8px] type-badge text-[var(--color-text-primary)]"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                        <span className="w-[6px] h-[6px] rounded-full bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                         <span>{field}</span>
                       </li>
                     ))}
@@ -570,9 +588,9 @@ export function ElectronicTouristVisaPage() {
 
         <section
           id="evisa-pricing"
-          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="شفافية كاملة قبل التقديم"
@@ -584,62 +602,69 @@ export function ElectronicTouristVisaPage() {
 
             <NashkaReveal
               delay={0.05}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--grid-gap)] items-stretch"
             >
               {/* Right: Royal Blue Fee Card */}
-              <article className="lg:col-span-5 relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#2E2F7F] via-[#1B1F6B] to-[#0B0E42] text-white border border-[#C9A13B]/80 shadow-[0_14px_30px_-16px_rgba(46,47,127,0.38)] flex flex-col justify-between p-6 sm:p-8">
+              <article className="lg:col-span-5 relative overflow-hidden rounded-[20px] bg-gradient-to-br from-[var(--color-primary)] via-[var(--color-primary-hover)] to-[var(--color-midnight-navy)] text-[var(--color-text-inverse)] border border-[var(--color-gold)]/80 shadow-[var(--shadow-dark-stage)] flex flex-col justify-between p-[var(--space-6)] md:p-[var(--space-8)]">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-[#C9A13B] to-transparent"
+                  className="pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--color-gold)] to-transparent"
                 />
 
-                <header className="relative z-10 flex items-center gap-3 pb-5 border-b border-white/15">
+                <header className="relative z-10 flex items-center gap-[var(--space-3)] pb-[var(--space-5)] border-b border-white/15">
                   <span
-                    className="w-11 h-11 rounded-xl bg-[#C9A13B] text-[#070B3A] flex items-center justify-center shrink-0"
+                    className="w-[44px] h-[44px] rounded-[12px] bg-[var(--color-gold)] text-[var(--color-primary-dark)] flex items-center justify-center shrink-0"
                     aria-hidden="true"
                   >
-                    <Crown className="w-5 h-5" />
+                    <Crown className="w-[20px] h-[20px]" />
                   </span>
                   <div>
-                    <p className="font-heading text-base font-extrabold text-white">
+                    <p className="m-0 type-h4 text-[var(--color-text-inverse)]">
                       سعر خدمة نشكا
                     </p>
-                    <p className="font-body text-xs text-[#DCE9FF]/85">
+                    <p className="m-0 type-caption text-[var(--color-text-inverse-muted)]">
                       للتأشيرة السياحية السعودية الإلكترونية
                     </p>
                   </div>
                 </header>
 
-                <div className="relative z-10 py-8 sm:py-10 flex flex-col items-center text-center my-auto">
+                <div className="relative z-10 py-[var(--space-8)] sm:py-[var(--space-10)] flex flex-col items-center text-center my-auto">
                   <div
-                    dir="ltr"
                     data-testid="evisa-price-value"
-                    className="inline-flex items-baseline justify-center gap-3"
+                    className="inline-flex items-baseline justify-center gap-[var(--space-3)]"
                   >
-                    <span className="font-heading text-[clamp(3.25rem,6vw,4.8rem)] font-extrabold text-white tracking-tight leading-none tabular-nums">
+                    <span
+                      dir="ltr"
+                      className="font-display-nums text-[length:var(--text-price-hero)] font-bold text-[var(--color-text-inverse)] leading-[var(--line-height-numeral)] tabular-nums [unicode-bidi:isolate]"
+                    >
                       {formatEgpAmount(EVISA_SERVICE_PRICE_EGP)}
                     </span>
-                    <span className="inline-flex flex-col items-start leading-tight">
-                      <span className="font-heading text-xl sm:text-2xl font-extrabold text-[#F2C96B]">
+                    <span className="inline-flex flex-col items-start leading-[var(--line-height-numeral)]">
+                      <span className="type-h3-panel text-[var(--color-gold-star)]">
                         ج.م
                       </span>
-                      <span className="font-en text-xs font-bold text-[#DCE9FF]/75">EGP</span>
+                      <span
+                        dir="ltr"
+                        className="font-english type-badge text-[var(--color-text-inverse-muted)] [unicode-bidi:isolate]"
+                      >
+                        EGP
+                      </span>
                     </span>
                   </div>
 
-                  <p className="mt-4 font-heading text-sm sm:text-base font-bold text-[#F2C96B]">
+                  <p className="m-0 mt-[var(--space-4)] type-label text-[var(--color-gold-star)]">
                     شامل الرسوم الحكومية والتأمين الطبي
                   </p>
-                  <p className="mt-2 font-body text-xs sm:text-[13px] text-[#DCE9FF]/90 max-w-xs leading-relaxed">
+                  <p className="m-0 mt-[var(--space-2)] type-caption text-[var(--color-text-inverse-muted)] max-w-xs">
                     يتم تأكيد شمول الرسوم الحكومية والتأمين الطبي وإجمالي التكلفة بوضوح قبل بدء الطلب
                   </p>
                 </div>
 
-                <div className="relative z-10 pt-5 border-t border-white/15">
+                <div className="relative z-10 pt-[var(--space-5)] border-t border-white/15">
                   <button
                     type="button"
                     onClick={handleOpenEligibilityModal}
-                    className="w-full min-h-[48px] px-6 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-sm sm:text-[15px] font-extrabold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] px-[24px] py-[12px] rounded-[12px] bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] active:bg-[var(--comp-btn-gold-bg-active)] text-[var(--comp-btn-gold-text)] type-btn flex items-center justify-center gap-[8px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring-dark)]"
                   >
                     <span>ابدأ مراجعة أهليتك</span>
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -648,31 +673,34 @@ export function ElectronicTouristVisaPage() {
               </article>
 
               {/* Left: 6 Service Inclusions */}
-              <div className="lg:col-span-7 flex flex-col justify-between gap-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 flex-1">
+              <div className="lg:col-span-7 flex flex-col justify-between gap-[var(--space-4)]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--grid-gap-compact)] flex-1">
                   {EVISA_INCLUSIONS.map((item, idx) => (
                     <article
                       key={item}
-                      className="rounded-[20px] bg-white border border-[#D8E6F8] hover:border-[#C9A13B] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_14px_-10px_rgba(46,47,127,0.08)] transition-colors"
+                      className="rounded-[20px] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] hover:border-[var(--color-gold)] p-[var(--card-padding)] flex flex-col justify-between shadow-[var(--shadow-card)] transition-colors"
                     >
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="w-8 h-8 rounded-lg bg-[#F4F8FC] border border-[#DCE8F8] text-[#2E2F7F] flex items-center justify-center">
+                      <div className="flex items-center justify-between gap-[var(--space-2)] mb-[var(--space-3)]">
+                        <span className="w-[36px] h-[36px] rounded-[8px] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] text-[var(--color-primary)] flex items-center justify-center">
                           <ShieldCheck className="w-4 h-4" />
                         </span>
-                        <span className="font-heading text-xs font-extrabold text-[#876216] tabular-nums">
+                        <span
+                          dir="ltr"
+                          className="type-badge font-nums text-[var(--color-gold-accessible)] tabular-nums [unicode-bidi:isolate]"
+                        >
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                       </div>
-                      <h3 className="font-heading text-sm sm:text-[15.5px] font-bold text-[#17213B] leading-[1.5]">
+                      <h3 className="m-0 type-h4 text-[var(--color-text-primary)]">
                         {item}
                       </h3>
                     </article>
                   ))}
                 </div>
 
-                <div className="rounded-2xl bg-[#F4F8FC] border border-[#DCE8F8] px-4 py-3 flex items-start gap-3">
-                  <Info className="w-4 h-4 text-[#876216] shrink-0 mt-1" aria-hidden="true" />
-                  <p className="font-body text-xs sm:text-[13.5px] text-[#475569] leading-[1.6]">
+                <div className="rounded-[16px] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] px-[16px] py-[12px] flex items-start gap-[12px]">
+                  <Info className="w-4 h-4 text-[var(--color-gold-accessible)] shrink-0 mt-[4px]" aria-hidden="true" />
+                  <p className="m-0 type-desc text-[var(--color-text-secondary)]">
                     سعر خدمة نشكا ({formatEgpAmount(EVISA_SERVICE_PRICE_EGP)} ج.م) يشمل الرسوم الحكومية
                     ووثيقة التأمين الطبي المعتمدة قبل بدء رفع الطلب، دون أي مصاريف مخفية
                   </p>
@@ -684,9 +712,9 @@ export function ElectronicTouristVisaPage() {
 
         <section
           id="evisa-steps"
-          className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-canvas)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="مسار تقديم منظم من البداية حتى الإصدار"
@@ -701,15 +729,15 @@ export function ElectronicTouristVisaPage() {
                 {/* Thin Gold Connecting Line on Desktop */}
                 <div
                   aria-hidden="true"
-                  className="hidden xl:block absolute top-[26px] inset-x-10 h-[1.5px] bg-gradient-to-l from-[#C9A13B]/35 via-[#C9A13B] to-[#C9A13B]/35 z-0"
+                  className="hidden xl:block absolute top-[26px] inset-x-10 h-[2px] bg-gradient-to-l from-[var(--color-gold)]/35 via-[var(--color-gold)] to-[var(--color-gold)]/35 z-0"
                 />
                 {/* Vertical Gold Connecting Path on Mobile */}
                 <div
                   aria-hidden="true"
-                  className="sm:hidden absolute top-6 bottom-6 right-[31px] w-[1.5px] bg-gradient-to-b from-[#C9A13B] via-[#C9A13B]/70 to-[#C9A13B]/35 z-0"
+                  className="sm:hidden absolute top-6 bottom-6 right-[31px] w-[2px] bg-gradient-to-b from-[var(--color-gold)] via-[var(--color-gold)]/70 to-[var(--color-gold)]/35 z-0"
                 />
 
-                <ol className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+                <ol className="m-0 p-0 list-none relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-[var(--space-3)]">
                   {EVISA_SEVEN_STEPS.map((step) => {
                     const isActive = activeStepNumber === step.stepNumber;
                     return (
@@ -719,29 +747,30 @@ export function ElectronicTouristVisaPage() {
                           aria-expanded={isActive}
                           onClick={() => setActiveStepNumber(step.stepNumber)}
                           className={[
-                            'w-full rounded-2xl border p-4 text-right flex flex-col justify-between transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E2F7F]',
+                            'w-full rounded-[16px] border p-[var(--space-4)] text-right flex flex-col justify-between transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring)]',
                             isActive
-                              ? 'bg-[#2E2F7F] text-white border-[#C9A13B] shadow-[0_12px_24px_-12px_rgba(46,47,127,0.4)]'
+                              ? 'bg-[var(--color-primary)] text-[var(--color-text-inverse)] border-[var(--color-gold)] shadow-[var(--shadow-btn-primary)]'
                               : step.highlighted
-                                ? 'bg-[#FCF9F0] text-[#17213B] border-[#C9A13B] hover:bg-white'
-                                : 'bg-white text-[#17213B] border-[#D8E6F8] hover:border-[#C9A13B]',
+                                ? 'bg-[var(--color-gold-soft)] text-[var(--color-text-primary)] border-[var(--color-gold)] hover:bg-[var(--color-surface-canvas)]'
+                                : 'bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)] border-[var(--color-border-hairline)] hover:border-[var(--color-gold)]',
                           ].join(' ')}
                         >
-                          <div className="flex items-center justify-between gap-2 w-full mb-3">
+                          <div className="flex items-center justify-between gap-[var(--space-2)] w-full mb-[var(--space-3)]">
                             <span
+                              dir="ltr"
                               className={[
-                                'w-8 h-8 rounded-lg font-heading text-xs font-extrabold tabular-nums flex items-center justify-center shrink-0',
+                                'w-[32px] h-[32px] rounded-[8px] type-badge font-nums tabular-nums [unicode-bidi:isolate] flex items-center justify-center shrink-0',
                                 isActive
-                                  ? 'bg-[#C9A13B] text-[#070B3A]'
+                                  ? 'bg-[var(--color-gold)] text-[var(--color-primary-dark)]'
                                   : step.highlighted
-                                    ? 'bg-[#2E2F7F] text-[#F2C96B]'
-                                    : 'bg-[#F4F8FC] border border-[#DCE8F8] text-[#2E2F7F]',
+                                    ? 'bg-[var(--color-primary)] text-[var(--color-gold-star)]'
+                                    : 'bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] text-[var(--color-primary)]',
                               ].join(' ')}
                             >
                               {step.stepNumber}
                             </span>
                             {step.highlighted && !isActive && (
-                              <span className="font-heading text-[11px] font-bold text-[#876216]">
+                              <span className="type-badge text-[var(--color-gold-accessible)]">
                                 نقطة البداية
                               </span>
                             )}
@@ -749,16 +778,16 @@ export function ElectronicTouristVisaPage() {
                           <div>
                             <h3
                               className={[
-                                'font-heading text-sm sm:text-[15px] font-extrabold leading-snug',
-                                isActive ? 'text-white' : 'text-[#2E2F7F]',
+                                'm-0 type-h4',
+                                isActive ? 'text-[var(--color-text-inverse)]' : 'text-[var(--color-primary)]',
                               ].join(' ')}
                             >
                               {step.title}
                             </h3>
                             <p
                               className={[
-                                'font-body mt-1 text-xs leading-relaxed',
-                                isActive ? 'text-[#DCE9FF]' : 'text-[#525E73]',
+                                'm-0 mt-[var(--space-1)] type-caption',
+                                isActive ? 'text-[var(--color-text-inverse-muted)]' : 'text-[var(--color-text-secondary)]',
                               ].join(' ')}
                             >
                               {step.shortDesc}
@@ -774,16 +803,16 @@ export function ElectronicTouristVisaPage() {
               {/* Active Stage Explanation Box */}
               <div
                 data-testid="evisa-active-step-panel"
-                className="mt-5 rounded-2xl bg-white border border-[#C9A13B]/65 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_8px_22px_-14px_rgba(46,47,127,0.12)]"
+                className="mt-[var(--section-subsection-gap)] rounded-[16px] bg-[var(--color-surface-canvas)] border border-[var(--color-gold)]/65 p-[var(--card-padding)] flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--space-4)] shadow-[var(--shadow-card-hover)]"
               >
-                <div className="space-y-1">
-                  <p className="font-heading text-xs font-bold text-[#876216]">
+                <div className="space-y-[var(--space-1)]">
+                  <p className="m-0 type-eyebrow !font-bold text-[var(--color-gold-accessible)]">
                     تفاصيل المرحلة {activeStep.stepNumber}
                   </p>
-                  <h3 className="font-heading text-base sm:text-lg font-extrabold text-[#2E2F7F]">
+                  <h3 className="m-0 type-h3 text-[var(--color-primary)]">
                     {activeStep.title}
                   </h3>
-                  <p className="font-body text-sm text-[#475569] leading-[1.7]">
+                  <p className="m-0 type-body type-prose text-[var(--color-text-secondary)]">
                     {activeStep.details}
                   </p>
                 </div>
@@ -791,7 +820,7 @@ export function ElectronicTouristVisaPage() {
                   <button
                     type="button"
                     onClick={handleOpenEligibilityModal}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer transition-colors"
+                    className="inline-flex items-center justify-center gap-[8px] min-h-[48px] px-[24px] py-[12px] rounded-[12px] bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] active:bg-[var(--comp-btn-gold-bg-active)] text-[var(--comp-btn-gold-text)] type-btn shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring)]"
                   >
                     <span>افحص أهليتك الآن</span>
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -804,9 +833,9 @@ export function ElectronicTouristVisaPage() {
 
         <section
           id="evisa-biometrics"
-          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="ضوابط السفر والدخول"
@@ -816,31 +845,31 @@ export function ElectronicTouristVisaPage() {
               />
             </NashkaReveal>
 
-            <NashkaReveal delay={0.05} className="space-y-6">
+            <NashkaReveal delay={0.05} className="space-y-[var(--section-subsection-gap)]">
               {/* Two-Part Comparison Card */}
-              <div className="rounded-[24px] border border-[#D8E6F8] bg-[#FAFDFE] overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-[#D8E6F8] shadow-[0_8px_24px_-14px_rgba(46,47,127,0.1)]">
+              <div className="rounded-[20px] border border-[var(--color-border-hairline)] bg-[var(--color-surface-subtle)] overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-[var(--color-border-hairline)] shadow-[var(--shadow-ledger)]">
                 {/* Part 1: قبل السفر */}
-                <div className="p-5 sm:p-7 space-y-3">
-                  <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-xl bg-[#2E2F7F] text-[#F2C96B] flex items-center justify-center shrink-0">
-                      <Globe className="w-5 h-5" />
+                <div className="p-[var(--card-padding)] lg:p-[var(--space-8)] space-y-[var(--space-3)]">
+                  <div className="flex items-center gap-[var(--space-3)]">
+                    <span className="w-[40px] h-[40px] rounded-[12px] bg-[var(--color-primary)] text-[var(--color-gold-star)] flex items-center justify-center shrink-0">
+                      <Globe className="w-[20px] h-[20px]" />
                     </span>
                     <div>
-                      <h3 className="font-heading text-lg font-extrabold text-[#2E2F7F]">
+                      <h3 className="m-0 type-h3 text-[var(--color-primary)]">
                         {EVISA_BIOMETRIC_COMPARISON.beforeTravel.title}
                       </h3>
-                      <p className="font-body text-xs font-bold text-[#876216]">
+                      <p className="m-0 type-badge text-[var(--color-gold-accessible)]">
                         {EVISA_BIOMETRIC_COMPARISON.beforeTravel.subtitle}
                       </p>
                     </div>
                   </div>
-                  <ul className="space-y-2 pt-1">
+                  <ul className="m-0 p-0 list-none space-y-[var(--list-item-gap)] pt-[var(--space-1)]">
                     {EVISA_BIOMETRIC_COMPARISON.beforeTravel.points.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2 font-body text-sm text-[#17213B] leading-[1.65]"
+                        className="flex items-start gap-[var(--space-2)] type-body text-[var(--color-text-primary)]"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0 mt-2.5" aria-hidden="true" />
+                        <span className="w-[6px] h-[6px] rounded-full bg-[var(--color-gold)] shrink-0 mt-[10px]" aria-hidden="true" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -848,27 +877,27 @@ export function ElectronicTouristVisaPage() {
                 </div>
 
                 {/* Part 2: عند الوصول */}
-                <div className="p-5 sm:p-7 space-y-3 bg-white">
-                  <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-xl bg-[#FCF9F0] border border-[#C9A13B] text-[#876216] flex items-center justify-center shrink-0">
-                      <PlaneLanding className="w-5 h-5" />
+                <div className="p-[var(--card-padding)] lg:p-[var(--space-8)] space-y-[var(--space-3)] bg-[var(--color-surface-canvas)]">
+                  <div className="flex items-center gap-[var(--space-3)]">
+                    <span className="w-[40px] h-[40px] rounded-[12px] bg-[var(--color-gold-soft)] border border-[var(--color-gold)] text-[var(--color-gold-accessible)] flex items-center justify-center shrink-0">
+                      <PlaneLanding className="w-[20px] h-[20px]" />
                     </span>
                     <div>
-                      <h3 className="font-heading text-lg font-extrabold text-[#2E2F7F]">
+                      <h3 className="m-0 type-h3 text-[var(--color-primary)]">
                         {EVISA_BIOMETRIC_COMPARISON.onArrival.title}
                       </h3>
-                      <p className="font-body text-xs font-bold text-[#876216]">
+                      <p className="m-0 type-badge text-[var(--color-gold-accessible)]">
                         {EVISA_BIOMETRIC_COMPARISON.onArrival.subtitle}
                       </p>
                     </div>
                   </div>
-                  <ul className="space-y-2 pt-1">
+                  <ul className="m-0 p-0 list-none space-y-[var(--list-item-gap)] pt-[var(--space-1)]">
                     {EVISA_BIOMETRIC_COMPARISON.onArrival.points.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2 font-body text-sm text-[#17213B] leading-[1.65]"
+                        className="flex items-start gap-[var(--space-2)] type-body text-[var(--color-text-primary)]"
                       >
-                        <Fingerprint className="w-4 h-4 text-[#C9A13B] shrink-0 mt-1" aria-hidden="true" />
+                        <Fingerprint className="w-4 h-4 text-[var(--color-gold-accessible)] shrink-0 mt-[4px]" aria-hidden="true" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -877,33 +906,33 @@ export function ElectronicTouristVisaPage() {
               </div>
 
               {/* Expandable Additional Conditions */}
-              <div className="space-y-2.5">
+              <div className="space-y-[var(--grid-gap-faq)]">
                 {EVISA_BIOMETRIC_COMPARISON.expandableConditions.map((cond) => {
                   const isOpen = openConditionId === cond.id;
                   return (
                     <div
                       key={cond.id}
-                      className="rounded-2xl border border-[#DCE8F8] bg-white overflow-hidden"
+                      className="rounded-[16px] border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] overflow-hidden"
                     >
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenConditionId(isOpen ? null : cond.id)}
-                        className="w-full min-h-[54px] px-4 sm:px-6 py-3 text-right flex items-center justify-between gap-3 hover:bg-[#F4F8FC] transition-colors cursor-pointer"
+                        className="w-full min-h-[48px] px-[var(--card-padding)] py-[12px] text-right flex items-center justify-between gap-[var(--space-3)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
                       >
-                        <span className="font-heading text-sm sm:text-base font-bold text-[#2E2F7F]">
+                        <span className="type-h4 text-[var(--color-primary)]">
                           {cond.title}
                         </span>
                         <ChevronDown
                           className={[
-                            'w-4 h-4 text-[#876216] shrink-0 transition-transform duration-200',
+                            'w-4 h-4 text-[var(--color-gold-accessible)] shrink-0 transition-transform duration-200',
                             isOpen ? 'rotate-180' : '',
                           ].join(' ')}
                         />
                       </button>
                       {isOpen && (
-                        <div className="px-4 sm:px-6 pb-4 pt-2 border-t border-[#E8EDF4] bg-[#F4F8FC]/65">
-                          <p className="font-body text-sm text-[#475569] leading-[1.7]">
+                        <div className="px-[var(--card-padding)] pb-[var(--card-padding)] pt-[var(--space-3)] border-t border-[var(--color-border-hairline)] bg-[var(--color-surface-subtle)]">
+                          <p className="m-0 type-prose type-body text-[var(--color-text-secondary)]">
                             {cond.body}
                           </p>
                         </div>
@@ -918,9 +947,9 @@ export function ElectronicTouristVisaPage() {
 
         <section
           id="evisa-faq"
-          className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-canvas)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="إجابات واضحة ومباشرة"
@@ -939,28 +968,28 @@ export function ElectronicTouristVisaPage() {
         {/* ====================================================================
             SECTION 8 — الدعوة الختامية والتذييل
            ==================================================================== */}
-        <section className="pt-[var(--section-py)] pb-12 sm:pb-16 lg:pb-20 bg-white">
-          <div className="nashka-shell-container">
+        <section className="nashka-section--before-footer bg-[var(--color-surface-canvas)]">
+          <div className="nashka-container">
             <NashkaReveal>
-              <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-[#F4F8FC] text-[#17213B] px-4 py-6 sm:px-8 sm:py-10 lg:px-12 border border-[#C9A13B]/65 shadow-[0_10px_28px_-16px_rgba(46,47,127,0.12)]">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div className="relative overflow-hidden rounded-[20px] bg-[var(--color-surface-subtle)] text-[var(--color-text-primary)] p-[var(--space-6)] md:p-[var(--space-8)] lg:p-[var(--space-12)] border border-[var(--color-gold)]/65 shadow-[var(--shadow-ledger)]">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-[var(--grid-gap)] items-center">
                   <div className="md:col-span-7 text-right">
-                    <p className="font-heading text-xs font-bold text-[#876216] mb-1.5">
+                    <p className="m-0 type-eyebrow !font-bold text-[var(--color-gold-accessible)] mb-[var(--space-2)]">
                       مراجعة فورية للأهلية مع فريق نشكا
                     </p>
-                    <h2 className="font-heading text-[length:var(--text-h2)] font-extrabold text-[#2E2F7F] leading-snug">
+                    <h2 className="m-0 type-section-h2 text-[var(--color-primary)]">
                       جاهز للتحقق من أهليتك للتأشيرة الإلكترونية؟
                     </h2>
-                    <p className="font-body mt-2 text-sm sm:text-base text-[#475569] leading-relaxed">
+                    <p className="m-0 mt-[var(--space-2)] type-body-lg text-[var(--color-text-secondary)]">
                       أجب عن أسئلة الأهلية المبدئية أو تواصل مباشرة عبر واتساب لتحديد مسارك الصحيح
                     </p>
                   </div>
 
-                  <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center md:items-stretch lg:items-center justify-end gap-3">
+                  <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center md:items-stretch lg:items-center justify-end gap-[var(--space-3)]">
                     <button
                       type="button"
                       onClick={handleOpenEligibilityModal}
-                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-[#C9A13B] hover:bg-[#B8902E] text-[#1B1C54] font-cairo text-sm sm:text-[15px] font-extrabold transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center justify-center gap-[8px] min-h-[48px] px-[24px] py-[12px] rounded-[12px] bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] active:bg-[var(--comp-btn-gold-bg-active)] text-[var(--comp-btn-gold-text)] type-btn transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring)]"
                     >
                       <span>ابدأ مراجعة أهليتك</span>
                       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -973,21 +1002,21 @@ export function ElectronicTouristVisaPage() {
                       variant="outline"
                       size="lg"
                       leadingIcon={MessageCircle}
-                      leadingIconClassName="text-[#C9A13B]"
+                      leadingIconClassName="text-[var(--color-gold-accessible)]"
                     >
                       <span>تواصل عبر واتساب</span>
                     </Button>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#DFE5EC] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#4B5565]">
+                <div className="mt-[var(--space-5)] pt-[var(--space-4)] border-t border-[var(--color-border-hairline)] flex flex-wrap items-center gap-x-[var(--space-5)] gap-y-[var(--space-2)] type-desc text-[var(--color-text-secondary)]">
                   <a
                     href={CONTACT_CONFIG.getPhoneHref()}
-                    className="inline-flex items-center gap-2 min-h-[44px] py-1.5 hover:text-[#2E2F7F]"
+                    className="inline-flex items-center gap-[var(--space-2)] min-h-[44px] py-[8px] hover:text-[var(--color-primary)]"
                   >
                     <NashkaIcon icon={Phone} size="sm" tone="gold" />
                     <span>هاتف الشركة:</span>
-                    <span dir="ltr" className="font-en font-bold text-[#161616] tabular-nums">
+                    <span dir="ltr" className="font-nums font-bold text-[var(--color-text-primary)] tabular-nums [unicode-bidi:isolate]">
                       {CONTACT_CONFIG.companyPhoneDisplay}
                     </span>
                   </a>
@@ -995,11 +1024,11 @@ export function ElectronicTouristVisaPage() {
                     href={CONTACT_CONFIG.getWhatsappHref()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-[44px] py-1.5 hover:text-[#2E2F7F]"
+                    className="inline-flex items-center gap-[var(--space-2)] min-h-[44px] py-[8px] hover:text-[var(--color-primary)]"
                   >
                     <NashkaIcon icon={MessageCircle} size="sm" tone="gold" />
                     <span>واتساب الاستفسارات:</span>
-                    <span dir="ltr" className="font-en font-bold text-[#161616] tabular-nums">
+                    <span dir="ltr" className="font-nums font-bold text-[var(--color-text-primary)] tabular-nums [unicode-bidi:isolate]">
                       {CONTACT_CONFIG.whatsappDisplay}
                     </span>
                   </a>

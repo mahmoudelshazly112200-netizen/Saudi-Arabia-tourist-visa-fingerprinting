@@ -1,98 +1,121 @@
 import React, { useState } from 'react';
-import { VISA_BENEFIT_CARDS } from '../../constants/content';
+import { ArrowLeft } from 'lucide-react';
+import { VISA_BENEFIT_CARDS, VISA_BENEFITS_HEADER } from '../../constants/content';
 import { NashkaReveal } from '../../components/ui/NashkaReveal';
+import { NashkaSection } from '../../components/layout/NashkaSection';
+import { SectionHeading } from '../../components/ui/SectionHeading';
 import { BENEFIT_ICON_MAP } from './BenefitIcons';
 
 export function VisaBenefitsSection() {
-  const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
+  const [selectedCardId, setSelectedCardId] = useState<string>(VISA_BENEFIT_CARDS[0].id);
+
+  const activeCard =
+    VISA_BENEFIT_CARDS.find((card) => card.id === selectedCardId) ?? VISA_BENEFIT_CARDS[0];
+  const ActiveIcon = BENEFIT_ICON_MAP[activeCard.iconKey];
 
   return (
-    <section
+    <NashkaSection
       id="benefits"
-      dir="rtl"
-      aria-labelledby="benefits-section-heading"
-      className="relative w-full scroll-mt-20 overflow-hidden py-[36px] md:py-[64px] lg:py-[80px] bg-[#FFFFFF] border-b border-[#DFE5EC]"
+      ariaLabelledBy="benefits-section-heading"
+      variant="primary"
+      surface="canvas"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-[16px] md:px-[24px] lg:px-[32px]">
-        {/* Clean Centered Editorial Header */}
-        <NashkaReveal className="text-center max-w-2xl mx-auto mb-[20px] md:mb-[32px] lg:mb-[48px]">
-          <h2
-            id="benefits-section-heading"
-            className="m-0 font-cairo font-extrabold text-[#2E2F7F] leading-[1.22] tracking-tight text-[24px] sm:text-[28px] md:text-[34px] lg:text-[40px]"
-          >
-            مزايا التأشيرة
-          </h2>
+      <SectionHeading
+        id="benefits-section-heading"
+        title={VISA_BENEFITS_HEADER.title}
+      />
 
-          <p className="m-0 font-cairo mt-[8px] md:mt-[12px] text-[14.5px] md:text-[17px] lg:text-[18px] font-medium text-[#374151] leading-[1.6]">
-            اكتشف مزايا تأشيرتك لرحلة مميزة للمملكة
-          </p>
-        </NashkaReveal>
+      {/* Asymmetric Interactive Showcase: Clean Selector List + Focused Benefit Stage */}
+      <NashkaReveal
+        delay={0.04}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--grid-gap)] items-stretch"
+      >
+        {/* Right Column (7 cols): Interactive Benefit Selector List */}
+        <div
+          dir="rtl"
+          data-testid="visa-benefits-grid"
+          className="lg:col-span-7 rounded-[20px] border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] divide-y divide-[var(--color-border-hairline)] overflow-hidden shadow-[var(--shadow-card)]"
+        >
+          {VISA_BENEFIT_CARDS.map((card) => {
+            const IconComponent = BENEFIT_ICON_MAP[card.iconKey];
+            const isSelected = activeCard.id === card.id;
 
-        {/* Architectural 3x2 Interactive Benefit Cards */}
-        <NashkaReveal delay={0.04}>
-          <div
-            dir="rtl"
-            data-testid="visa-benefits-grid"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-[10px] sm:gap-[12px] md:gap-[16px] lg:gap-[24px]"
-          >
-            {VISA_BENEFIT_CARDS.map((card) => {
-              const IconComponent = BENEFIT_ICON_MAP[card.iconKey];
-              const isSelected = selectedCardId === card.id;
-
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() =>
-                    setSelectedCardId((prev) => (prev === card.id ? null : card.id))
-                  }
-                  className={[
-                    'group relative w-full h-full overflow-hidden rounded-[16px] p-[14px] sm:p-[20px] md:p-[24px] lg:p-[32px] flex flex-row sm:flex-col items-start gap-[12px] sm:gap-[16px] text-right touch-manipulation select-none cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A13B] motion-reduce:transition-none motion-reduce:transform-none',
-                    isSelected
-                      ? 'bg-[#2E2F7F] text-[#FFFFFF] border border-[#2E2F7F] shadow-[0_12px_28px_-14px_rgba(46,47,127,0.34)]'
-                      : 'bg-[#F7F8FB] hover:bg-[#FFFFFF] text-[#161616] border border-[#DFE5EC] hover:border-[#C9A13B]/75 shadow-[0_2px_10px_-6px_rgba(46,47,127,0.05)] hover:shadow-[0_10px_24px_-14px_rgba(46,47,127,0.14)]',
-                  ].join(' ')}
-                >
-                  {/* Crisp Architectural SVG Icon Stage */}
+            return (
+              <button
+                key={card.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedCardId(card.id)}
+                className={[
+                  'group w-full min-h-[56px] px-[16px] sm:px-[20px] md:px-[24px] py-[12px] sm:py-[14px] flex items-center justify-between gap-[12px] sm:gap-[16px] text-right touch-manipulation select-none cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-focus-ring-dark)]',
+                  isSelected
+                    ? 'bg-[var(--color-primary)] text-[var(--color-text-inverse)]'
+                    : 'bg-[var(--color-surface-canvas)] hover:bg-[var(--color-surface-subtle)] text-[var(--color-text-primary)]',
+                ].join(' ')}
+              >
+                <div className="flex items-center gap-[12px] sm:gap-[16px] min-w-0 flex-1">
                   <span
                     aria-hidden="true"
                     className={[
-                      'inline-flex items-center justify-center w-[50px] h-[50px] sm:w-[64px] sm:h-[64px] lg:w-[72px] lg:h-[72px] rounded-[12px] transition-colors duration-200 shrink-0',
+                      'inline-flex items-center justify-center w-[40px] h-[40px] sm:w-[44px] sm:h-[44px] rounded-[10px] border transition-colors shrink-0',
                       isSelected
-                        ? 'bg-[#FFFFFF] border border-[#C9A13B]/70'
-                        : 'bg-[#FFFFFF] border border-[#DFE5EC] group-hover:border-[#E8D6A4]',
+                        ? 'bg-[var(--color-white)] border-[var(--color-gold)]'
+                        : 'bg-[var(--color-surface-subtle)] border-[var(--color-border-hairline)] group-hover:border-[var(--color-gold-border)]',
                     ].join(' ')}
                   >
-                    <IconComponent className="w-[36px] h-[36px] sm:w-[46px] sm:h-[46px] lg:w-[52px] lg:h-[52px]" />
+                    <IconComponent className="w-[26px] h-[26px] sm:w-[30px] sm:h-[30px]" />
                   </span>
 
-                  {/* Concise Title & Description */}
-                  <div className="min-w-0 flex-1 w-full">
-                    <h3
-                      className={[
-                        'm-0 font-cairo text-[16px] md:text-[18px] lg:text-[20px] font-bold leading-[1.35] transition-colors duration-200',
-                        isSelected ? 'text-[#FFFFFF]' : 'text-[#2E2F7F]',
-                      ].join(' ')}
-                    >
-                      {card.title}
-                    </h3>
+                  <h3
+                    className={[
+                      'm-0 type-h3 min-w-0 flex-1 transition-colors',
+                      isSelected ? 'text-[var(--color-text-inverse)]' : 'text-[var(--color-primary)]',
+                    ].join(' ')}
+                  >
+                    {card.title}
+                  </h3>
+                </div>
 
-                    <p
-                      className={[
-                        'm-0 font-cairo mt-[6px] sm:mt-[8px] text-[13.5px] md:text-[15px] lg:text-[15.5px] leading-[1.6] transition-colors duration-200',
-                        isSelected ? 'text-[#FFFFFF]/90' : 'text-[#374151]',
-                      ].join(' ')}
-                    >
-                      {card.description}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
+                <span
+                  aria-hidden="true"
+                  className={[
+                    'w-[28px] h-[28px] rounded-full flex items-center justify-center shrink-0 transition-colors',
+                    isSelected
+                      ? 'bg-[var(--color-gold)] text-[var(--color-primary-dark)]'
+                      : 'bg-[var(--color-surface-subtle)] text-[var(--color-text-secondary)] group-hover:text-[var(--color-primary)]',
+                  ].join(' ')}
+                >
+                  <ArrowLeft className="w-[15px] h-[15px]" strokeWidth={2.2} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Left Column (5 cols): Focused Benefit Spotlight Stage */}
+        <aside
+          aria-live="polite"
+          className="lg:col-span-5 rounded-[20px] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] lg:p-[32px] flex flex-col justify-center gap-[24px] text-right shadow-[var(--shadow-card)]"
+        >
+          <div className="flex flex-col items-start gap-[16px]">
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center w-[68px] h-[68px] sm:w-[80px] sm:h-[80px] rounded-[16px] bg-[var(--color-surface-canvas)] border border-[var(--color-gold-border)] shadow-[var(--shadow-gold-emblem)] shrink-0"
+            >
+              <ActiveIcon className="w-[46px] h-[46px] sm:w-[54px] sm:h-[54px]" />
+            </span>
+
+            <div className="min-w-0 space-y-[8px]">
+              <h3 className="m-0 type-h3-spotlight text-[var(--color-primary)]">
+                {activeCard.title}
+              </h3>
+              <p className="m-0 type-body-lg text-[var(--color-text-secondary)]">
+                {activeCard.description}
+              </p>
+            </div>
           </div>
-        </NashkaReveal>
-      </div>
-    </section>
+        </aside>
+      </NashkaReveal>
+    </NashkaSection>
   );
 }

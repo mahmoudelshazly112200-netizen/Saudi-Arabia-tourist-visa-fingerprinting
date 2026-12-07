@@ -1,7 +1,6 @@
 import React from 'react';
 import { CustomerLayout } from '../../components/layout/CustomerLayout';
 import { HeroSection } from '../../sections/Hero/HeroSection';
-import { WhyNashkaSection } from '../../sections/Features/WhyNashkaSection';
 import { VisaBenefitsSection } from '../../sections/Benefits/VisaBenefitsSection';
 import { VisaDetailsSection } from '../../sections/VisaDetails/VisaDetailsSection';
 import { PricingSection } from '../../sections/Pricing/PricingSection';
@@ -17,45 +16,42 @@ export function HomePage() {
   usePageMeta({
     title: 'Nashka Saudi Tourist Visa Platform — نشكا للسياحة | التأشيرة السياحية السعودية',
     description:
-      'تقديم إلكتروني متكامل على التأشيرة السياحية السعودية عبر شركة نشكا للسياحة بسعر 7,900 جنيه للفرد شامل مراجعة المستندات وحجز موعد البصمة والمتابعة حتى الإصدار',
+      'تقديم إلكتروني متكامل على التأشيرة السياحية السعودية عبر شركة نشكا للسياحة بسعر 9,500 جنيه للفرد شامل مراجعة المستندات وحجز موعد البصمة والمتابعة حتى الإصدار',
     robots: 'index, follow',
     canonicalPath: '/',
   });
 
   return (
     <CustomerLayout>
-      <div>
-        {/* SECTION 01: Hero & Trust Rail */}
+      <div className="flex flex-col">
+        {/* SECTION 01 + 02: Hero Stage (Primary) & Anchored Trust Rail (Compact) — Canvas */}
         <HeroSection />
 
-        {/* SECTION 02: Why Nashka */}
-        <WhyNashkaSection />
-
-        {/* SECTION 03: Visa Benefits */}
-        <VisaBenefitsSection />
-
-        {/* SECTION 04: Visa Details & Biometric Callout */}
+        {/* SECTION 03: Visa Details (Related to Hero) — Subtle */}
         <VisaDetailsSection />
 
-        {/* SECTION 05: Pricing & Fees */}
-        <PricingSection />
+        {/* SECTION 04: Visa Benefits (Primary) — Canvas */}
+        <VisaBenefitsSection />
 
-        {/* SECTION 06: Saudi Tourist Destinations */}
-        <JourneySection />
-
-        {/* SECTION 07: Required Documents */}
+        {/* SECTION 05: Required Documents & Readiness Checklist (Primary) — Subtle */}
         <RequiredDocumentsSection />
 
-        {/* SECTION 08: Application Steps */}
+        {/* SECTION 06: Application Steps (Primary) — Canvas */}
         <ApplicationStepsSection />
 
-        {/* SECTION 09: Customer Reviews */}
+        {/* SECTION 07: Pricing & Inclusions Ledger (Primary) — Subtle */}
+        <PricingSection />
+
+        {/* SECTION 08: Discover Saudi Arabia Destinations (Primary) — Canvas */}
+        <JourneySection />
+
+        {/* SECTION 09: Customer Testimonials (Primary) — Dark Navy */}
         <TestimonialsSection />
 
-        {/* SECTION 10: FAQ */}
+        {/* SECTION 10: Frequently Asked Questions (Primary) — Canvas */}
         <FaqSection />
 
-        {/* SECTION 11: Final Conversion CTA */}
+        {/* SECTION 11: Final Conversion CTA (Primary / Before Footer) — Subtle */}
         <FinalCtaSection />
       </div>
     </CustomerLayout>

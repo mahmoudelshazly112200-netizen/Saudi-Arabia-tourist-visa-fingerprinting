@@ -70,7 +70,7 @@ export function InlineDocumentViewer({
       <div className="bg-[#F4F8FC] rounded-2xl border border-dashed border-[#C5E5FF] p-6 min-h-[280px] flex flex-col items-center justify-center text-center gap-2.5">
         <NashkaIcon icon={FileText} size="lg" tone="muted" />
         <p className="text-sm font-bold text-[#0B0B0D]">لوحة المعاينة والاعتماد المباشر</p>
-        <p className="text-xs text-[#5A657D] max-w-xs leading-relaxed">
+        <p className="text-xs text-[#5A657D] max-w-xs leading-[1.65]">
           اختر «معاينة المستند» من القائمة لعرض الملف هنا مع إمكانية الاعتماد أو طلب الاستبدال
           في نفس الشاشة
         </p>
@@ -123,18 +123,18 @@ export function InlineDocumentViewer({
       <div className="px-4 py-3.5 bg-[#F4F8FC] border-b border-[#E8EDF4] flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm sm:text-base font-extrabold text-[#0B0B0D]">
+            <h3 className="text-sm sm:text-base font-bold text-[#0B0B0D]">
               {documentItem.labelAr}
             </h3>
             <DocumentStatusBadge status={documentItem.verificationStatus} />
           </div>
           <p className="text-xs font-bold text-[#161A8D]">
             {application.fullName}{' '}
-            <span className="font-en tabular-nums text-[#8B6918] mx-1" dir="ltr">
+            <span className="font-nums tabular-nums text-[#8B6918] mx-1" dir="ltr">
               ({application.referenceId})
             </span>
           </p>
-          <p className="text-[11px] text-[#5A657D] font-en truncate text-right" dir="ltr">
+          <p className="text-[12px] text-[#5A657D] font-nums truncate text-right" dir="ltr">
             {documentItem.fileName} ({formatFileSize(documentItem.fileSizeBytes)})
           </p>
         </div>

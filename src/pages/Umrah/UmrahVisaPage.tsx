@@ -57,78 +57,77 @@ export function UmrahVisaPage() {
         <section
           id="umrah-hero"
           aria-label="تأشيرة العمرة"
-          className="relative w-full md:min-h-[740px] min-[1440px]:min-h-[780px] overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#1B1C54] via-[#232466] to-[#2E2F7F] text-[#FFFFFF] font-cairo border-b border-[#C9A13B]/35"
+          className="relative w-full flex flex-col justify-between bg-gradient-to-br from-[var(--color-primary-dark)] via-[var(--color-primary-hover)] to-[var(--color-primary)] text-[var(--color-text-inverse)] font-cairo border-b border-[var(--color-gold)]/35"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0"
             style={{
-              background:
-                'radial-gradient(ellipse 64% 66% at 18% 45%, rgba(201, 161, 59, 0.14) 0%, rgba(46, 47, 127, 0.25) 42%, rgba(7, 11, 58, 0) 74%)',
+              background: 'var(--gradient-dark-hero-ambient)',
             }}
           />
 
-          <div className="relative z-10 nashka-shell-container pt-[calc(var(--header-h)+14px)] pb-6 md:pt-[calc(var(--header-h)+32px)] md:pb-12 min-[1920px]:pt-[calc(var(--header-h)+40px)] min-[1920px]:pb-14 flex-1 flex items-center">
-            <div className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-5 sm:gap-7 md:gap-9 lg:gap-10 min-[1440px]:gap-12 min-[1920px]:gap-14">
+          <div className="relative z-10 nashka-container pt-[calc(var(--header-h)+var(--hero-stage-pt))] pb-[var(--hero-stage-pb)] flex-1 flex items-center">
+            <div className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-img-w)] items-center gap-[var(--hero-split-gap)]">
               <div className="w-full flex flex-col items-start text-right min-w-0">
-                <div className="flex items-center gap-2.5 text-xs sm:text-[13px] min-[1440px]:text-sm font-heading font-bold text-[#F2C96B]">
-                  <span className="w-7 h-[1.5px] bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                <div className="flex items-center gap-[var(--space-2)] type-eyebrow !font-bold text-[var(--color-gold-star)]">
+                  <span className="w-[28px] h-[2px] bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                   <span>نشكا للسياحة</span>
-                  <span aria-hidden="true" className="text-[#C9A13B]">·</span>
+                  <span aria-hidden="true" className="text-[var(--color-gold)]">·</span>
                   <span>خدمة ضيوف الرحمن</span>
                 </div>
 
-                <h1 className="font-heading mt-2.5 sm:mt-3 text-[length:var(--hero-h1-size)] font-extrabold leading-[1.15] tracking-tight text-white">
+                <h1 className="mt-[var(--hero-eyebrow-h1-gap)] type-hero-h1 text-[var(--color-text-inverse)]">
                   تأشيرة العمرة
                 </h1>
 
-                <p className="font-heading mt-2 md:mt-3 text-[length:var(--hero-lead-size)] font-bold leading-[1.38] text-[#F2C96B]">
+                <p className="font-cairo mt-[var(--hero-h1-lead-gap)] text-[length:var(--hero-lead-size)] font-semibold leading-[1.40] text-[var(--color-gold-star)]">
                   رحلتك إلى بيت الله الحرام بتنظيم موثوق
                 </p>
 
-                <p className="font-body mt-2.5 md:mt-3.5 w-full text-[length:var(--hero-desc-size)] leading-[1.68] max-w-[44ch] text-[#DCE9FF]/95">
+                <p className="font-cairo mt-[var(--hero-lead-desc-gap)] w-full text-[length:var(--hero-desc-size)] leading-[1.50] max-w-[44ch] text-[var(--color-text-inverse-muted)]">
                   نجهّز ملف تأشيرة العمرة بدقة كاملة، وننسّق التأمين الطبي ومواعيد المتابعة حتى
                   استلام التأشيرة والاستعداد للسفر
                 </p>
 
-                <div className="mt-5 md:mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3">
+                <div className="mt-[var(--hero-gap)] w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-[var(--space-3)]">
                   <a
                     href={umrahWhatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-w-[225px] h-[var(--hero-btn-h)] px-7 min-[1440px]:px-8 min-[1920px]:px-10 font-heading text-[15px] md:text-[16px] min-[1440px]:text-[17px] min-[1920px]:text-[18px] font-extrabold bg-[#C9A13B] hover:bg-[#D5AD47] text-[#070B3A] rounded-xl shadow-[0_16px_36px_-10px_rgba(201,161,59,0.58)] whitespace-nowrap transition-colors"
+                    className="group inline-flex items-center justify-center gap-[8px] w-full sm:w-auto min-w-[225px] min-h-[48px] px-[24px] py-[12px] type-btn-lg bg-[var(--comp-btn-gold-bg)] hover:bg-[var(--comp-btn-gold-bg-hover)] active:bg-[var(--comp-btn-gold-bg-active)] text-[var(--comp-btn-gold-text)] rounded-[var(--radius-md)] shadow-[var(--shadow-gold-emblem)] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring-dark)]"
                   >
                     <span>احجز تأشيرة العمرة الآن</span>
-                    <ArrowRtlLineIcon className="w-[18px] h-[18px] min-[1920px]:w-5 min-[1920px]:h-5 text-[#070B3A] shrink-0" />
+                    <ArrowRtlLineIcon className="w-[18px] h-[18px] text-[var(--comp-btn-gold-text)] shrink-0" />
                   </a>
 
                   <a
                     href={CONTACT_CONFIG.getPhoneHref()}
-                    className="inline-flex items-center justify-center gap-2 h-[var(--hero-btn-h)] px-5 min-[1440px]:px-6 min-[1920px]:px-8 rounded-xl border border-white/25 bg-white/5 hover:bg-white/10 font-heading text-[14.5px] md:text-[15.5px] min-[1440px]:text-[16px] min-[1920px]:text-[17px] font-bold text-[#EBF2FF] hover:text-[#F2C96B] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-[8px] min-h-[48px] px-[24px] py-[12px] rounded-[var(--radius-md)] border border-white/25 bg-white/5 hover:bg-white/10 type-btn text-[var(--color-text-inverse)] hover:text-[var(--color-gold-star)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus-ring-dark)]"
                   >
-                    <Phone className="w-4 h-4 text-[#F2C96B]" aria-hidden="true" />
+                    <Phone className="w-4 h-4 text-[var(--color-gold-star)]" aria-hidden="true" />
                     <span>تواصل مع مستشار العمرة</span>
                   </a>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-[13px] min-[1440px]:text-sm text-[#DCE9FF]">
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                <div className="mt-[var(--cta-gap)] flex flex-wrap items-center gap-x-[var(--hero-trust-row-gap)] gap-y-[var(--space-2)] type-caption text-[var(--color-text-inverse-muted)]">
+                  <span className="inline-flex items-center gap-[var(--hero-trust-icon-gap)] whitespace-nowrap">
+                    <span className="w-[6px] h-[6px] rounded-full bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                     <span>مراجعة فورية للملف</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-[var(--hero-trust-icon-gap)] whitespace-nowrap">
+                    <span className="w-[6px] h-[6px] rounded-full bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                     <span>التأمين الطبي المعتمد</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A13B] shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-[var(--hero-trust-icon-gap)] whitespace-nowrap">
+                    <span className="w-[6px] h-[6px] rounded-full bg-[var(--color-gold)] shrink-0" aria-hidden="true" />
                     <span>إرشادات نسك</span>
                   </span>
                 </div>
               </div>
 
               <div className="w-full max-w-[var(--hero-img-w)] lg:w-[var(--hero-img-w)] mx-auto lg:mx-0 min-w-0 shrink-0">
-                <div className="relative overflow-hidden rounded-[22px] sm:rounded-[26px] border border-[#C9A13B]/55 bg-[#0A0F4A] shadow-[0_26px_58px_-20px_rgba(4,6,30,0.85)]">
+                <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-gold)]/55 bg-[var(--color-surface-dark)] shadow-[var(--shadow-dark-stage)]">
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     {!heroImgFailed ? (
                       <img
@@ -141,24 +140,31 @@ export function UmrahVisaPage() {
                         className="w-full h-full object-cover object-center"
                       />
                     ) : (
-                      <div className="w-full h-full bg-[#10145F] flex items-center justify-center text-[#F2C96B] font-heading font-bold">
+                      <div className="w-full h-full bg-[var(--color-surface-dark)] flex items-center justify-center text-[var(--color-gold-star)] font-cairo font-bold">
                         مكة المكرمة والمدينة المنورة
                       </div>
                     )}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070B3A]/88 via-[#070B3A]/35 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%]"
+                      style={{ background: 'var(--gradient-journey-scrim)' }}
                     />
-                    <div className="absolute inset-x-0 bottom-0 z-10 px-4 sm:px-6 pb-4 pt-6 flex items-end justify-between gap-3">
+                    <div className="absolute inset-x-0 bottom-0 z-10 px-[var(--card-padding)] pb-[var(--space-4)] pt-[var(--space-6)] flex items-end justify-between gap-[var(--space-3)]">
                       <div>
-                        <p className="font-heading text-lg sm:text-xl font-extrabold text-white">
+                        <p
+                          style={{ textShadow: 'var(--shadow-journey-text)' }}
+                          className="m-0 type-h3-panel text-[var(--color-text-inverse)]"
+                        >
                           مكة المكرمة والمدينة المنورة
                         </p>
-                        <p className="font-body text-xs sm:text-[13.5px] text-[#DCE9FF]">
+                        <p
+                          style={{ textShadow: 'var(--shadow-journey-text)' }}
+                          className="m-0 type-desc text-[var(--color-text-inverse-muted)]"
+                        >
                           تنسيق كامل لملف العمرة والتأمين الطبي وتصاريح نسك
                         </p>
                       </div>
-                      <span className="font-heading text-xs sm:text-sm font-bold text-[#F2C96B] shrink-0">
+                      <span className="type-badge text-[var(--color-gold-star)] shrink-0">
                         تنظيم معتمد
                       </span>
                     </div>
@@ -169,23 +175,26 @@ export function UmrahVisaPage() {
           </div>
 
           {/* Full-Width Bottom Umrah Architectural Fact Rail */}
-          <div className="relative z-10 border-t border-white/15 bg-[#070B3A]/55 backdrop-blur-sm">
-            <div className="nashka-shell-container">
-              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/12 border-x border-white/12">
+          <div className="relative z-10 border-t border-white/15 bg-[var(--color-primary-dark)]/60 backdrop-blur-sm">
+            <div className="nashka-container">
+              <dl className="m-0 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/12 border-x border-white/12">
                 {UMRAH_OVERVIEW_SPECS.map((spec, idx) => (
                   <div
                     key={spec.id}
-                    className="bg-[#0B104E]/80 px-3.5 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between gap-1"
+                    className="bg-[var(--color-primary-dark)]/90 px-[var(--card-padding)] py-[var(--space-3)] md:py-[var(--space-4)] flex flex-col justify-between gap-[var(--space-1)]"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="font-heading text-[14.5px] sm:text-[17px] font-extrabold text-[#F2C96B]">
+                    <div className="flex items-center justify-between gap-[var(--space-2)]">
+                      <dt className="type-h4 text-[var(--color-gold-star)]">
                         {spec.value}
                       </dt>
-                      <span className="font-heading text-[11px] font-bold text-white/60 tabular-nums shrink-0">
+                      <span
+                        dir="ltr"
+                        className="type-badge font-nums text-[var(--royal-200)] tabular-nums [unicode-bidi:isolate] shrink-0"
+                      >
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
-                    <dd className="font-body text-[11.5px] sm:text-[12.5px] text-[#DCE9FF]/85 leading-relaxed">
+                    <dd className="m-0 type-caption text-[var(--color-text-inverse-muted)]">
                       {spec.label}
                     </dd>
                   </div>
@@ -198,8 +207,8 @@ export function UmrahVisaPage() {
         {/* ====================================================================
             UMRAH OVERVIEW SPECS
            ==================================================================== */}
-        <section className="nashka-section bg-white border-b border-[#E6ECF4]">
-          <div className="nashka-shell-container">
+        <section className="nashka-section--after-hero bg-[var(--color-surface-canvas)] border-b border-[var(--color-border-hairline)]">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="خدمة مخصصة لضيوف الرحمن"
@@ -210,28 +219,31 @@ export function UmrahVisaPage() {
             </NashkaReveal>
 
             <NashkaReveal delay={0.05}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[var(--grid-gap-compact)]">
                 {UMRAH_OVERVIEW_SPECS.map((spec, idx) => (
                   <article
                     key={spec.id}
-                    className="rounded-[20px] bg-[#FAFDFE] border border-[#D8E6F8] hover:border-[#C9A13B] p-5 flex flex-col justify-between transition-colors shadow-[0_6px_18px_-12px_rgba(22,26,141,0.08)]"
+                    className="rounded-[var(--radius-xl)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] hover:border-[var(--color-gold)] p-[var(--card-padding)] flex flex-col justify-between transition-colors shadow-[var(--shadow-card)]"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="w-9 h-9 rounded-xl bg-[#F4F8FC] border border-[#DCE8F8] text-[#161A8D] flex items-center justify-center">
+                    <div className="flex items-center justify-between gap-[var(--space-2)] mb-[var(--space-3)]">
+                      <span className="w-[36px] h-[36px] rounded-[var(--radius-md)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] text-[var(--color-primary)] flex items-center justify-center">
                         <Sparkles className="w-4 h-4" />
                       </span>
-                      <span className="font-heading text-xs font-extrabold text-[#876216] tabular-nums">
+                      <span
+                        dir="ltr"
+                        className="type-badge font-nums text-[var(--color-gold-accessible)] tabular-nums [unicode-bidi:isolate]"
+                      >
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
                     <div>
-                      <p className="font-heading text-xl font-extrabold text-[#161A8D]">
+                      <p className="m-0 type-h3-panel text-[var(--color-primary)]">
                         {spec.value}
                       </p>
-                      <h3 className="font-heading mt-1 text-sm font-bold text-[#17213B]">
+                      <h3 className="m-0 mt-[var(--card-num-title-gap)] type-h4 text-[var(--color-text-primary)]">
                         {spec.label}
                       </h3>
-                      <p className="font-body mt-1.5 text-xs sm:text-[13px] text-[#525E73] leading-relaxed">
+                      <p className="m-0 mt-[var(--card-title-desc-gap)] type-desc text-[var(--color-text-secondary)]">
                         {spec.note}
                       </p>
                     </div>
@@ -244,9 +256,9 @@ export function UmrahVisaPage() {
 
         <section
           id="umrah-benefits"
-          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="رعاية متكاملة من نشكا"
@@ -257,25 +269,28 @@ export function UmrahVisaPage() {
             </NashkaReveal>
 
             <NashkaReveal delay={0.05}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[var(--grid-gap)]">
                 {UMRAH_BENEFITS.map((benefit) => (
                   <article
                     key={benefit.numberLabel}
-                    className="rounded-[20px] bg-white border border-[#D8E6F8] hover:border-[#C9A13B] p-5 sm:p-6 flex flex-col justify-between shadow-[0_6px_18px_-12px_rgba(22,26,141,0.08)]"
+                    className="rounded-[var(--radius-xl)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] hover:border-[var(--color-gold)] p-[var(--card-padding)] flex flex-col justify-between shadow-[var(--shadow-card)]"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="w-9 h-9 rounded-xl bg-[#FCF9F0] border border-[#C9A13B]/50 text-[#876216] flex items-center justify-center">
+                    <div className="flex items-center justify-between gap-[var(--space-2)] mb-[var(--space-3)]">
+                      <span className="w-[36px] h-[36px] rounded-[var(--radius-md)] bg-[var(--color-gold-soft)] border border-[var(--color-gold-border)] text-[var(--color-gold-accessible)] flex items-center justify-center">
                         <CheckCircle2 className="w-4 h-4" />
                       </span>
-                      <span className="font-heading text-xs font-extrabold text-[#876216] tabular-nums">
+                      <span
+                        dir="ltr"
+                        className="type-badge font-nums text-[var(--color-gold-accessible)] tabular-nums [unicode-bidi:isolate]"
+                      >
                         {benefit.numberLabel}
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-heading text-lg font-extrabold text-[#161A8D]">
+                      <h3 className="m-0 type-h3 text-[var(--color-primary)]">
                         {benefit.title}
                       </h3>
-                      <p className="font-body mt-1.5 text-sm text-[#525E73] leading-relaxed">
+                      <p className="m-0 mt-[var(--card-title-desc-gap)] type-desc text-[var(--color-text-secondary)]">
                         {benefit.description}
                       </p>
                     </div>
@@ -285,7 +300,7 @@ export function UmrahVisaPage() {
             </NashkaReveal>
 
             {/* Haramain Showcase Diptych */}
-            <NashkaReveal delay={0.08} className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <NashkaReveal delay={0.08} className="mt-[var(--section-subsection-gap)] grid grid-cols-1 md:grid-cols-2 gap-[var(--grid-gap)]">
               {[
                 {
                   city: 'مكة المكرمة',
@@ -300,7 +315,7 @@ export function UmrahVisaPage() {
               ].map((place) => (
                 <article
                   key={place.city}
-                  className="relative h-[220px] sm:h-[260px] rounded-[22px] overflow-hidden border border-[#C9A13B]/50 shadow-[0_12px_28px_-14px_rgba(16,20,95,0.28)]"
+                  className="relative h-[220px] sm:h-[260px] rounded-[var(--radius-xl)] overflow-hidden border border-[var(--color-gold)]/50 shadow-[var(--shadow-dark-stage)]"
                 >
                   <ResilientImage
                     src={place.img}
@@ -311,12 +326,21 @@ export function UmrahVisaPage() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#080B3B]/90 via-[#080B3B]/35 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]"
+                    style={{ background: 'var(--gradient-journey-scrim)' }}
                   />
-                  <div className="relative z-10 h-full flex flex-col justify-end p-5 text-white">
-                    <h3 className="font-heading text-xl font-extrabold">{place.city}</h3>
-                    <p className="font-body mt-1 text-xs sm:text-sm text-[#DCE9FF] inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#F2C96B]" aria-hidden="true" />
+                  <div className="relative z-10 h-full flex flex-col justify-end p-[var(--card-padding)] text-[var(--color-text-inverse)]">
+                    <h3
+                      style={{ textShadow: 'var(--shadow-journey-text)' }}
+                      className="m-0 type-h3-panel"
+                    >
+                      {place.city}
+                    </h3>
+                    <p
+                      style={{ textShadow: 'var(--shadow-journey-text)' }}
+                      className="m-0 mt-[var(--space-1)] type-desc text-[var(--color-text-inverse-muted)] inline-flex items-center gap-[var(--space-2)]"
+                    >
+                      <MapPin className="w-3.5 h-3.5 text-[var(--color-gold-star)]" aria-hidden="true" />
                       <span>{place.landmark}</span>
                     </p>
                   </div>
@@ -328,9 +352,9 @@ export function UmrahVisaPage() {
 
         <section
           id="umrah-documents"
-          className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-canvas)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="متطلبات ميسرة"
@@ -341,29 +365,32 @@ export function UmrahVisaPage() {
             </NashkaReveal>
 
             <NashkaReveal delay={0.05}>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-[var(--grid-gap)]">
                 {UMRAH_DOCUMENTS.map((doc) => (
                   <article
                     key={doc.numberLabel}
-                    className="rounded-[22px] border border-[#D8E6F8] bg-white p-5 sm:p-6 flex flex-col justify-between shadow-[0_6px_18px_-12px_rgba(22,26,141,0.08)]"
+                    className="rounded-[var(--radius-xl)] border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] p-[var(--card-padding)] flex flex-col justify-between shadow-[var(--shadow-card)]"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="w-10 h-10 rounded-xl bg-[#F4F8FC] border border-[#DCE8F8] text-[#161A8D] flex items-center justify-center">
-                        <FileCheck2 className="w-5 h-5" />
+                    <div className="flex items-center justify-between gap-[var(--space-2)] mb-[var(--space-4)]">
+                      <span className="w-[40px] h-[40px] rounded-[var(--radius-md)] bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] text-[var(--color-primary)] flex items-center justify-center">
+                        <FileCheck2 className="w-[20px] h-[20px]" />
                       </span>
-                      <span className="font-heading text-xs font-extrabold text-[#876216] bg-[#FCF9F0] border border-[#C9A13B]/50 px-2.5 py-1 rounded-lg tabular-nums">
+                      <span
+                        dir="ltr"
+                        className="type-badge font-nums text-[var(--color-gold-accessible)] bg-[var(--color-gold-soft)] border border-[var(--color-gold-border)] px-[12px] py-[4px] rounded-[var(--radius-sm)] tabular-nums [unicode-bidi:isolate]"
+                      >
                         {doc.numberLabel}
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-heading text-lg font-extrabold text-[#161A8D]">
+                      <h3 className="m-0 type-h3 text-[var(--color-primary)]">
                         {doc.title}
                       </h3>
-                      <p className="font-body mt-2 text-sm text-[#525E73] leading-relaxed">
+                      <p className="m-0 mt-[var(--card-title-desc-gap)] type-body text-[var(--color-text-secondary)]">
                         {doc.description}
                       </p>
                     </div>
-                    <p className="mt-4 pt-3 border-t border-[#E8EDF4] font-heading text-xs font-bold text-[#876216]">
+                    <p className="m-0 mt-[var(--space-4)] pt-[var(--space-3)] border-t border-[var(--color-border-hairline)] type-badge text-[var(--color-gold-accessible)]">
                       {doc.timing}
                     </p>
                   </article>
@@ -375,9 +402,9 @@ export function UmrahVisaPage() {
 
         <section
           id="umrah-steps"
-          className="nashka-section bg-[#F7F8FB] border-b border-[#DFE5EC]"
+          className="nashka-section bg-[var(--color-surface-subtle)] border-b border-[var(--color-border-hairline)]"
         >
-          <div className="nashka-shell-container">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="خطوات واضحة ومرتبة"
@@ -388,23 +415,23 @@ export function UmrahVisaPage() {
             </NashkaReveal>
 
             <NashkaReveal delay={0.05}>
-              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              <ol className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[var(--grid-gap-compact)]">
                 {UMRAH_STEPS.map((step) => (
                   <li
                     key={step.stepNumber}
-                    className="rounded-[20px] bg-white border border-[#D8E6F8] p-5 flex flex-col justify-between shadow-[0_6px_18px_-12px_rgba(22,26,141,0.08)]"
+                    className="rounded-[var(--radius-xl)] bg-[var(--color-surface-canvas)] border border-[var(--color-border-hairline)] p-[var(--card-padding)] flex flex-col justify-between shadow-[var(--shadow-card)]"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="font-heading text-xs font-extrabold text-[#070B3A] bg-[#C9A13B] px-2.5 py-1 rounded-lg tabular-nums">
+                    <div className="flex items-center justify-between gap-[var(--space-2)] mb-[var(--space-3)]">
+                      <span className="type-badge text-[var(--color-primary-dark)] bg-[var(--color-gold)] px-[12px] py-[4px] rounded-[var(--radius-sm)] tabular-nums">
                         المرحلة {step.stepNumber}
                       </span>
-                      <ShieldCheck className="w-4 h-4 text-[#161A8D]" aria-hidden="true" />
+                      <ShieldCheck className="w-4 h-4 text-[var(--color-primary)]" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="font-heading text-base font-extrabold text-[#161A8D]">
+                      <h3 className="m-0 type-h3 text-[var(--color-primary)]">
                         {step.title}
                       </h3>
-                      <p className="font-body mt-1.5 text-sm text-[#525E73] leading-relaxed">
+                      <p className="m-0 mt-[var(--card-title-desc-gap)] type-desc text-[var(--color-text-secondary)]">
                         {step.description}
                       </p>
                     </div>
@@ -415,8 +442,8 @@ export function UmrahVisaPage() {
           </div>
         </section>
 
-        <section id="umrah-faq" className="nashka-section bg-[#FFFFFF] border-b border-[#DFE5EC]">
-          <div className="nashka-shell-container">
+        <section id="umrah-faq" className="nashka-section bg-[var(--color-surface-canvas)] border-b border-[var(--color-border-hairline)]">
+          <div className="nashka-container">
             <NashkaReveal>
               <SectionHeader
                 kicker="استفسارات المعتمرين"
@@ -435,23 +462,23 @@ export function UmrahVisaPage() {
         {/* ====================================================================
             CLOSING UMRAH CTA
            ==================================================================== */}
-        <section className="py-[40px] md:py-[56px] lg:py-[72px] bg-[#F7F8FB]">
-          <div className="nashka-shell-container">
+        <section className="nashka-section--before-footer bg-[var(--color-surface-subtle)]">
+          <div className="nashka-container">
             <NashkaReveal>
-              <div className="rounded-[20px] bg-[#FFFFFF] border border-[#E8D6A4] p-5 sm:p-9 lg:p-11 shadow-[0_8px_24px_-14px_rgba(46,47,127,0.12)]">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div className="rounded-[var(--radius-xl)] bg-[var(--color-surface-canvas)] border border-[var(--color-gold-border)] p-[var(--space-6)] md:p-[var(--space-8)] lg:p-[var(--space-12)] shadow-[var(--shadow-card-hover)]">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-[var(--grid-gap)] items-center">
                   <div className="md:col-span-7">
-                    <p className="font-cairo text-xs font-bold text-[#947221] mb-1">
+                    <p className="m-0 type-eyebrow !font-bold text-[var(--color-gold-accessible)] mb-[var(--space-2)]">
                       خدمة حجز ومتابعة تأشيرة العمرة
                     </p>
-                    <h2 className="font-cairo text-[length:var(--text-h2)] font-extrabold text-[#2E2F7F]">
+                    <h2 className="m-0 type-section-h2 text-[var(--color-primary)]">
                       جاهز لترتيب رحلة العمرة؟
                     </h2>
-                    <p className="font-cairo mt-2 text-sm sm:text-base text-[#4B5565] leading-relaxed">
+                    <p className="m-0 mt-[var(--space-2)] type-body-lg text-[var(--color-text-secondary)]">
                       تواصل مع فريق نشكا لتحديد الموعد المناسب ومراجعة أوراقك قبل البدء
                     </p>
                   </div>
-                  <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col lg:flex-row justify-end gap-3">
+                  <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col lg:flex-row justify-end gap-[var(--space-3)]">
                     <Button
                       href={umrahWhatsappHref}
                       target="_blank"
@@ -459,7 +486,7 @@ export function UmrahVisaPage() {
                       variant="whatsapp"
                       size="lg"
                       leadingIcon={MessageCircle}
-                      leadingIconClassName="text-[#C9A13B]"
+                      leadingIconClassName="text-[var(--color-gold)]"
                     >
                       <span>تواصل عبر واتساب</span>
                     </Button>
@@ -469,7 +496,7 @@ export function UmrahVisaPage() {
                       size="lg"
                       leadingIcon={Phone}
                     >
-                      <span dir="ltr" className="font-en tabular-nums">
+                      <span dir="ltr" className="font-nums tabular-nums [unicode-bidi:isolate]">
                         {CONTACT_CONFIG.companyPhoneDisplay}
                       </span>
                     </Button>
